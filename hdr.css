@@ -1,0 +1,66 @@
+/* =====================================================================
+   GENZ BUTTON PROTOTYPE · 30 Nov 2026
+   Everything in the header stays exactly as on the main site (the bar, the Dark mode toggle, the buttons),
+   in every mode. Only the GenZ switch changes: from a sliding toggle to a round, interactive sparkle button:
+   - three little stars in GenZ colours twinkle on their own;
+   - on hover it fills GenZ lime, the sparkle spins and the little stars come out;
+   - a tap pops a lime ring and a burst of coloured stars (class added by hdr.js), then GenZ switches as before.
+   The real switch (#gz) stays underneath, so the saved choice, the GenZ loader and all other code are unchanged.
+   ===================================================================== */
+:root{--gzb:rgba(255,255,255,.6);--gzl:rgba(18,15,43,.12);--gzt:#120F2B;--gzf:#5B4BFF}
+body.dark:not(.genz){--gzb:rgba(247,241,243,.07);--gzl:rgba(247,241,243,.16);--gzt:#F7F1F3;--gzf:#8B7FFF}
+
+/* the words "GenZ Mode" stay for screen readers; the button shows its name on hover instead */
+nav .gzw>label[for="gz"]{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+
+body:not(#_) :is(nav,.mnav-tg) .gzw .sw{position:relative;display:grid;place-items:center;flex:none;width:40px;height:40px;padding:0;margin:0;border-radius:50%;box-sizing:border-box;zoom:1;
+ background:var(--gzb);border:1px solid var(--gzl);box-shadow:none;color:var(--gzt);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;overflow:visible;
+ transition:background .3s cubic-bezier(.23,1,.32,1),border-color .3s,color .3s,transform .2s cubic-bezier(.23,1,.32,1)}
+body:not(#_) :is(nav,.mnav-tg) .gzw .sw>span:not(.hdi){display:none!important}
+body:not(#_) :is(nav,.mnav-tg) .gzw .sw:active{transform:scale(.92)}
+.gzw .sw:has(input:focus-visible){outline:2px solid var(--gzf);outline-offset:3px}
+
+.gzi{position:relative;display:grid;place-items:center;width:100%;height:100%;pointer-events:none}
+.gzi .spark{width:20px;height:20px;fill:currentColor;transition:transform .6s cubic-bezier(.34,1.56,.64,1);animation:gzbreath 4s ease-in-out infinite}
+@keyframes gzbreath{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+/* three small stars in GenZ colours that twinkle on their own */
+.gzi i{position:absolute;width:8px;height:8px;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);transform:scale(0);animation:gztw 3.6s ease-in-out infinite}
+.gzi .m1{left:2px;top:3px;background:#FF7AC6}
+.gzi .m2{right:1px;top:8px;width:6px;height:6px;background:#3FD6A6;animation-delay:1.2s}
+.gzi .m3{right:5px;bottom:2px;width:7px;height:7px;background:#B8E000;animation-delay:2.4s}
+@keyframes gztw{0%,62%,100%{transform:scale(0) rotate(0)}74%{transform:scale(1) rotate(45deg)}86%{transform:scale(0) rotate(90deg)}}
+/* hover: fills GenZ lime, the sparkle spins, the little stars come out together */
+@media (hover:hover){
+ body:not(.genz):not(#_) :is(nav,.mnav-tg) .gzw .sw:hover{background:#D7FF3C;border-color:#D7FF3C;color:#0D0B14}
+ body:not(#_) .gzw .sw:hover .spark{animation:none;transform:rotate(90deg) scale(1.15)}
+ body:not(#_) .gzw .sw:hover .gzi i{animation:gzout .5s cubic-bezier(.34,1.56,.64,1) forwards}
+}
+@keyframes gzout{to{transform:scale(1.15) rotate(45deg)}}
+/* tap: a ring pops out and a burst of stars flies off */
+.gzi .rg{position:absolute;inset:-1px;border-radius:50%;border:2px solid #D7FF3C;opacity:0}
+.gzi b{position:absolute;left:50%;top:50%;width:8px;height:8px;margin:-4px;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);opacity:0}
+.gzi b:nth-of-type(1){background:#FF7AC6;--x:-24px;--y:-18px}.gzi b:nth-of-type(2){background:#3FD6A6;--x:24px;--y:-20px}
+.gzi b:nth-of-type(3){background:#B8E000;--x:28px;--y:14px}.gzi b:nth-of-type(4){background:#9C8CFF;--x:-26px;--y:16px}
+.gzi b:nth-of-type(5){background:#FFB23F;--x:0px;--y:-30px}.gzi b:nth-of-type(6){background:#FF7AC6;--x:2px;--y:30px}
+.sw.pop .gzi .rg{animation:gzring .6s cubic-bezier(.23,1,.32,1)}
+.sw.pop .gzi b{animation:gzfly .7s cubic-bezier(.23,1,.32,1)}
+.sw.pop .gzi .spark{animation:gzspin .6s cubic-bezier(.34,1.56,.64,1)}
+@keyframes gzring{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(1.7)}}
+@keyframes gzfly{0%{opacity:1;transform:translate(0,0) scale(.4)}60%{opacity:1}100%{opacity:0;transform:translate(var(--x),var(--y)) scale(1) rotate(90deg)}}
+@keyframes gzspin{0%{transform:rotate(0) scale(.7)}100%{transform:rotate(180deg) scale(1)}}
+
+/* hover name under the button (desktop) */
+nav .gzw{position:relative}
+nav .gzw::after{content:"GenZ mode";position:absolute;top:calc(100% + 10px);left:50%;transform:translate(-50%,-4px);padding:6px 10px;border-radius:999px;background:var(--gzt);color:#fff;
+ font:600 12px/1 "Mona Sans",system-ui,sans-serif;letter-spacing:0;text-transform:none;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s cubic-bezier(.23,1,.32,1);z-index:2}
+body.dark:not(.genz) nav .gzw::after{color:#09070C}
+body.genz nav .gzw::after{content:"Normal mode";background:#F3EEFF;color:#0D0B14}
+@media (hover:hover){nav .gzw:hover::after{opacity:1;transform:translate(-50%,0)}}
+
+/* GenZ mode: its bar stays as on the main site; the button is lime there */
+body.genz:not(#_) nav .gzw .sw{background:var(--y-lime,#D7FF3C);border:0;color:var(--y-ink,#0D0B14)}
+body.genz .gzi .m3{background:#fff}
+
+@media (prefers-reduced-motion:reduce){.gzi .spark,.gzi i{animation:none}.sw.pop .gzi *{animation:none!important}}
+/* the old toggle's knob (drawn by genz.css as a pseudo-element) must not show inside the round button */
+body:not(#_) .gzw .sw::before,body:not(#_) .gzw .sw::after{display:none!important;content:none!important}

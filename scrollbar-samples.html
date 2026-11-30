@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scroll indicator samples</title>
+<link href="https://fonts.googleapis.com/css2?family=Mona+Sans:ital,wdth,wght@0,75..125,200..900&display=swap" rel="stylesheet">
+<style>
+:root{--ease:cubic-bezier(.23,1,.32,1)}
+*{box-sizing:border-box}
+body{margin:0;background:#F4F3FB;color:#120F2B;font:15px/1.5 'Mona Sans',system-ui,sans-serif;padding:32px clamp(16px,4vw,48px) 64px}
+h1{font-size:28px;margin:0 0 4px;font-stretch:110%}
+.intro{color:#4D4870;margin:0 0 28px;max-width:760px}
+.opt{background:#fff;border-radius:22px;padding:22px;margin:0 0 22px}
+.opt h2{margin:0;font-size:20px}
+.opt p{margin:4px 0 16px;color:#4D4870;max-width:820px}
+.row{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.pn{position:relative;height:400px;border-radius:16px;overflow:hidden;padding:22px 64px 22px 22px}
+.pn .cap{font:600 12px/1 'Mona Sans';letter-spacing:.04em;text-transform:uppercase;opacity:.6}
+.pn .ln{height:10px;border-radius:5px;margin:14px 0;opacity:.14;background:currentColor}
+.pn .ln.s{width:60%}.pn .ln.m{width:80%}
+.light{background:#E2E0FB;color:#120F2B;--in:rgba(18,15,43,.22);--on:#5B4BFF;--tx:#120F2B;--hd:#5B4BFF}
+.dark{background:#09070C;color:#F7F1F3;--in:rgba(247,241,243,.26);--on:#F7F1F3;--tx:#F7F1F3;--hd:#8B7FFF}
+.blue{background:linear-gradient(180deg,#1C2C85,#121B55);color:#F2F3FA;--in:rgba(255,255,255,.34);--on:#fff;--tx:#fff;--hd:#fff}
+.rail{position:absolute;right:18px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:flex-end}
+.rail a{position:relative;display:block;cursor:pointer}
+.rail .lb{position:absolute;right:calc(100% + 10px);top:50%;transform:translate(6px,-50%);font:600 12px/1 'Mona Sans';white-space:nowrap;color:var(--tx);opacity:0;pointer-events:none;transition:opacity .2s var(--ease),transform .25s var(--ease)}
+@media (hover:hover) and (pointer:fine){.rail a:hover .lb{opacity:.85;transform:translate(0,-50%)}}
+
+/* A · lines */
+.A{gap:0}.A a{width:28px;height:14px}
+.A a::before{content:"";position:absolute;right:0;top:6px;width:28px;height:2px;border-radius:2px;background:var(--in);transform:scaleX(.5);transform-origin:right;transition:transform .25s var(--ease),background-color .25s var(--ease)}
+.A a.on::before{transform:none;background:var(--on)}
+
+/* B · lines + section name */
+.B{gap:0}.B a{width:28px;height:14px}
+.B a::before{content:"";position:absolute;right:0;top:6px;width:28px;height:2px;border-radius:2px;background:var(--in);transform:scaleX(.43);transform-origin:right;transition:transform .25s var(--ease),background-color .25s var(--ease)}
+.B a.on::before{transform:none;background:var(--on)}
+.B a.on .lb{opacity:1;transform:translate(0,-50%)}
+
+/* C · soft dots that stretch */
+.C{gap:0}.C a{width:22px;height:20px}
+.C a::before{content:"";position:absolute;right:8px;top:7px;width:6px;height:6px;border-radius:3px;background:var(--in);transition:transform .25s var(--ease),background-color .25s var(--ease);transform-origin:50% 50%}
+.C a.on::before{background:var(--on);transform:scaleY(3.4)}
+.C a.on{height:34px}
+
+/* D · progress rail with notches */
+.D{height:260px;width:28px;align-items:center}
+.D .tr{position:absolute;right:13px;top:0;bottom:0;width:2px;border-radius:2px;background:var(--in)}
+.D .fi{position:absolute;right:13px;top:0;height:100%;width:2px;border-radius:2px;background:var(--on);transform-origin:top;transform:scaleY(var(--p,0))}
+.D a{position:absolute;right:9px;width:10px;height:10px;margin-top:-5px}
+.D a::before{content:"";position:absolute;inset:2px;border-radius:50%;background:var(--bgc,#000);box-shadow:0 0 0 2px var(--in);transition:box-shadow .25s var(--ease),transform .25s var(--ease)}
+.D a.past::before{box-shadow:0 0 0 2px var(--on);background:var(--on)}
+.D a.on::before{transform:scale(1.5);box-shadow:0 0 0 2px var(--on)}
+.D a.on .lb{opacity:1;transform:translate(0,-50%)}
+.light .D a{--bgc:#E2E0FB}.dark .D a{--bgc:#09070C}.blue .D a{--bgc:#17236A}
+
+/* E · segments that fill */
+.E{gap:5px}.E a{width:3px;height:16px;border-radius:2px;background:var(--in)}
+.E a i{position:absolute;inset:0;border-radius:2px;background:var(--on);transform-origin:top;transform:scaleY(var(--f,0))}
+.E a.on .lb{opacity:1;transform:translate(0,-50%)}
+.E a .lb{right:calc(100% + 12px)}
+
+.pick{margin-top:10px;font:600 13px 'Mona Sans';color:#5B4BFF}
+@media (max-width:900px){.row{grid-template-columns:1fr}.pn{height:340px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head>
+<body>
+<h1>Scroll indicator: 5 designs</h1>
+<p class="intro">Each design is shown on the three backgrounds it has to work on: the Light page, the Dark page and the
+Midnight-blue sections (How it works, thoughts, footer). A pretend scroll runs on its own so you can see how it moves.
+With a mouse, hover any marker to see that section's name; click one to jump there. All movement is quick and smooth
+(no lag), and the markers look the same in Light and Dark, only the colours change.</p>
+
+<div id="opts"></div>
+
+<script>
+var NAMES=['Intro','Why we built it','Two worlds','Your intent','How it works','For parents','Safety','Your story','Rant booth','FAQ'];
+var OPTS=[
+ ['A','A · Thin lines','Short lines instead of squares; the current section\'s line is twice as long and in the accent colour. Calm and minimal, like premium product sites.'],
+ ['B','B · Lines + section name','Same thin lines, and the name of the section you are in is always written next to its line, so visitors know where they are without hovering.'],
+ ['C','C · Soft dots','A refined version of today\'s design: small round dots instead of squares; the current one stretches into a soft pill.'],
+ ['D','D · Progress rail','One thin line that fills up as you scroll, with a small ring for each section. Rings you have passed fill in; the current one grows and shows its name.'],
+ ['E','E · Segments that fill','One short segment per section, like stories. Passed sections are full, the current one fills as you read it, and its name shows beside it.']];
+var box=document.getElementById('opts'),rails=[];
+OPTS.forEach(function(o){
+ var s='<div class="opt"><h2>'+o[1]+'</h2><p>'+o[2]+'</p><div class="row">';
+ [['light','Light mode'],['dark','Dark mode'],['blue','Dark mode, blue section']].forEach(function(t){
+  s+='<div class="pn '+t[0]+'"><div class="cap">'+t[1]+'</div><div class="ln m"></div><div class="ln"></div><div class="ln s"></div><div class="ln m"></div><div class="ln s"></div><div class="ln"></div><div class="ln m"></div><div class="ln s"></div>'+
+   '<nav class="rail '+o[0]+'" aria-label="Sections">'+(o[0]==='D'?'<span class="tr"></span><span class="fi"></span>':'')+
+   NAMES.map(function(n,i){return '<a data-i="'+i+'"'+(o[0]==='D'?' style="top:'+(i/(NAMES.length-1)*100)+'%"':'')+'>'+(o[0]==='E'?'<i></i>':'')+'<span class="lb">'+n+'</span></a>'}).join('')+'</nav></div>';
+ });
+ box.insertAdjacentHTML('beforeend',s+'</div></div>');
+});
+var all=[].slice.call(document.querySelectorAll('.rail'));
+var t0=performance.now(),jump=null;
+document.addEventListener('click',function(e){var a=e.target.closest('.rail a');if(!a)return;var i=+a.dataset.i;jump={p:(i+.05)/NAMES.length,at:performance.now()}});
+var still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function frame(now){
+ var p=((now-t0)/16000)%1;
+ if(jump){p=jump.p;t0=now-p*16000;jump=null}
+ if(still)p=.43;
+ var n=NAMES.length,cur=Math.min(n-1,Math.floor(p*n)),within=p*n-cur;
+ all.forEach(function(r){
+  var as=r.querySelectorAll('a');
+  as.forEach(function(a,i){a.classList.toggle('on',i===cur);a.classList.toggle('past',i<cur);
+   var f=r.classList.contains('E')?(i<cur?1:i===cur?within:0):0; if(r.classList.contains('E'))a.querySelector('i').style.transform='scaleY('+f.toFixed(3)+')'});
+  if(r.classList.contains('D'))r.querySelector('.fi').style.transform='scaleY('+(cur/(n-1)+within/(n-1)).toFixed(3)+')';
+ });
+ requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+</script>
+</body></html>

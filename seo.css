@@ -1,0 +1,51 @@
+/* =====================================================================
+   SEO PAGES + SUPPORT · page colours (30 Nov 2026, the user's request)
+   Light mode: a plain white page (no lavender wash, no moving net lines, no colour blobs).
+   Dark mode: the Support page's Dark theme on every SEO page: warm near-black page (#09070C),
+   warm white text (#F7F1F3), grey secondary text (#A69FA8), dark cards (#141117), soft violet accent,
+   warm-white buttons, the dark glass menu and the Midnight-blue footer.
+   Loaded last on: How it works, FAQ, Safety & privacy, the 4 blog pages and Support (not Our Story).
+   ===================================================================== */
+
+/* ---------- Light: plain white ---------- */
+html:not(.dark),html:not(.dark) body{background:#fff}
+html:not(.dark) .bg{display:none!important}
+html:not(.dark) nav.pn::before{background:linear-gradient(180deg,rgba(255,255,255,.92),rgba(255,255,255,.7))!important}
+/* Support: white page; the tappable rows keep a soft tint so they still read as cards */
+html body.sp{--bg:#FFFFFF;--sf:#F3F2FB}
+html:not(.dark):has(body.sp){background:#fff}
+html:not(.dark) body.sp nav.pn{background:rgba(255,255,255,.82)!important;border-color:rgba(18,15,43,.08)!important}
+html:not(.dark) body.sp .sp-copy{background:#fff}
+html:not(.dark) body.sp .sp-copy:hover{background:#F3F2FB}
+
+/* ---------- Dark: the Support page's theme ---------- */
+html.dark{--v:#5B4BFF;--v2:#8B7FFF;--v3:#1C1820;--v4:#141117;--d:#1C2C85;--ink:#F7F1F3;--mute:#A69FA8;--w:#09070C;--card:#141117;--ln:rgba(247,241,243,.12);--ac:#8B7FFF;background:#09070C}
+html.dark body{background:#09070C;color:#F7F1F3}
+html.dark .bg{display:none!important}
+html.dark ::selection{background:#8B7FFF;color:#fff}
+/* menu: the Support page's dark glass pill */
+html.dark body:not(.sp) nav.pn{top:calc(env(safe-area-inset-top,0px) + 12px);left:12px;right:12px;border-radius:999px;padding:9px 10px 9px 22px;
+ background:rgba(9,7,12,.72)!important;-webkit-backdrop-filter:blur(18px) saturate(1.4)!important;backdrop-filter:blur(18px) saturate(1.4)!important;
+ border:1px solid rgba(247,241,243,.09)!important;box-shadow:0 14px 34px -20px rgba(0,0,0,.9)!important}
+html.dark body:not(.sp) nav.pn::before{display:none!important}
+html.dark .pn .pl a{color:#A69FA8}
+html.dark .pn .pl a:hover,html.dark .pn .pl a[aria-current]{color:#F7F1F3}
+@media (max-width:640px){html.dark body:not(.sp) nav.pn{left:8px;right:8px;padding-left:16px;border-radius:24px}}
+/* buttons, highlighted words, small labels */
+html.dark .btn{background:#F7F1F3!important;color:#09070C!important;box-shadow:none}
+html.dark .btn:hover{background:#D9D4FF!important;color:#09070C!important}
+html.dark .gt{background:linear-gradient(90deg,#D9D4FF,#8B7FFF);-webkit-background-clip:text;background-clip:text}
+html.dark .eyebrow{color:#D9D4FF;background:#1C1820}
+html.dark a{text-decoration-color:rgba(139,127,255,.6)}
+/* footer: the Support page's Midnight-blue footer */
+html.dark body:not(.sp) .ft{background:linear-gradient(180deg,#1C2C85 0%,#18267A 25%,#121B55 55%,#0D1238 80%,#09070C 100%)!important;border-top:0!important;color:#F2F3FA}
+html.dark body:not(.sp) .ft::before,html.dark body:not(.sp) .ft::after{display:none!important}
+html.dark body:not(.sp) .ft h2{color:#F2F3FA}
+html.dark body:not(.sp) .ft-btn{background:#F2F3FA!important;color:#09070C!important}
+html.dark body:not(.sp) .ft-btn:hover{background:#D9D4FF!important}
+html.dark body:not(.sp) .ft-cols h3{color:rgba(242,243,250,.7)!important}
+html.dark body:not(.sp) .ft-cols a{color:#F2F3FA}
+html.dark body:not(.sp) .ft-cols a:hover{color:#D9D4FF}
+html.dark body:not(.sp) .ft-bot{border-top-color:rgba(242,243,250,.2)!important;color:rgba(242,243,250,.76)!important}
+html.dark body:not(.sp) .ft-v .v1{stroke:#8E9BFF;fill:#8E9BFF}
+html.dark body:not(.sp) .ft-v .v2{stroke:#F7F1F3;fill:#F7F1F3}

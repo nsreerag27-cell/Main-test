@@ -1,0 +1,121 @@
+MOONFALL V129 · built on V128 (live) · 28 Nov 2026 · PROTOTYPE FOR APPROVAL
+
+WHAT CHANGED
+- Dark-mode loading screen: a redesign was tried (warm black, violet bands) and then dropped at the user's
+  request (30 Nov). The Dark loader is exactly as in V128 (lvd.css = the V128 file; same loader script).
+
+- NEW SUPPORT PAGE (approved 30 Nov): support.html + support.css + support.js. "We're here to help." with the
+  support email, "Write an email" (the one main button) and "Copy address"; what we help with (Getting started,
+  Matches and family, Safety and privacy); "Anything else at all?" and "Urgent?" as tappable rows; what happens
+  after you write (3 steps); the home page's footer. Built on a strict 12-column grid; colour only where it
+  means something (violet = tappable, night blue = urgent). Placeholders to confirm: support@solvved.com and the
+  "one working day" / "7 days" promises.
+  - "Support" added to the footer (Trust column) of every page; /support added to sitemap.xml.
+
+- GENZ SWITCH -> ROUND SPARKLE BUTTON (home page, every mode). The header and the Dark-mode toggle are unchanged.
+  Little stars in GenZ colours twinkle on their own; on hover it fills GenZ lime, the sparkle spins and the
+  stars come out; a tap pops a lime ring and a burst of stars, then GenZ switches as before. Hover name
+  "GenZ mode" / "Normal mode". In GenZ mode it is lime in GenZ's own bar. The header keeps its height (66 px).
+  - Files: hdr.css, hdr.js (new), index.html (star markup inside the existing switch; the real switch is kept).
+
+- SWITCHING MODE ALWAYS STARTS AT SECTION 1: Normal (Light or Dark) -> GenZ lands on GenZ's first section,
+  GenZ -> Normal on Normal's first section, from any section (script.js: toTop() in setG).
+
+- SEO PAGES + SUPPORT COLOURS (How it works, FAQ, Safety & privacy, Blog + 3 articles, Support), new seo.css:
+  Light = plain white page; Dark = the Support page's Dark theme (warm near-black page, warm white text, dark
+  cards, warm-white buttons, dark glass menu pill, Midnight-blue footer). Our Story unchanged.
+
+- Section markers on the right edge (desktop, Light and Dark), redesigned. From 5 samples
+  (scrollbar-samples.html, prototype folder only) the user first chose lines with the name on hover, then
+  asked for plain circles instead:
+  - Plain round dots instead of squares. The current section's dot is bold: bigger (10 px) and in the full
+    accent colour (violet in Light, warm white in Dark, white over the blue sections); the others are small
+    (6 px) and soft.
+  - Hovering a dot with a mouse (or tabbing to it with the keyboard) shows that section's name on a small
+    pill beside it. Nothing pops up on touch screens.
+  - Dark mode now has its own marker colours (before, the old pre-V123 Dark colours were still showing).
+  - Only position, size and colour animate, quickly (0.25 s), so no scroll lag. Still hidden on tablets,
+    phones and in GenZ, as before.
+  - Files: lv.css (styles only; the names already came from each marker's label).
+
+- Waitlist form (all modes): the backend now requires a gender ("female" or "male"), so without it every
+  sign-up was being rejected. Found by the "App code review" chat; task approved by the user.
+  - "Who's it for?" and gender are now two dropdowns that start EMPTY on a prompt (the user's request: a
+    pre-selected answer lets people sign up without looking). Before, "Who's it for?" was a two-button switch
+    that started on "I'm looking for a match".
+    - "Who's it for?": I'm looking for a match / I'm a parent.
+    - Gender: short, professional labels like the rest of the form. Prompt "Gender" until "Who's it for?" is
+      answered, then "Your gender" (Woman / Man) for yourself, or "Your child's gender" (Daughter / Son) for a
+      parent. Sent as "female"/"male". (Earlier wordings, replaced at the user's request: "Your child is" /
+      "My daughter", and "Son or daughter?" / "For my daughter".)
+  - Both required, asked for in turn: "Please choose who it's for." then "Please choose woman or man."
+    (or "Please choose daughter or son." for a parent); the missing dropdown gets the focus.
+  - The empty prompt shows in the same soft colour as the other field hints; the open list is readable in
+    every mode (dark text on white in Light and GenZ, light text on dark in Dark), and the question itself
+    stays faded inside the open list too (it can't be picked).
+  - Every dropdown in the form (country code too) now has its own small arrow, set neatly inside the right
+    edge in the mode's colour (the browser's arrow sat against the edge).
+  - The open list is now our own, in the form's design (the browser's grey list can't be styled): it copies
+    the field's colours, border, corners and font, so it matches Light, Dark and GenZ (GenZ adds its hard
+    shadow and a yellow highlight). Soft highlight on hover, the chosen answer in the accent colour, the
+    question faded at the top. Works with mouse, touch and keyboard (arrows, Home/End, Enter, Escape closes
+    just the list, typing jumps to a country). Opens above the field if there's no room below; never wider
+    than the screen. The real dropdowns stay underneath for the values and screen readers.
+  - Country code: the list shows flag + country name + code (e.g. India +91); the field shows flag + code.
+    "USA / Canada" is now two entries (United States, Canada), both +1. Flags are small images from the
+    open-licence "flag-icons" set (MIT), loaded from the jsDelivr CDN (Windows can't show flag emoji).
+  - A number that is already signed up (backend: "You are already on the waitlist", or 409 if two sign-ups
+    race) now shows "You're already on the list" with "This number is already signed up. We'll be in touch
+    before launch." instead of "Welcome, <name>!".
+  - This also removes an old problem: in V128 the "Who's it for?" switch was covered by boxes and unreadable
+    in Dark and GenZ (and grey on violet in Light). The dropdowns use the form's own field style in every mode.
+  - GenZ sign-up form redesigned in the V127 page style (was the older beige box with a hard purple shadow and
+    yellow button): a rounded card (32 px corners) in a GenZ pastel that differs from the hero card behind it
+    (mint over a lilac hero, lilac over pink, pink over mint), Archivo heading, white rounded fields, the
+    page's lime pill button, a black round close button, a darker blurred backdrop; the open lists are white
+    and rounded like the fields with a soft shadow and lilac highlight; errors in deep pink. Normal mode's form
+    is unchanged. (genz.css, plus a few lines in script.js that pick the card colour.)
+  - Checked against the backend's rules field by field (asked for by the App agent) and 4 gaps fixed with the
+    user's OK:
+    1. Email: the page now uses the same rules as the server (no leading/trailing/double dots, no commas or
+       spaces, a proper domain ending in letters), so addresses like "a..b@x.com" or "user@x.123" are caught
+       on the page with "Please enter a valid email address." instead of failing later.
+    2. Phone: each of the 26 countries now has its real mobile rule (length and first digits, from the
+       national numbering plans), like India already had: e.g. UK 10 digits starting 7, UAE 9 starting 5,
+       USA/Canada 10, Australia 9 starting 4, Germany 10-11 starting 15/16/17, Japan 10 starting 70/80/90,
+       New Zealand 8-10 starting 2, Malaysia 9-10 starting 1. A typed country code ("+44", "0044") or a
+       leading 0 is dropped first; spaces, dashes, brackets and dots are ignored. Wrong numbers get e.g.
+       "Please enter a valid mobile number for the United Kingdom (10 digits)." Everything sent stays within
+       the 15-digit world limit the server checks. Landlines are turned away (the waitlist asks for a mobile).
+    3. Changing "Who's it for?" clears the gender, so it is picked again for the right person (before, "Woman"
+       silently became "Daughter").
+    4. If the server still rejects a detail, the message names it ("Please check your email address.",
+       "Please check your mobile number and country code.", ...) and jumps to that field; other server
+       problems keep the general "We could not join the waitlist right now" message.
+    Confirmed OK without changes: name (trimmed, spaces tidied, max 80), India numbers, "+44"-style codes,
+    leading zeros dropped, SELF/CHILD, female/male, only the Content-Type header sent.
+  - Files: index.html (the two dropdowns, the country list with flags and names, the "already" text),
+    script.js (gender list follows "Who's it for?", the checks, sending gender, the "already" message, the
+    custom open list and the flag in the field), responsive.css (prompt, arrows, list design, flag field).
+
+TESTED (prototype, port 8130)
+- Dark loader: shows the V128 look again (blue-black, grey words); opening in Dark and switching GenZ <-> Normal
+  Dark finish cleanly.
+- Support page: 1440/820/390, Light and Dark, no sideways scroll, no errors; footer "Support" link opens it.
+- GenZ button: Light, Dark and GenZ at 1024 and 390, both directions, phone menu; header height same as V128.
+- Mode switches from deep in the page land at section 1 both ways (Light and Dark).
+- SEO pages and Support at 1024 and 390 in Light and Dark: white / Support theme, no sideways scroll.
+- Section markers at 1440: Light, Light over a blue section, Dark and Dark over a blue section; the current
+  dot is bold, hover shows the name; hidden at 820 and in GenZ; no errors.
+- Waitlist (with a stand-in server, so no real sign-ups were sent): both dropdowns start empty; each missing
+  answer shows its message and gets the focus; the gender list follows "Who's it for?"; a new sign-up sends
+  profile_for + gender and shows "Welcome"; "already signed up" replies show "You're already on the list".
+  Looked at Light 1440, Dark 820 and GenZ 390: readable, matches the other fields, no sideways scroll, no errors.
+- Open lists: mouse pick (Canada: field shows the Canadian flag + "+1"), keyboard open/move/pick, typing
+  "sw" jumps to Switzerland, Escape closes only the list, a phone tap opens it inside the screen; Light 1440,
+  Dark 1440 and GenZ 390 looked at; a full sign-up sends the chosen country's code (+44 for the UK).
+- Mobile rules: 33 real-format numbers across all 26 countries (with spaces, dashes, brackets, a leading 0
+  or a typed country code) all accepted and sent in the right +code form; 10 wrong ones (too short, wrong
+  first digit, landlines) all stopped with the country's message.
+- GenZ form: 1440 (card, country list, error) and 390 (form, error, "Welcome" message); card colour differs
+  from the hero; no sideways scroll, no errors; Normal-mode form unchanged. The real server has not been tried; the teammate should test one real sign-up.

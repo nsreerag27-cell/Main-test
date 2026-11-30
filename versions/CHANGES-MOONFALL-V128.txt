@@ -1,0 +1,38 @@
+MOONFALL V128 · built on V127 (live) · RELEASED 28 Nov 2026 (approved by the user)
+
+WHAT CHANGED (GenZ mode only; Normal mode Light and Dark are unchanged)
+1) GenZ footer: the giant "Soulvved" word now shows at the bottom of the green footer, exactly as in
+   Normal mode: same font (Mona Sans, wide, tight letters), same size, same white fade from top to
+   bottom, and the same rise-up as the footer comes into view.
+   Files: genz.css (the word itself was already on the page, hidden in GenZ).
+
+2) GenZ loading screen (shown when switching Normal -> GenZ, and when the page opens in GenZ).
+   It works exactly like the Normal-mode loader (same multi-language "Soulvved" reel, same font,
+   same plain centred words, same timing); only the look is GenZ:
+   - Each word in its own GenZ colour: lime, pink, mint, lilac, butter, rani pink (repeating); the last
+     word ("Soulvved" in the visitor's language) lands in lime. Was: all grey.
+   - Background (inspired by the user's poster): GenZ ink black with two diagonal bands of bold rounded
+     cones, bottom left and top right, leaving the middle clear for the words. Was: plain near-black.
+     - The cones take the colour of the word on screen and change with it.
+     - They shrink and fade out as they reach the middle.
+     - The top-right band is the bottom-left band turned half a circle: both sides have exactly the same
+       number of cones and every cone points to its own corner.
+     - The staggered grid starts exactly at the screen corner, so the outer cones line up evenly along the
+       edges, with a cone in the corner and at both ends of each band; only cones that fit fully on screen
+       are drawn (none cut by the edge), and no cone is left on its own.
+     - Drawn for the exact screen size (and redrawn if the window is resized during loading); phones use
+       smaller, closer cones in steeper, wider bands.
+   - White logo as before, and a lime progress line at the bottom. Was: violet line.
+   Files: genz.css (colours, cone layer), index.html (the loader script draws the cones and changes their
+   colour with the words).
+
+Tried along the way and removed (not in this release): the 13 animation-review fixes; a sticker-style loader
+on a pastel card; the hero chat's doodle wallpaper as the loader background; a fixed pink-to-lilac cone gradient.
+
+FILES: genz.css, index.html (also all ?v= tags now 128 and the version meta "Moonfall V128").
+
+TESTED
+- Footer word: 1440 desktop and 375 phone in GenZ; no sideways scroll, no errors.
+- Loader: every word colour matches its cones; switching Normal -> GenZ and GenZ -> Normal at 1915x907,
+  1536x730, 1440x900 and 390x844 finishes cleanly with no errors and no sideways scroll; cones per side
+  64 / 46 / 46 / 37, none cut by the screen edge (each outline measured); Normal loaders unchanged.

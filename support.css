@@ -1,0 +1,158 @@
+/* =====================================================================
+   SOULVVED SUPPORT PAGE · prototype v4 ("senior designer" pass, the user's 8 rules)
+   1 no stripes on cards · 2 no coloured shapes behind icons · 3 no emoji (line icons only) · 4 cards only behind
+   things you can tap · 5 one main focus ("Write an email") · 6 colour only where it means something
+   (violet = you can tap it, night blue = urgent; everything else ink and grey) · 7 a strict 12-column grid with
+   one 24 px gutter and an 8 px spacing rhythm · 8 nothing that carries no information (no breadcrumb, sign-off,
+   dividers, bullets or decorative lines). Home-page colours, Mona Sans, menu, buttons and footer as Normal mode.
+   ===================================================================== */
+body.sp{
+ --bg:#E2E0FB; --sf:#FFFFFF; --tx:#120F2B; --mu:#4D4870; --ln:rgba(18,15,43,.12); --ac:#5B4BFF;
+ --night:#0E0C24; --night2:#1C1749; --on-night:#F2F0FF;
+ --btn:#120F2B; --btn-t:#FFFFFF; --shadow:0 34px 70px -44px rgba(28,23,96,.55);
+ --h:'Mona Sans','Hanken Grotesk','DM Sans',system-ui,sans-serif; --b:var(--h);
+ --ease:cubic-bezier(.23,1,.32,1);
+ background:var(--bg); color:var(--tx); font:400 17px/1.6 var(--b);
+}
+html.dark body.sp{
+ --bg:#09070C; --sf:#141117; --tx:#F7F1F3; --mu:#A69FA8; --ln:rgba(247,241,243,.12); --ac:#8B7FFF;
+ --night:#121B55; --night2:#1C2C85; --on-night:#F2F3FA;
+ --btn:#F7F1F3; --btn-t:#09070C; --shadow:0 0 0 1px rgba(247,241,243,.1);
+ background:var(--bg); color-scheme:dark;
+}
+html:has(body.sp){background:#E2E0FB}
+html.dark:has(body.sp){background:#09070C}
+body.sp ::selection{background:var(--ac);color:#fff}
+body.sp :focus-visible{outline:2px solid var(--ac);outline-offset:3px;border-radius:8px}
+body.sp a{color:inherit}
+body.sp h1,body.sp h2,body.sp h3{font-family:var(--h);color:var(--tx);margin:0}
+
+/* menu bar: exactly the home page's floating pill (lv.css / lvd.css) */
+body.sp nav.pn{top:calc(env(safe-area-inset-top,0px) + 12px);left:12px;right:12px;border-radius:999px;padding:9px 10px 9px 22px;
+ background:rgba(255,255,255,.55)!important;-webkit-backdrop-filter:blur(18px) saturate(1.4)!important;backdrop-filter:blur(18px) saturate(1.4)!important;
+ border:1px solid rgba(255,255,255,.7)!important;box-shadow:0 14px 34px -22px rgba(20,14,60,.45)!important}
+body.sp nav.pn::before{display:none}
+html.dark body.sp nav.pn{background:rgba(9,7,12,.72)!important;border-color:rgba(247,241,243,.09)!important;box-shadow:0 14px 34px -20px rgba(0,0,0,.9)!important}
+body.sp .pn .pl a{color:var(--mu);font-family:var(--b)}
+body.sp .pn .pl a:hover,body.sp .pn .pl a[aria-current]{color:var(--tx)}
+body.sp .pn .pl a[aria-current]{font-weight:600}
+body.sp .tg>span:first-child{color:var(--mu);font-family:var(--b)}
+@media (max-width:640px){body.sp nav.pn{left:8px;right:8px;padding-left:16px;border-radius:24px}}   /* two rows on phones: rounded corners, not an oval */
+
+.sp-main{max-width:1128px;margin:0 auto;padding:clamp(120px,13vw,160px) clamp(20px,4vw,24px) 120px}
+/* the grid: 12 columns, one gutter; every section sits on it */
+.sp-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px}
+.sp-grid+.sp-grid{margin-top:120px}
+body.sp p,body.sp li,body.sp h1,body.sp h2,body.sp h3{text-wrap:pretty}
+
+/* buttons: exactly the home page's (Light: ink, violet on hover; Dark: warm white, soft lilac on hover) */
+.sp-btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:17px 28px;border-radius:999px;background:var(--btn);color:var(--btn-t)!important;
+ font:600 16px/1 var(--b);text-decoration:none;white-space:nowrap;box-shadow:none;transition:background .35s var(--ease),transform .35s var(--ease)}
+.sp-btn:hover{background:#5B4BFF;color:#fff!important;transform:translateY(-2px)}
+.sp-btn:active{transform:translateY(1px)}
+html.dark .sp-btn:hover{background:#D9D4FF;color:#09070C!important}
+/* the home page's outline ("ghost") button */
+.sp-copy{min-height:48px;padding:16px 24px;border-radius:99px;border:1px solid rgba(18,15,43,.14);background:rgba(255,255,255,.55);color:var(--tx);font:600 16px/1 var(--b);cursor:pointer;transition:background .35s var(--ease)}
+.sp-copy:hover{background:#fff}
+.sp-copy.ok{color:var(--ac)}
+html.dark .sp-copy{background:rgba(247,241,243,.08);border-color:rgba(247,241,243,.16)}
+html.dark .sp-copy:hover{background:rgba(247,241,243,.16)}
+
+/* 1 · hero: cols 1-7 heading, cols 8-12 the one main action */
+.sp-hero{align-items:end}
+.sp-hero-txt{grid-column:1/8}
+.sp-hero h1{font:800 clamp(46px,6.3vw,86px)/.92 var(--h);font-stretch:125%;letter-spacing:-.045em;white-space:nowrap}
+.sp-lead{margin:24px 0 0;max-width:30em;color:var(--mu);font-size:clamp(17px,1.8vw,20px);line-height:1.55}
+.sp-contact{grid-column:8/13}
+.sp-mail{margin:0;font:700 clamp(21px,2.2vw,28px)/1.2 var(--h);letter-spacing:-.02em;white-space:nowrap;user-select:all}
+.sp-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.sp-note{margin:16px 0 0;color:var(--mu);font-size:15px;line-height:1.5}
+
+/* section heads */
+.sp-head{grid-column:1/-1;margin-bottom:40px}
+.sp-head h2{font:700 clamp(26px,3vw,34px)/1.1 var(--h);font-stretch:112%;letter-spacing:-.035em}
+.sp-head p{margin:8px 0 0;max-width:40em;color:var(--mu);font-size:17px;line-height:1.55}
+
+/* 2 · three plain columns, 4 grid columns each: no card, no bullets, no dividers */
+.sp-group{grid-column:span 4}
+.sp-group>svg{display:block;width:24px;height:24px;fill:none;stroke:var(--tx);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.sp-group h3{margin:16px 0 0;font:700 19px/1.3 var(--h);letter-spacing:-.01em}
+.sp-group ul{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:12px}
+.sp-group li{color:var(--mu);font-size:16px;line-height:1.5}
+
+/* tappable rows: the only cards on the page (cards = you can tap it) */
+.sp-row{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:24px;margin-top:48px;padding:24px 32px;border-radius:24px;
+ background:var(--sf);color:var(--tx);text-decoration:none;transition:transform .2s var(--ease),box-shadow .2s var(--ease)}
+.sp-row-txt{display:grid;gap:4px;min-width:0}
+.sp-row-txt b{font:700 19px/1.3 var(--h);letter-spacing:-.01em}
+.sp-row-txt span{color:var(--mu);font-size:16px;line-height:1.5}
+.sp-row-go{flex:none;color:var(--ac);font:600 16px var(--b);text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px}
+.sp-row:hover{box-shadow:0 18px 40px -28px rgba(18,15,43,.5)}
+.sp-row:active{transform:translateY(1px)}
+html.dark .sp-row{box-shadow:inset 0 0 0 1px var(--ln)}
+html.dark .sp-row:hover{box-shadow:inset 0 0 0 1px rgba(247,241,243,.24)}
+
+/* 3 · urgent: night blue means urgent */
+.sp-urgent .sp-row{margin-top:0}
+.sp-row-urgent{background:linear-gradient(135deg,var(--night2),var(--night))!important;color:var(--on-night)}
+.sp-row-urgent .sp-row-txt span{color:rgba(242,240,255,.78)}
+.sp-row-urgent .sp-row-go,.sp-row-urgent .sp-row-txt b{color:#fff}
+
+/* 4 · steps: a real sequence; numbers in ink, no decorative line */
+.sp-steps ol{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:24px;list-style:none;margin:0;padding:0;counter-reset:s}
+.sp-steps li{counter-increment:s;display:grid;gap:8px;align-content:start}
+.sp-steps li::before{content:counter(s);display:grid;place-items:center;width:40px;height:40px;margin-bottom:8px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--tx);
+ color:var(--tx);font:700 16px var(--h)}
+.sp-steps b{font:700 19px/1.3 var(--h)}
+.sp-steps span{color:var(--mu);font-size:16px;line-height:1.5;max-width:22em}
+
+/* footer: exactly the home page's Normal-mode footer (lv.css + lvd.css) */
+body.sp .ft{position:relative;z-index:1;margin-top:0;padding:84px 6vw 0;border-radius:40px 40px 0 0;border-top:0;color:#fff;overflow:hidden;
+ background:radial-gradient(ellipse 85% 120% at 50% 92%,#1B1F8E 0%,#1D2394 10%,#222A9F 22%,#2B38B2 34%,#3342C0 48%,#3A4CCB 62%,#3F52D4 78%,#4256DA 100%)!important}
+body.sp .ft::before,body.sp .ft::after{display:none!important}
+body.sp .ft-top{grid-template-columns:1.3fr 1fr;gap:48px}
+body.sp .ft-v{margin:0 0 22px;filter:drop-shadow(0 0 10px rgba(255,255,255,.35)) drop-shadow(0 8px 18px rgba(8,12,70,.35))}
+body.sp .ft-v .v1{fill:#E4E1FF;opacity:1}
+body.sp .ft-v .v2{fill:#fff;opacity:1}
+body.sp .ft h2{font-family:var(--h)!important;font-weight:700!important;font-stretch:112%;letter-spacing:-.035em!important;font-size:clamp(40px,5.2vw,80px)!important;line-height:.98!important;color:#fff;margin:0 0 26px}
+body.sp .ft .ft-lead{margin:-4px 0 22px;color:rgba(255,255,255,.84);font-size:17px;line-height:1.5}
+body.sp .ft .ft-btn{display:inline-block;background:#fff!important;color:#120F2B!important;font:600 16px var(--b);padding:14px 26px;border-radius:999px;box-shadow:none;text-decoration:none}
+body.sp .ft .ft-btn:hover{background:#D6D0FF!important;color:#120F2B!important}
+body.sp .ft-cols{gap:24px}
+body.sp .ft-cols h3{font:500 13px var(--b)!important;letter-spacing:0;text-transform:none;color:rgba(255,255,255,.7)!important;margin:0 0 14px}
+body.sp .ft-cols a{display:flex;align-items:center;min-height:48px;font:500 16px/1.4 var(--b);color:#fff;opacity:.92}
+body.sp .ft-cols a:hover{color:#D6D0FF}
+body.sp .ft-bot{position:relative;z-index:1;margin-top:56px;padding-top:18px;border-top:1px solid rgba(255,255,255,.2);color:rgba(255,255,255,.76);font:400 14px var(--b)}
+body.sp .ft-up{color:#fff;font-weight:600}
+body.sp .lv-word{display:block;text-align:center;font:700 clamp(90px,21vw,360px)/.8 var(--h);font-stretch:120%;letter-spacing:-.06em;
+ background:linear-gradient(180deg,rgba(255,255,255,.42),rgba(214,208,255,.12) 70%,rgba(255,255,255,0) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+ margin:40px -6vw 0;padding-bottom:.04em;translate:0 calc((1 - var(--fp,1)) * 140px);user-select:none;pointer-events:none;white-space:nowrap}
+/* Dark mode footer (lvd.css) */
+html.dark body.sp .ft{color:#F2F3FA;background:linear-gradient(180deg,#1C2C85 0%,#18267A 25%,#121B55 55%,#0D1238 80%,#09070C 100%)!important}
+html.dark body.sp .ft-v{filter:drop-shadow(0 8px 18px rgba(0,0,0,.45))}
+html.dark body.sp .ft-v .v1{fill:#8E9BFF}
+html.dark body.sp .ft-v .v2{fill:#F7F1F3}
+html.dark body.sp .ft h2{color:#F2F3FA}
+html.dark body.sp .ft .ft-btn{background:#F2F3FA!important;color:#09070C!important}
+html.dark body.sp .ft .ft-btn:hover{background:#D9D4FF!important;color:#09070C!important}
+html.dark body.sp .ft-cols a:hover{color:#D9D4FF}
+html.dark body.sp .lv-word{background:linear-gradient(180deg,rgba(242,243,250,.38),rgba(142,155,255,.08) 70%,rgba(242,243,250,0) 100%);-webkit-background-clip:text;background-clip:text}
+@media (max-width:640px){body.sp .ft{border-radius:28px 28px 0 0}}
+@media (prefers-reduced-motion:reduce){body.sp .lv-word{translate:none}}
+
+/* tablet and phone: the same grid, fewer columns used */
+@media (max-width:900px){
+ .sp-hero-txt,.sp-contact{grid-column:1/-1}
+ .sp-contact{margin-top:40px}
+ .sp-grid+.sp-grid{margin-top:96px}
+}
+@media (max-width:640px){
+ .sp-hero h1{white-space:normal;font-size:clamp(42px,12.5vw,56px)}
+ .sp-group{grid-column:1/-1}
+ .sp-group+.sp-group{margin-top:40px}
+ .sp-row{flex-direction:column;align-items:flex-start;padding:24px}
+ .sp-steps ol{grid-template-columns:1fr;row-gap:32px}
+ .sp-acts .sp-btn,.sp-copy{flex:1 1 100%}
+ .sp-mail{white-space:normal;overflow-wrap:anywhere}
+}
+@media (prefers-reduced-motion:reduce){.sp-btn,.sp-copy,.sp-row{transition:none}}
