@@ -1,0 +1,407 @@
+MOONFALL V137 · PROTOTYPE (not released) · 2 Dec 2026
+Built on: V136.
+Status: prototype only, in D:\Soulvved Claude\prototypes\moonfall-v137 (http://localhost:8140). Waiting for the user's "yes".
+
+WHAT CHANGED (Normal mode only, Light and Dark; GenZ is untouched)
+- Light and Dark now share one design. The moving contour lines ("threads") are the background in both modes.
+  Dark uses soft warm-white lines and no light bands. Colours and fonts are the same as before.
+- Section 1 (hero) is unchanged.
+- Sections 2, 3 and 4 are now one pinned "card stage", 8 steps long. The cards follow the scroll in both directions:
+  1. Scrolling out of the hero: the stacked profile cards split, three to the left and three to the right.
+     The "Why we built Soulvved" film rises into the middle, with the heading and the "Read our story" button
+     below it (no box around them).
+  2. The cards drop into a half wheel at the bottom of the screen. Words above:
+     "Finding a partner today means picking a side." / "Your parents' way, or yours. Until now, nothing was made for both of you."
+  3. The wheel turns; a biodata card comes to the top.
+     "Matrimony sites are made for parents." / "Biodata, filters and long forms. The two people getting married meet last."
+  4. A swipe card ("3 km away", cross and heart) comes to the top.
+     "Dating apps are made for the two of you." / "But nobody knows who is serious, and your family has no place in it."
+  5. "Soulvved puts both in one app." / "You meet the person first. Your families connect only when you both say yes."
+  6. "It starts with what [phone icon] you're looking for." / "Before you see anyone, you choose your intent. So you only meet people who want the same thing."
+  7. The three intents appear (Just Starting Out / Open to Right Match / Ready for Marriage). Picking one (click or
+     arrow keys) brings a card with that intent to the top of the wheel.
+  8. The little blue phone icon opens up into a window that fills the screen and becomes section 5
+     ("From hello to families meeting, in four steps." and the 3D phone), with no jump.
+- Old words come out softly blurred, new words come in from a blur; nothing else fades up.
+- The side dots still work (three markers for "Why we built it", "Two worlds", "Intent").
+- Phones and tablets: same stage, sizes worked out for the screen (bigger cards and a higher wheel on tall screens).
+- Reduce motion / no JavaScript / GenZ: a plain stacked page with the same words.
+
+ROUND 2 (user's feedback, 2 Dec)
+- No special faces: the biodata and swipe cards are gone; the wheel holds the 13 plain profiles.
+- The hero stack stays the real, clickable stack until the split actually starts; the split now begins from the
+  stack's current front card and position (before, scrolling back up showed a non-clickable copy in the wrong place).
+- New word change: each word slides up into view inside its own line, and leaves upwards the same way (no blur).
+- Headings are all one colour (black in Light, white in Dark).
+- The little phone icon is removed. The full stop in "...you're looking for." is logo blue (#5B4BFF) and opens as a
+  blue circle that fills the screen and becomes section 5.
+- The chosen intent's card keeps its normal badge colour; only the enlarging stays.
+- Film edge seam: the film sits on whole pixels and is drawn as a plain part of the page while still (a separate GPU
+  layer made a hairline at its edge on scaled screens). To be confirmed on the user's screen.
+- Wording of "Matrimony sites..." / "Dating apps..." unchanged.
+
+ROUND 3 (user's feedback, 2 Dec)
+- Picking an intent turns the wheel so the nearest card with that intent comes to the top (smoothly, about half a
+  second), and that card's badge enlarges as before.
+- Light mode: the page is plain white (the "sec2" reference): the lavender glows and the hero's lavender sky are off;
+  the contour lines stay. Sections 5-8 (How it works, For parents, Safety, Your story) sit on a soft sky blue (the
+  "sec5" reference); the shared background fades to it and back to white before the FAQ. With the card stage, the
+  switch happens under the growing blue circle, which now uses the same sky blue. Rant booth and footer keep their
+  own blues. Dark mode is unchanged.
+- Hero: "Matrimony, reimagined" is plain bold words in the headline's colour (no pill, no dot), in Light and Dark.
+- Hero buttons use Flaticon UIcons shapes (rounded cross, solid star, solid heart), copied in as small inline SVGs
+  (no icon font is loaded). Flaticon's free licence asks for a credit line (e.g. "Icons: Uicons by Flaticon").
+- The "Move your pointer and try ✕ ★ ♥" line is removed (phones' "Swipe the card..." line too; script.js guarded).
+
+ROUND 4 (user's feedback, 2 Dec)
+- Light: only section 5 (How it works) is sky blue. From "Two logins. One family decision." onwards (For parents,
+  Safety, Your story, FAQ) the page is white like the hero. The rant booth and the footer take the same sky blue.
+- On white, the login cards, the "I am" switch and the light Safety cards got a thin outline so they keep their shape.
+
+ROUND 5 (user's feedback, 2 Dec)
+- Hero eyebrow is "Matrimony, reimagined." (with the full stop). The like button is black in Light (Dark unchanged).
+- The "Why we built" film no longer uses near-black or near-white backgrounds: the base is deep teal (#0E2F36) in
+  both modes and the three light-lavender scenes are soft peach (#FFE4D6). (The film's CSS is generated by
+  docs/tools/gen_wyv.py: the teal is set as an override in cs.css; copy the same values into the generator and the
+  film markup when releasing.)
+- Section 5 is its own sky-blue panel again, with the rounded bottom corners it had before (page white/near-black below).
+- "Read our story" works: the text layer of the stage was lying over it and swallowing the click.
+- The SEO-page headline effect (logo-blue gradient on the key words) is on the stage headings, the "Why we built
+  Soulvved" word and the headings of For parents, Safety, Invite and FAQ, in Light and Dark. Not on "How it works",
+  the rant booth or the footer.
+
+ROUND 6 (user's feedback, 2 Dec)
+- The gradient effect now runs once across the whole key phrase, as on the SEO pages ("Questions families ask"),
+  instead of starting again on every word. It also continues correctly when the phrase wraps onto a second line.
+- New gradient words: "looking for" in "It starts with what you're looking for." (the blue full stop stays) and
+  "Their blessing." in the hero, in Light and Dark.
+- Two worlds, new wording:
+  "Traditional matrimony sites are made for parents." / "Rows of biodata and filters. Finding someone you truly
+  click with there is hard."
+  "On dating apps, serious is rare." / "Few people there want a life partner. And when you do find one, your parents
+  don't trust where you met."
+- Light mode: How it works (section 5), the rant booth and the footer use black text. Their sky blue is a little
+  lighter so black reads well. Buttons there are black, step dots and side dots are dark, thought cards are
+  frosted white with black text, the optional name + email fields are dark-on-light.
+- Footer logo (the two V's): logo blue (#5B4BFF) + black, no glow. The big "Soulvved" word fades from black.
+- Dark mode colours of these sections are unchanged.
+
+ROUND 7 (user's feedback, 2 Dec)
+- Dark mode: the gradient words use the Light colours, the other way round: they start light violet (#8a7dff)
+  and end deep violet (#2e1a8c). Light mode is unchanged (deep violet into light violet).
+- The full stop in "...you're looking for." takes the colour of section 5 (sky blue #9DB5E8 in Light, midnight
+  blue #1C2C85 in Dark), so the growing circle is already the next section's colour.
+- Letters hanging below the line ("g" in "looking", "picking") were cut off in the stage headings; fixed.
+- Film edge: a 2 px ring in the page colour is drawn over the film's rounded edge, so the corners stay smooth
+  (they were drawn with jagged steps).
+- Film captions are centred under the headline (e.g. "Someone else had already picked them" sat to the left).
+  Copy this into docs/tools/gen_wyv.py when releasing: .wv-cap.dn margin-left/right auto; .wv-cap padding-left .22em.
+- Safety ("Respect is built in."): on desktop the six blocks have different sizes, like the GenZ "Your story" grid:
+  First call big (2x2), Contact details and Links small and stacked, Report and block tall, Real people and
+  Block and pause wide along the bottom. Tablets and phones keep the old 2-column / 1-column layout. Long text
+  in the pills stays inside the blocks (the long link is shortened with "...").
+- "Your story, on your terms.": "on your terms." has the gradient (Light and Dark).
+
+ROUND 8 (user's feedback, 2 Dec)
+- Rant booth: "Share your thoughts" is black with white words in Light and white with black words in Dark (also
+  before anything is typed), and sits in the exact middle of the text field's height.
+- "For parents" is now "For families" (side-dot name), since it covers you, your parents and relatives.
+- The section is redesigned with no switch: two logins side by side, "Your login" (white, outlined) and
+  "Your family's login" (ink; the other way round in Dark). Each shows two small app pills and what that login
+  does (only real app features). Between them: two "Yes" chips joined by a heart on a thin line, "Families
+  connect only when you both say yes." Phones and tablets: the same, stacked (the old phone version #m5 is hidden).
+  Design skills used: frontend-design (plan) and emil-design-eng (motion).
+- GenZ button (Normal mode): a soft logo-blue halo glows out once every 10 seconds (about 1.6 s, then rests),
+  starting 3 s after load; it stops while the pointer is on it and is off in GenZ mode. Glow only, no movement.
+- SAMPLES waiting for the user's pick (prototype-only switches, remove when releasing):
+  - Marquee ("Your choice / Their blessing / Two families / One yes"): ?mq=a (gradient words), ?mq=b (italic
+    serif words, Instrument Serif from Google Fonts), ?mq=c (tall narrow letters, sky blue + black).
+  - Your story photos: ?stset=a, ?stset=b, ?stset=c (Unsplash; set lists are in lv.js under SETS).
+
+ROUND 9 (user's feedback, 2 Dec)
+- GenZ button (Normal mode): the glow now comes every 5 seconds, a soft neon halo in the button's own lime
+  (#D7FF3C) that spreads out for about 1.6 s, then rests. Starts 3 s after load, pauses on hover, off in GenZ.
+- "For families" made simple: no boxes, no pills. Heading "Two logins. One family decision.", then two plain
+  columns ("Your login" / "Your family's login") with a thin line between them, the closing line "Families connect
+  only when you both say yes." and the button. On phones the columns stack.
+- Marquee: sample B is now permanent ("Your choice" / "One yes" in the page font, black (white in Dark);
+  "Their blessing" / "Two families" in a soft italic serif, Instrument Serif from Google Fonts, logo blue).
+  The ?mq samples are removed.
+- Your story photos: the user picks the three by hand. Prototype-only helper page pick-story.html (pool of photos +
+  paste an Unsplash link) and a ?st=... preview switch in lv.js. REMOVE BOTH when releasing; the chosen three go into
+  lv.js as the real photos. The ?stset samples are removed.
+- The user's picks are now the real photos: The spark = G1 (couple with chai at a stall, assets/couples/hero-chai.jpg,
+  the same photo GenZ uses), The ask = S1 (two coffees, hands on a dark table, Unsplash photo-1718459724319-631e707cff92),
+  The forever = A4 (holding hands, bangles and flowers, Unsplash photo-1740417265999-42c749fcbed3).
+
+ROUND 10 (user's feedback, 2 Dec)
+- GenZ button glow: during the glow the button itself also turns neon lime (#D7FF3C, dark sparkle) for about
+  1.2 s, then eases back to its normal look. Still every 5 seconds.
+- Footer (Light): the logo's two V's are back to their original colours (pale lavender + white with the soft
+  shadow); the round-6 blue + black override is removed. The rest of the footer stays black text.
+- FAQ (Light): the question boxes are soft lavender (#EEEDFF) with a thin lavender line (#D2CEFF), so they show on
+  the white page. Dark unchanged.
+- For families: the two columns sit inside one rounded box of the same colour (Light lavender; Dark the FAQ's
+  dark box). The line between them is lavender in Light. On phones the box holds the two stacked parts.
+
+ROUND 11 (user's feedback, 2 Dec)
+- Footer V's (Light): the logo's own colours, measured from logo-light.png: violet #5B4BFF and deep violet #2E1A8C.
+- GenZ stickers: the camera-focus brackets and the resize/turn handles are gone. In their place the "StickerPeel" idea
+  from React Bits (the user's prompt): hover a sticker or a headline pill and the edge or corner nearest the pointer
+  peels back (25 %) and shows the light-grey back with a soft curl and shadow; press and it peels further (40 %),
+  lifts a little, swings around the point you hold while you drag, and can be thrown (it slides to a stop and bounces
+  off the edges of its area: the hero card, or the "So we merged the group chats" section). A small "drop" peel plays
+  once when the stickers first appear. Works on the 5 hero stickers, the sparkle, the "pick." and "fam" pills and the
+  9 merge stickers. Touch: press to peel and drag. Reduced motion: the peel snaps, no swing or throw.
+  The hero hint now reads "Try it: tap the background to change its colour. Peel the stickers with your pointer, drag
+  them and throw them around." (Tapping the hero background still cycles lilac / pink / mint.)
+- How it is built (ADAPTED, not the React code): the React component draws each sticker as a flat picture in WebGL.
+  Our stickers are live text in different shapes (bubble, cloud, pill, circle), so a new plain-JS file peel.js does the
+  same fold directly on the page: the front is cut along the fold line and the cut-off part is drawn again, mirrored
+  across the fold, with the sticker's own shape and a grey back. Same springs, swing and throw physics, no WebGL, no
+  library, one shared animation loop that sleeps when nothing moves. The gloss / matte / holo finishes of the React
+  component are not included (not asked for).
+- Files: NEW peel.js; changed genz.js (old design-tool and bracket code replaced by peel hooks), genz.css (peel
+  styles; stickers take --sw swing and --ls lift variables), index.html (peel.js script tag before genz.js, the four
+  bracket boxes removed, new hint). GenZ only; Normal mode untouched.
+- Tested: hover peel on the round, bubble, cloud and pill shapes; hold-hover does not flicker; drag moves the sticker
+  (and the merge stickers keep their new place); GenZ off removes every fold and restores positions, on again
+  re-attaches; 390 px: no sideways scroll; no console errors. (The test browser runs at about 2 frames a second, so the
+  motion itself should be judged on the user's screen.)
+
+ROUND 12 (user's feedback, 2 Dec)
+- Lag (GenZ page and stickers). Two causes found in the code and fixed (smoothness still to be judged on the
+  user's screen; the test browser can't measure it):
+  1. GenZ scroll loop (genz.js frame): on every scroll frame it changed styles and then measured the page several
+     times, forcing the browser to redo the page layout mid-frame (up to 4-5 times per frame). Now it measures first,
+     then changes styles; section 2's height is measured once per screen size; styles and CSS variables are only
+     written when their value actually changes (before, three variables that restyle the whole Two-worlds section
+     were rewritten every frame).
+  2. Sticker peel (peel.js): the animation read each sticker's size right after restyling another sticker (an extra
+     layout per sticker per frame). Sizes are now measured only when the pointer arrives or presses. The fold's
+     shadow uses one soft shadow instead of two.
+- Normal mode 3D phone: shows the same four screens as the GenZ phones (profile card, interest accepted + chat,
+  proceed to parents, parents' chat). The 3D phone already looked for screens/screen-1..4.png (they were missing,
+  which caused the 4 old "404" console messages); those four pictures are now made from the GenZ phone screens
+  (780 x 1688 px). screens/README.txt explains how to swap them. GenZ phones unchanged.
+- GenZ Two worlds ("So we merged the group chats."): all the floating stickers are removed. Instead six word blocks
+  (SO / WE / MERGED / THE / GROUP / CHATS.) in the GenZ colours (pink, butter, mint, lilac, white, lime) fall into
+  the section one after another when it comes into view and stack on the floor so the tower reads top to bottom.
+  They have gravity: grab any block (mouse or finger), lift it, swing it, throw it, and it falls back, knocks into
+  the others and can be rearranged. Inspired by the user's reference recording (letter blocks that drop and get
+  thrown around).
+  - Physics: Matter.js 0.19.0 (MIT licence, open source), loaded from cdnjs only when GenZ is on and the section is
+    near the screen. Its loop runs only while something moves and the section is on screen.
+    AT RELEASE: decide whether to keep loading it from cdnjs or copy the file into assets/ (ask the user).
+  - Blocks are released one by one on physics time (not a timer), so they always land in reading order, even on a
+    slow phone. Switching GenZ off resets them; next time they drop again.
+  - Block size follows the screen (fits 1440, 820 and 390 widths); on phones the page still scrolls when you swipe
+    on the empty dark area; only the blocks themselves catch the finger.
+  - Reduced motion: the tower is already standing (no drop); dragging still works. Without JavaScript or if the
+    library can't load: the six blocks show as a still stacked column.
+  - The sentence stays as hidden text for screen readers.
+- Files: NEW blocks.js, NEW screens/screen-1..4.png (+ README.txt rewritten); changed genz.js (scroll loop),
+  peel.js, genz.css (blocks styles, single shadow), index.html (blocks markup instead of the stickers, blocks.js tag).
+- Tested: drop order, stacking and sleep (no loop when still) at 1440, 820 and 390; grab-lift-throw (block flew to the
+  wall, fell, others toppled and settled); GenZ off/on rebuilds; Normal Light/Dark 3D phone shows the new screens;
+  no sideways scroll. One console message seen once while switching modes on a tablet size ("createLinearGradient ...
+  non-finite", from older drawing code, not reproducible in repeated tries); left as is.
+
+ROUND 13 (user's feedback, 3 Dec)
+1) GenZ Safety: the effect from the user's recording + its yellow
+- The Safety board is now the recording's yellow (#FFF700).
+- Moving the mouse over it leaves a thick black liquid ink trail that tapers and shrinks away in about a second.
+  Where the ink passes, black text and the black pills turn white, with a thin rainbow edge (as in the recording).
+- How: ink.js draws the ink shape twice on two small WebGL canvases laid over the board (one flips the colours,
+  one takes the colour back out, so the inside reads black and white). Drawn at 60% size; it only runs while ink is
+  on screen and stops when the mouse leaves. Mouse only (phones and tablets see the plain yellow board), off for
+  "reduce motion", off if the browser has no WebGL.
+2) GenZ hero chat: type anything, Mom answers
+- The three quick-reply buttons are gone; the box says "Ask Mom anything..." (Amma in the South Indian versions).
+  The opening scene now ends with Mom: "Ask me anything... About the app, or about life. I have opinions."
+- NEW momchat.js: Mom knows the app (how it works, double yes, parents can't read chats, what parents see, logins,
+  several children, selfie check, in-app first call, contact/link warnings, report/block/pause, intent, bring someone
+  to the first meeting, games, one subscription, waitlist) and has funny replies for everyday topics (food, exams,
+  work, gym, sleep, reels, cricket, movies, weather, trips, friends, money, pets, love, breakups...). Never says
+  "free", no prices, no horoscope promises; someone in distress gets a kind answer (Tele-MANAS 14416), never a joke.
+  Uses the regional words (beta / kutty / kannu / kanda / kanna, the local aunty). Nothing typed is sent anywhere.
+- Typing during the opening scene shows the rest of the scene at once, then Mom answers (no mixed-up order).
+- AI later (Gemini or any model): the page already asks our server first when FLAGS.chat is true (now false) and falls
+  back to the built-in answers if the server is slow or fails. The key stays on the server.
+  FOR THE TEAMMATE: versions/MOM-CHAT-BRIEF-V137.txt (POST /chat, limits, privacy, and the briefing the AI gets).
+3) Normal 3D phone: no double notch, sharper pictures
+- The four screens were captured again from the GenZ phones without their notch (the 3D phone has its own) at
+  1170 x 2532 (was 780 x 1688) with a full-size profile photo. Saved as JPEG (quality 90): 0.8 MB for all four
+  (a PNG set this size would be 2.4 MB). screens/screen-1..4.jpg; phone3d.js and the 4 flat fallback pictures in
+  index.html point to .jpg (the fallback pictures now load lazily).
+- Fixed on the way: script.js loaded the 3D phone script as ?v=136 when the page opens in GenZ (stale copy). Now ?v=137.
+  AT RELEASE: bump that string too, and delete the old screens/screen-*.png in the main folder (ask first).
+- Files: NEW ink.js, momchat.js, versions/MOM-CHAT-BRIEF-V137.txt, screens/*.jpg; changed genz.css (yellow + ink
+  canvases), genz.js (chat), index.html (scripts, chat box, .jpg), script.js (FLAGS.chat, ?v), assets/phone3d.js (.jpg).
+- Tested: ink trail over text and pills (1440); chat answers (feature, price, cricket, sister, horoscope, bot, sad);
+  typing mid-scene; 390 and 820 (no sideways scroll, chat fits); 3D phone shows the new screens; no console errors.
+
+ROUND 14 (user's feedback, 3 Dec)
+1) Normal hero: the stars that pop up after the star button are the button's gold (#E2A33A); the hearts are red
+   (#E5383B). Before, both used the violet gradient. (script.js gives each pop-up a class; colours in lv.css.)
+2) GenZ: no sticker peel on page load (the two automatic corner peels after the hero and the merge section appear
+   are removed). Peeling still happens on hover and drag.
+3) GenZ hero: the four stickers (Double yes, No rishta ambush, Your DMs, Wedding arc loading) are acrylic:
+   see-through colour, frosted blur of what is behind them, a thin light edge and a soft sheen. Colour switching of
+   the hero background still changes them. (genz.css)
+4) GenZ hero chat: no "Soulvved" message. A casual chat: Mom asks if you've eaten, you're in a meeting, Mom suggests
+   the aunty's daughter, you'll find your own person, Mom says she has her own login now, "wait what", and Mom ends
+   with "Any questions, beta? Ask me anything. About the app, or about life." (regional words kept)
+5) The grab hand (the one on the sparkle sticker) on every hero sticker and pill and on the six blocks; the closed
+   hand while dragging. (A leftover "pointer" rule on the stickers was winning before.)
+6) GenZ Safety: the earlier yellow is back (#F8EF7E). The ink now responds at once:
+   - the drawing canvases are made before the section reaches the screen (they were made on the first touch, which
+     caused the first delay);
+   - a mouse that just rests on the section keeps a blob under it, and scrolling under a still mouse keeps working
+     (scrolling used to switch the ink off until the mouse moved again);
+   - only the area around the ink is drawn each frame, so fast moves stay smooth.
+7) SEO pages (How it works, FAQ, Safety & privacy, Blog, articles) and Support: footer, text colours and gradient
+   colours as in Normal mode.
+   - Light footer: the home page's light sky blue with black text, logo-coloured V's, the same buttons and hovers
+     (it was deep blue with white text). Dark footer was already the same.
+   - Text: black #120F2B and grey-violet #4D4870 (were #0B0B0C / #55525B).
+   - Gradient words in Dark: light violet into deep violet, as on the home page (were light lilac).
+   - Our Story shares the same footer file, so its footer matches too.
+   (Items 3 and 7 were undone in round 15.)
+- Files: script.js, lv.css, genz.js, genz.css, ink.js, seo.css, seo2.css.
+- Tested at 1440: pop-up colours, chat order, grab cursor (computed "grab" on stickers, pills, sparkle), acrylic
+  stickers, ink on first touch / resting / fast moves, SEO footer Light and Dark, no console errors.
+  AT RELEASE: SEO pages and Support still link seo.css / seo2.css with ?v=136: bump to 137.
+
+ROUND 15 (user's feedback, 3 Dec)
+1) SEO pages and Support: round 14's item 7 is fully undone. seo.css and seo2.css are again exactly the V136 files
+   (footer, text colours and gradient colours as before).
+2) GenZ hero: the mouse no longer shows the pointing hand over random empty parts of the hero card. The card itself
+   shows the normal arrow; the stickers, pills and sparkle keep the grab hand.
+3) GenZ hero stickers: round 14's acrylic (see-through, frosted) look is undone. Instead the stickers are solid,
+   bold colours with a little shine (a light gloss on the top edge, a thin highlight rim and a soft shadow):
+   Double yes = rani pink, No kalyanam/rishta ambush = dark green #14653C, Your DMs = black, Wedding arc = lime.
+   The pills (2 logins, 1 plan, 0 guesswork) are unchanged. (genz.css)
+4) GenZ hero chat: the Kerala (Malayalam) version is the default for now (Amma, Achan, Bindu Aunty, "Hai kutty!
+   Kazhicho?"). This also uses the Kerala words on the stickers and labels. ?region=hi|ta|kn|te still previews the
+   others. When /geo is live and FLAGS.geo is true, the visitor's state decides (if /geo is slow, over 2.5 s, Kerala;
+   if it answers with an error or an unknown state, Hindi as before). (genz.js)
+5) GenZ sound effects (new file sfx.js). The sounds are made live in the browser (no sound files, nothing to licence
+   or download). They play only in GenZ mode, and only after the visitor's first click, tap or key press (a browser
+   rule). Nothing plays in Normal mode or when the tab is hidden.
+   - Sticker peel: a short tape-peel sound when a sticker is grabbed (not on hover or when placed). (peel.js)
+   - Blocks: a wooden knock when a block hits another block, and a deeper knock when it lands on the floor or a wall.
+     Harder hits are louder; bigger blocks sound lower; a pile-up plays several knocks (at most 7 in a tenth of a
+     second, so it never gets noisy). (blocks.js)
+   - Chai rant booth: when the glass hits the table, a glass clink with a dull knock and a small bounce, then a
+     spill / splash with drips. When the glass is restored, a pouring sound that rises as it fills. (assets/chai.js)
+     The 2D fallback glass (phones without 3D) has no sounds.
+   - Sticky notes: a paper flutter when a note flies onto the screen, when it flies away, and when a new rant flies up
+     as a note. (assets/notes.js)
+- Files: genz.css, genz.js, sfx.js (new), index.html (loads sfx.js), peel.js, blocks.js, assets/chai.js,
+  assets/notes.js, script.js (chai.js / notes.js loaded with ?v=137), seo.css + seo2.css (back to V136).
+- Tested at 1440, 820 and 390: no console errors, no sideways scroll, chat starts in Malayalam flavour, sticker
+  colours and grab hand checked, card shows the arrow. Each sound was checked to fire exactly when it should
+  (peel on grab, knocks in the blocks, glass + spill on the fall, pour on restore, paper on notes).
+  The loudness and feel of the sounds need the user's ears.
+
+ROUND 16 (user's feedback, 3 Dec)
+1) GenZ hero stickers: back to their old colours (they follow the hero background colour again). The small shine from
+   round 15 stays; the bold colours (pink / dark green / black / lime) are removed. (genz.css)
+2) Sounds rebuilt after studying the four recordings the user supplied (tea glass fell, spilling, pouring, paper
+   flying). The recordings themselves are NOT used or shipped: each sound is still made live in the browser, tuned to
+   what the recordings measure. (sfx.js)
+   - Glass falling: a dull thud, then a short metallic-ceramic ring (the recording rings near 1.3 kHz, not the bright
+     glassy sparkle of round 15), a smaller bounce about a third of a second later, and a little rocking to a stop.
+   - Pouring: a wide, bubbly stream (most energy 300 Hz - 2 kHz, as in the recording), a splash at the start, about
+     1.3 s of flow with bubbles, then a few drips.
+   - Paper (sticky notes): irregular crinkle instead of a steady flutter, a soft low whump, and three flaps getting
+     softer (a note flying in the air).
+   - Spill: unchanged (the user said it is almost right).
+3) Our Story sounds (sfx.js is now also loaded by our-story.html; hooks in our-story.js):
+   - The heart lands on a letter: a soft round pop; each landing steps along a gentle scale.
+   - The hourglass: a soft sand hiss with tiny grains while the hearts drain, fading as the dive starts.
+   - A line being drawn: a dry scratch whose loudness follows how fast the line grows and whose pitch rises.
+4) Normal mode (home page + Our Story), calm tones. Silent in GenZ.
+   - Buttons: one tiny warm tick.
+   - Rant ("thoughts") sent and waitlist joined: a gentle rising three-note chime plus a high note.
+   - Waitlist form closed without joining, or any waitlist error: two soft, low, falling notes (never harsh).
+   (script.js plays success / error; the closing is detected in sfx.js.)
+- Files: genz.css, sfx.js, our-story.js, our-story.html (loads sfx.js, ?v=137), script.js.
+- Tested: each hook fires (heart landings, sand on/off, line, tap, close = soft low notes, rant sent = chime), nothing
+  plays in GenZ for the Normal-mode tones, no console errors; the new sounds were also rendered offline and measured
+  against the recordings (brightness and where the energy sits). The final judgement is by ear.
+- Browsers allow sound only after a click, tap or key press. Scrolling with the mouse wheel alone does not count, so on
+  Our Story a visitor who only scrolls with a wheel hears nothing until the first click or key press.
+
+ROUND 17 (user's feedback, 3 Dec)
+1) "Join the waitlist" works on every page. The form code moved out of script.js into a shared file, wl.js (with wl.css for
+   the look on non-home pages). On How it works, FAQ, Safety & privacy, Blog and its 9 articles, Support, Our Story and
+   404, every "Join the waitlist" / "Be an early member" link now opens the same form right there (same checks, flags, open
+   dropdown lists, success message, same API address); it no longer goes back to the home page. White card in Light, near-black
+   in Dark, logo-blue accents. The home page uses the same wl.js (loaded before script.js).
+2) Sounds on Our Story: the sound engine now tries to start as soon as the page loads and again on scroll, wheel, mouse
+   move, key, touch. It runs the moment the browser allows it. Browsers only allow sound after the visitor has clicked, tapped
+   or pressed a key on the site (a mouse-wheel scroll alone does not count), so on a visit that starts with only a wheel
+   there can still be a short silence; this cannot be removed from our side. The very first click's own sound now plays too.
+3) GenZ "Join the waitlist" buttons (and the form's own button) make a bouncy two-note "boop". The waitlist success chime and
+   the soft low "no" notes now play in GenZ as well (a sent rant in GenZ keeps its chai sounds).
+4) Normal mode, "For families": the box around the two logins is removed (the thin divider between them stays).
+5) Light footer: the two V's swapped colours (home: the back V is the deep violet, the front V the bright one; SEO pages:
+   the back V is white, the front V light violet).
+6) Footer V's: they come closer to each other wherever the pointer is on the footer (a little everywhere, more when it is near the
+   V), in Light, Dark and GenZ, on the home page, SEO pages, Support, Our Story and 404. Before, they came closer only with the
+   pointer on the left and drifted apart on the right (and on SEO pages hovering pushed them apart). (styles.css, pages.css,
+   script.js, pages.js)
+7) GenZ section names (the dots on the right) are the same as Normal: "Your intent" (was "Your vibe") and "For families" (was
+   "For parents").
+8) GenZ For parents card: "Your parents" is now "Parents".
+9) GenZ "Just Starting Out": "Exploring, shaadi on the horizon." follows the state: kalyanam (Kerala and Tamil Nadu), maduve
+   (Karnataka), pelli (Andhra / Telangana), shaadi (everywhere else). (data-rg "explore" in index.html and genz.js)
+10) GenZ "One of us turned 26" is now "One of us turned 28", like Normal.
+11) Sounds: the glass falling is now a ceramic MUG flipping over (a short tumble, a hollow clonk and a few quick, softer taps as
+    it rocks to a stop); the sticky-note paper is now a sheet flying (a smooth swish with a flutter and a faint rustle).
+    Both are kept next to the older versions: open sound-lab.html (prototype only, not for release) to compare mug flip,
+    mug flip + roll, tea tumbler (glass) and swish, page turn, crinkle (paper), and tell me which to keep.
+- Files: wl.js and wl.css (new), sound-lab.html (new, prototype only: delete at release), sfx.js, script.js, styles.css,
+  lv.css, genz.js, index.html, pages.css, pages.js, and the 16 pages (faq, how-it-works, safety-privacy, support, our-story,
+  404, blog/*) which now load wl.css + wl.js.
+- Tested at 1440 and 390: the form opens on 6 kinds of pages without leaving them, dropdown lists, a test sign-up (mocked API)
+  shows "Welcome" on a SEO page (Dark) and on the home page; closing the form = soft low notes; GenZ button = boop; section names
+  match; Tamil preview shows "kalyanam"; footer V's close up from the left, the right and on the V; no console errors, no sideways
+  scroll. AT RELEASE: the "?v" of seo.css / seo2.css / pages.css / pages.js on the other pages should be bumped to 137 too.
+
+ROUND 18
+- Support page footer V: it was moved twice (once by the picture, once by the style), so it sat wrongly and did not close up
+  properly. Fixed in support.html and 404.html; it now behaves exactly like the V on the other pages.
+- Thread (contour line) background on every SEO page and on Our Story: new file threads.js (lines bend around the mouse and
+  drift with scroll, as on the home page). Added to FAQ, How it works, Safety & privacy, Support, Our Story, Blog and the
+  blog articles.
+- Light mode: the SEO pages and Our Story now have the same floating glass menu as Dark mode (same as Support already had),
+  also on phones. Changed in seo.css only.
+
+ROUND 19
+- Sounds chosen by the user: the glass/mug falling = steel chai tumbler (bright clang, rings); sticky notes = page turn (slow lift,
+  flick, settle); pouring back = chai into a cup (the note climbs as it fills). The SPILL sound is switched off (silent).
+  The other variants stay in sfx.js (variants / use()) if a change is wanted later.
+- 3D phone black screen FIXED (assets/phone3d.js): when the page is opened by double-clicking index.html (not through a server),
+  the browser refuses to put the screens/screen-N.jpg pictures onto the 3D phone ("cross-origin" safety rule), so the screen came
+  out black. Before V137 there were no pictures, so the phone drew its own screens and nobody saw it. Now the phone first checks
+  that the picture is allowed; if not, it keeps its own drawn screens. Through a server (localhost, Vercel, the live site) the
+  real pictures show as before.
+
+FILES
+- New: cs.css, cs.js (no libraries; one animation loop, transforms and opacity only).
+- Changed: index.html (sections 2-4 replaced, ?v=137, meta Moonfall V137), lv.js (threads drawn in Dark too, no bands),
+  lvd.css (canvas shown in Dark, cursor light off).
+
+FIXES MADE WHILE BUILDING
+- Names that clashed with older site styles were renamed (the Dark switch id "dk", the GenZ ".sw" class and the
+  old Dark ".ph" rule that hid the card photos in Dark mode).
+- Section 5 lost its 20 px top gap during the stage so the hand-off is seamless.
+
+TESTED
+- 1440 x 900 Light and Dark, 820 x 1180, 390 x 844: every step, no sideways scroll.
+- Scrolling backwards, GenZ on and off (the stage switches off and back on cleanly).
+- Console: only the known missing screens/screen-1..4.png messages from older code.
+- Smoothness must be checked on the user's own screen (the test browser can't judge it).

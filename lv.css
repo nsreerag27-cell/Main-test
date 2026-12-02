@@ -115,19 +115,12 @@ body.lv #n1 .n-hint{color:var(--lv-soft);font-size:13.5px}
 body.lv #wy{--wbg:var(--lv-haze);--wpap:#fff;--wink:var(--lv-ink);--wsoft:var(--lv-soft);--wv:var(--lv-vio);--wind:var(--lv-vio2)}
 body.lv #wy .wy-p{border-radius:36px;box-shadow:0 50px 90px -60px rgba(28,23,96,.55);border:0;background:linear-gradient(180deg,#fff 55%,#EEEBFF)}
 body.lv #wy .wy-p::before{display:none}
-body.lv #wy .wy-back{fill:#DCD7FF}
-body.lv #wy .wy-pocket{fill:#EFEDFF}
-body.lv #wy .wy-flp{fill:#C9C1FF}
-body.lv #wy .wy-seal{background:var(--lv-vio)}
 body.lv #wy .wy-h{font-size:clamp(34px,3.6vw,54px)!important;rotate:0deg;line-height:1!important}
 body.lv #wy .wy-q{font:400 19px/1.6 var(--lv-f);color:var(--lv-soft)}
 body.lv #wy .wy-q span{font:inherit;color:var(--lv-ink);font-weight:600;white-space:normal}
 body.lv #wy .wy-chips li{font:500 15px/1.2 var(--lv-f);color:var(--lv-ink);border:0;border-radius:99px;box-shadow:none;rotate:0deg;padding:11px 16px;background:#EFEDFF}
 body.lv #wy .wy-btn{font:600 16px/1 var(--lv-f);background:var(--lv-ink);border:0;border-radius:99px;padding:17px 28px;box-shadow:none;transition:background .35s}
 body.lv #wy .wy-btn:hover{background:var(--lv-vio);transform:none}
-body.lv #wy .wy-inv{font:700 24px/1.1 var(--lv-f);letter-spacing:-.02em;rotate:0deg}
-body.lv #wy .wy-sub{font:500 13px/1.3 var(--lv-f);color:var(--lv-soft)}
-body.lv #wy .wy-line{background:var(--lv-vio);opacity:.5;height:2px;width:30%}
 
 /* ======================= 3 · TWO WORLDS + the knot ======================= */
 body.lv #tw .tw-g{grid-template-columns:1fr 180px 1fr;max-width:1080px;align-items:stretch}
@@ -214,6 +207,8 @@ body.lv #sf .sf-c{grid-column:span 2;border:0;border-radius:30px;box-shadow:none
 body.lv #sf .sf-c.in:hover{translate:0 -6px}
 body.lv #sf .sf-c:nth-child(1){grid-column:span 4;background:linear-gradient(180deg,#fff 30%,#C9C1FF 100%);color:var(--lv-ink)}
 body.lv #sf .sf-c:nth-child(4){grid-column:span 4;background:linear-gradient(160deg,var(--lv-vio) 0%,#2A1FB0 100%)}
+/* V135 · six safety cards: the third row repeats the first (wide light card + narrow night card) */
+body.lv #sf .sf-c:nth-child(5){grid-column:span 4;background:linear-gradient(180deg,#fff 30%,#C9C1FF 100%);color:var(--lv-ink)}
 body.lv #sf .sf-c .sv-i{display:none}
 body.lv #sf .sf-c b{font:700 26px/1.1 var(--lv-f);font-stretch:110%;letter-spacing:-.03em;color:inherit;margin:auto 0 8px}
 body.lv #sf .sf-c p{color:inherit;opacity:.72;font-size:16px;max-width:36ch}
@@ -315,7 +310,7 @@ body.lv #dlg h3{font:700 30px/1.1 var(--lv-f);letter-spacing:-.03em}
  body.lv #it .it-c{text-align:left;align-items:flex-start;display:flex;padding:20px 18px}
  body.lv #it .it-k{left:-28px;top:50%}
  body.lv #sf .sf-g{grid-template-columns:1fr}
- body.lv #sf .sf-c,body.lv #sf .sf-c:nth-child(1),body.lv #sf .sf-c:nth-child(4){grid-column:auto;min-height:0}
+ body.lv #sf .sf-c,body.lv #sf .sf-c:nth-child(1),body.lv #sf .sf-c:nth-child(4),body.lv #sf .sf-c:nth-child(5){grid-column:auto;min-height:0}
  body.lv #st .st-g{flex-direction:column;height:auto;gap:16px}
  body.lv #st .st-c{--cw:min(100%,420px);height:340px;margin:0;transform:none!important;flex:none;width:var(--cw)}
  body.lv #n5 .n-who{flex-wrap:wrap;width:auto;border-radius:24px}
@@ -503,3 +498,220 @@ body.lv #nd a:focus-visible{outline:none}
 body.lv #nd a:focus-visible::after{opacity:1;transform:translate(0,-50%)}
 body.lv #nd a:focus-visible::before{background:var(--nd-on)}
 @media (prefers-reduced-motion:reduce){body.lv #nd a::before,body.lv #nd a::after{transition:none}}
+
+/* =====================================================================
+   V135 · Safety ("Respect is built in."): six compact cards that fit on one screen.
+   Desktop 3 × 2, tablet 2 × 3, phone 1 column. Each card has its own look, all from the page's own colours:
+   1 First call: white, fading to lavender · 2 Contact details: night with the gold warning ·
+   3 Links: outlined glass on the lavender page · 4 Report and block: the logo violet ·
+   5 Real people: warm gold · 6 Block and pause: midnight blue (the footer's blue).
+   ===================================================================== */
+body.lv #sf .sf-g{grid-template-columns:repeat(3,1fr);gap:14px;max-width:1120px;margin-top:44px}
+body.lv #sf .sf-c,body.lv #sf .sf-c:nth-child(n){grid-column:auto;min-height:236px;padding:24px 24px 22px;border-radius:26px}
+body.lv #sf .sf-c b{font-size:22px;margin:auto 0 6px}
+body.lv #sf .sf-c p{font-size:15px;line-height:1.5;max-width:34ch}
+body.lv #sf .lv-ui{margin-bottom:20px}
+body.lv #sf .lv-ui .pill{padding:8px 12px;font-size:13px;border-radius:14px}
+body.lv #sf .lv-ui .pill small{font-size:11.5px}
+body.lv #sf .lv-ui .ic,body.lv #sf .lv-ui .av{width:26px;height:26px}
+/* 1 · white fading to lavender */
+body.lv #sf .sf-c:nth-child(1){background:linear-gradient(180deg,#fff 35%,#D9D4FF 100%);color:var(--lv-ink)}
+/* 2 · night, the warning in gold */
+body.lv #sf .sf-c:nth-child(2){background:var(--lv-night);color:#F2F0FF}
+body.lv #sf .sf-c:nth-child(2) b{color:#fff}
+/* 3 · outlined glass */
+body.lv #sf .sf-c:nth-child(3){background:rgba(255,255,255,.42);color:var(--lv-ink);box-shadow:0 0 0 1.5px rgba(18,15,43,.12) inset;-webkit-backdrop-filter:none;backdrop-filter:none}
+body.lv #sf .sf-c:nth-child(3) .lv-ui .pill{background:#fff;border-color:rgba(18,15,43,.08);color:var(--lv-ink)}
+body.lv #sf .sf-c:nth-child(3) .lv-ui .ic{background:#EFEDFF;color:var(--lv-vio)}
+body.lv #sf .sf-c:nth-child(3) .lv-ui .ok{color:#1E8E52}
+/* 4 · the logo violet */
+body.lv #sf .sf-c:nth-child(4){background:linear-gradient(160deg,var(--lv-vio) 0%,#2A1FB0 100%);color:#fff}
+/* 5 · warm gold */
+body.lv #sf .sf-c:nth-child(5){background:linear-gradient(170deg,#FFF6E8 20%,#F8D9A6 100%);color:#2B1D08}
+body.lv #sf .sf-c:nth-child(5) .lv-ui .pill.lt .ic{background:#FCEBCF;color:#9A5B0C}
+/* 6 · midnight blue */
+body.lv #sf .sf-c:nth-child(6){background:linear-gradient(170deg,#1C2C85 0%,#121B55 100%);color:#F2F3FA}
+@media (min-width:641px) and (max-width:1023.98px){
+ body.lv #sf .sf-g{grid-template-columns:repeat(2,1fr)}
+ body.lv #sf .sf-c,body.lv #sf .sf-c:nth-child(n){min-height:220px}
+}
+@media (max-width:640px){
+ body.lv #sf .sf-g{grid-template-columns:1fr;gap:12px}
+ body.lv #sf .sf-c,body.lv #sf .sf-c:nth-child(n){min-height:0}
+}
+
+/* =====================================================================
+   V137 · Light mode: a plain white page (like the "sec2" reference). Sections 5-8 (How it works, For parents,
+   Safety, Your story) sit on a soft sky blue (the "sec5" reference): lv.js fades the shared background to it
+   (--blu on .lv-bg) and back to white before the FAQ. Dark mode is unchanged.
+   ===================================================================== */
+.lv-bg .bl{display:none}
+body.lv:not(.lvd){--lv-haze:#FFFFFF;--sky5:
+  radial-gradient(40% 36% at 72% 48%,rgba(255,255,255,.34),rgba(255,255,255,0) 70%),
+  radial-gradient(50% 45% at 14% 92%,rgba(196,214,246,.45),rgba(196,214,246,0) 70%),
+  linear-gradient(180deg,#4F73BD 0%,#5E81C6 40%,#7290D0 75%,#839FD8 100%)}
+body.lv:not(.lvd) .lv-bg .a,body.lv:not(.lvd) .lv-bg .b,body.lv:not(.lvd) .lv-bg .c{display:none}
+body.lv:not(.lvd) .lv-bg .bl{display:block;inset:0;border-radius:0;background:var(--sky5);opacity:var(--blu,0);will-change:opacity}
+body.lv:not(.lvd) .lv-bg canvas{opacity:calc(1 - var(--blu,0) * .7)}
+body.lv:not(.lvd) #n1{background:transparent}
+body.lv:not(.lvd) .lv-sky{display:none}
+body.lv:not(.lvd) #story,body.lv:not(.lvd) #nm>#nhw{background:transparent}
+
+/* V137 · hero: "Matrimony, reimagined" as plain words in the headline's font and colour (no pill) */
+body.lv #n1 .n-copy .tag{background:none;border:0;padding:0;border-radius:0;box-shadow:none;font:700 clamp(17px,1.5vw,22px)/1.2 var(--lv-f);font-stretch:108%;letter-spacing:-.02em;color:var(--lv-ink)}
+body.lv #n1 .n-copy .tag::before{display:none}
+body.lv.lvd:not(.genz) #nm #n1 .n-copy .tag{background:none;border:0;color:var(--d-tx)}
+/* V137 · hero buttons: Flaticon UIcons (rounded cross, solid star, solid heart) instead of text symbols */
+.n-acts button svg.fi{width:36%;height:36%;fill:currentColor;display:block;margin:auto}
+.n-acts button[data-a=l] svg.fi{width:30%;height:30%}
+
+/* V137 (round 4) · Light: only section 5 is sky blue. "Two logins" onwards (For parents, Safety, Your story, FAQ) is
+   white like the hero; the rant booth and the footer take the same sky blue as section 5. */
+body.lv:not(.lvd) #nm>#n7,body.lv:not(.lvd) .ft{background:var(--sky5)!important}
+/* the white cards and the "I am" switch need an outline now that they sit on white */
+body.lv:not(.lvd) #n5 .n-role{box-shadow:0 0 0 1px rgba(18,15,43,.1),0 30px 60px -45px rgba(28,23,96,.35)}
+body.lv:not(.lvd) #n5 .n-who,body.lv:not(.lvd) #m5 .m-sw{background:#F1EFFF;border-color:rgba(18,15,43,.08)}
+body.lv:not(.lvd) #m5 .m5-cards>*{box-shadow:0 0 0 1px rgba(18,15,43,.1),0 24px 50px -40px rgba(28,23,96,.35)}
+body.lv:not(.lvd) #sf .sf-c:nth-child(1){box-shadow:0 0 0 1px rgba(18,15,43,.1)}
+
+/* V137 (round 5) · the gradient words as on the SEO pages, Light and Dark, in every section heading except
+   "How it works" (section 5) and the blue rant booth / footer */
+body.lv #nm :is(#n5,#m5,#sf,#n8,#ie) em.gt{background:var(--gtg)!important;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important;color:transparent!important}
+/* hero: the like button is black in Light (it stays light in Dark) */
+body.lv:not(.lvd) #n1 .n-acts .y{background:var(--lv-ink);color:#fff}
+/* section 5 is its own sky-blue panel again, with the rounded bottom corners it had before */
+body.lv:not(.lvd){--sky5:
+  radial-gradient(40% 20% at 72% 28%,rgba(255,255,255,.3),rgba(255,255,255,0) 70%),
+  radial-gradient(50% 24% at 14% 82%,rgba(196,214,246,.4),rgba(196,214,246,0) 70%),
+  linear-gradient(180deg,#5778C0 0%,#7290D0 50%,#5778C0 100%)}
+body.lv:not(.lvd) #story,body.lv:not(.lvd) #nm>#nhw{background-image:var(--sky5);background-size:100% var(--hw-P);background-position:0 0;background-repeat:repeat-y}
+body.lv:not(.lvd) .cs-win{background-image:var(--sky5);background-size:100% var(--hw-P,240vh);background-repeat:repeat-y}
+body.lv:not(.lvd) .lv-bg .bl{display:none}
+body.lv:not(.lvd) .lv-bg canvas{opacity:1}
+
+/* V137 (round 6) · hero "Their blessing." gets the SEO-page gradient too (Light and Dark) */
+body.lv:not(.genz) #nm #n1 h1 em{background:var(--gtg)!important;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important;color:transparent!important}
+/* V137 (round 6) · Light: How it works, the rant booth and the footer use black text on a lighter sky blue */
+body.lv:not(.lvd){--sky5:
+  radial-gradient(40% 20% at 72% 28%,rgba(255,255,255,.35),rgba(255,255,255,0) 70%),
+  radial-gradient(50% 24% at 14% 82%,rgba(214,228,252,.45),rgba(214,228,252,0) 70%),
+  linear-gradient(180deg,#9DB5E8 0%,#B4C8EF 50%,#9DB5E8 100%)}
+body.lv:not(.lvd) #nm>#hw,body.lv:not(.lvd) #story,body.lv:not(.lvd) #nm>#nhw,body.lv:not(.lvd) #nm>#n7,body.lv:not(.lvd) .ft,body.lv:not(.lvd) .cs-win{color:var(--lv-ink)}
+body.lv:not(.lvd) :is(#hw h2,#nhw h2,#story .n-txt h2,#n7 h2,.ft h2),body.lv:not(.lvd) .cs-win .cs-cp{color:var(--lv-ink)}
+body.lv:not(.lvd) #story .n-chip{background:rgba(255,255,255,.45);border-color:rgba(18,15,43,.12);color:var(--lv-ink)}
+body.lv:not(.lvd) #story .n-chip i{background:rgba(18,15,43,.1);color:var(--lv-ink)}
+body.lv:not(.lvd) #story .n-steps i{background:rgba(18,15,43,.22)}
+body.lv:not(.lvd) #story .n-steps i.on{background:var(--lv-ink)}
+body.lv:not(.lvd) #story .n-txt .tag{background:rgba(255,255,255,.5);color:var(--lv-ink)}
+body.lv:not(.lvd) #story .n-txt .lead,body.lv:not(.lvd) #nhw .m-h .lead,body.lv:not(.lvd) #nhw p{color:rgba(18,15,43,.78)}
+body.lv:not(.lvd) #story .n-hint{color:rgba(18,15,43,.62)}
+body.lv:not(.lvd) .lv-num{color:rgba(18,15,43,.07)}
+body.lv:not(.lvd) #story .btn,body.lv:not(.lvd) #nhw .btn{background:var(--lv-ink);color:#fff}
+body.lv:not(.lvd) #story .btn:hover,body.lv:not(.lvd) #nhw .btn:hover{background:#5B4BFF;color:#fff}
+body.lv:not(.lvd).lv-bl{--nd-in:rgba(18,15,43,.25);--nd-on:var(--lv-ink);--nd-tx:#fff;--nd-lb:var(--lv-ink)}
+body.lv:not(.lvd) #n7 .lead{color:rgba(18,15,43,.74)}
+body.lv:not(.lvd) #n7 .n7-ht,body.lv:not(.lvd) #n7 .meta,body.lv:not(.lvd) #n7 .meta .hint{color:rgba(18,15,43,.64)}
+body.lv:not(.lvd) #n7 .tc{background:rgba(255,255,255,.55)!important;border-color:rgba(18,15,43,.08)!important;box-shadow:0 22px 44px -28px rgba(30,50,110,.45)!important;color:var(--lv-ink)!important}
+body.lv:not(.lvd) #n7 .tc small{color:rgba(18,15,43,.55)}
+body.lv:not(.lvd) #n7 .tc .q{background:var(--gtg);-webkit-background-clip:text;background-clip:text;color:transparent}
+/* footer (Light): the two V's use the logo's own colours (measured from logo-light.png): violet #5B4BFF + deep violet #2E1A8C,
+   no glow. The big "Soulvved" word fades from black. */
+body.lv:not(.lvd) .ft-v .v1,html:not(.dark) body.lv:not(.dark):not(.genz) .ft-v .v1{fill:#2E1A8C;opacity:1}   /* V137 r16: the two V colours swapped in Light */
+body.lv:not(.lvd) .ft-v .v2,html:not(.dark) body.lv:not(.dark):not(.genz) .ft-v .v2{fill:#5B4BFF;opacity:1}
+body.lv:not(.lvd) .ft-v{filter:none}
+body.lv:not(.lvd) .ft .ft-lead{color:rgba(18,15,43,.74)}
+body.lv:not(.lvd) .ft-cols h3{color:rgba(18,15,43,.55)}
+body.lv:not(.lvd) .ft-cols a{color:var(--lv-ink)}
+body.lv:not(.lvd) .ft-cols a:hover{color:#5B4BFF}
+body.lv:not(.lvd) .ft-bot{border-top-color:rgba(18,15,43,.16);color:rgba(18,15,43,.64)}
+body.lv:not(.lvd) .ft .ft-btn:hover{background:var(--lv-ink);color:#fff}
+body.lv:not(.lvd) .lv-word{background:linear-gradient(180deg,rgba(18,15,43,.5),rgba(18,15,43,.14) 70%,rgba(18,15,43,0) 100%);-webkit-background-clip:text;background-clip:text}
+/* rant: the optional name + email line and fields in black on the light sky blue */
+body.lv:not(.lvd) #n7 .who.who-pad{color:var(--lv-ink)}
+body.lv:not(.lvd) #n7 .who.who-pad .who-t:hover,body.lv:not(.lvd) #n7 .who.who-pad .who-t:focus-visible{background:rgba(18,15,43,.07)}
+body.lv:not(.lvd) #n7 .who.who-pad input{color:var(--lv-ink);background:rgba(255,255,255,.6);border-color:rgba(18,15,43,.14)}
+body.lv:not(.lvd) #n7 .who.who-pad input::placeholder{color:rgba(18,15,43,.45)}
+body.lv:not(.lvd) #n7 .who.who-pad .who-n{color:rgba(18,15,43,.6)}
+body.lv:not(.lvd) #n7 .who.who-pad .who-err{color:#B00030}
+body.lv:not(.lvd) .ft .ft-up{color:var(--lv-ink)!important}
+body.lv:not(.lvd) .ft .ft-up:hover{color:#5B4BFF!important}
+
+/* V137 (round 7) · Dark: the gradient words use the Light colours, the other way round (light violet into deep violet) */
+body.lv.lvd:not(.genz){--gtg:linear-gradient(90deg,#8a7dff,#5b4bff,#2e1a8c)}
+/* "Your story, on your terms." gets the gradient on "on your terms." */
+body.lv #nm #st .lv-sth em.gt{background:var(--gtg)!important;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important;color:transparent!important}
+/* Safety: blocks of different sizes, laid out like the GenZ "Your story" grid:
+   a big block, two small stacked ones and a tall one on top; two wide ones underneath */
+@media (min-width:1024px){
+ body.lv #sf .sf-g{grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(3,minmax(200px,auto));grid-auto-flow:dense}
+ body.lv #sf .sf-c,body.lv #sf .sf-c:nth-child(n){min-height:0}
+ body.lv #sf .sf-c:nth-child(1){grid-column:1 / 3;grid-row:1 / 3}
+ body.lv #sf .sf-c:nth-child(2){grid-column:3;grid-row:1}
+ body.lv #sf .sf-c:nth-child(3){grid-column:3;grid-row:2}
+ body.lv #sf .sf-c:nth-child(4){grid-column:4;grid-row:1 / 3}
+ body.lv #sf .sf-c:nth-child(5){grid-column:1 / 3;grid-row:3}
+ body.lv #sf .sf-c:nth-child(6){grid-column:3 / 5;grid-row:3}
+ body.lv #sf .sf-c:nth-child(1) b{font-size:34px}
+ body.lv #sf .sf-c:nth-child(1) p{font-size:17px;max-width:38ch}
+ body.lv #sf .sf-c:nth-child(4) b{font-size:28px}
+}
+/* the pills stay inside the smaller blocks (a long link is shortened with "...") */
+body.lv #sf .lv-ui{max-width:100%}
+body.lv #sf .lv-ui .pill{max-width:100%;box-sizing:border-box;min-width:0}
+body.lv #sf .lv-ui .pill>span{min-width:0}
+body.lv #sf .sf-c:nth-child(3) .lv-ui .pill>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+body.lv #sf .lv-ui .pill>span small{display:block;overflow:hidden;text-overflow:ellipsis}
+
+/* V137 (round 8) · rant booth: "Share your thoughts" is black with white words in Light, white with black words in Dark,
+   and sits in the exact middle of the text field's height */
+body.lv:not(.genz) #n7 .in{align-items:center}
+body.lv:not(.genz):not(.lvd) #n7 .go{background:var(--lv-ink);color:#fff;box-shadow:none}
+body.lv.lvd:not(.genz) #n7 .go{background:#F7F1F3;color:#09070C;box-shadow:none}
+body.lv:not(.genz) #n7 .go[disabled]{opacity:1}
+
+/* =====================================================================
+   V137 (round 9) · "For families" (was "For parents"), kept simple: no switch, no boxes.
+   Two plain columns with a thin line between them, one closing line, the button.
+   One version for every screen size (the old phone/tablet copy #m5 is hidden).
+   ===================================================================== */
+body.lv:not(.genz) #nm>#m5{display:none!important}
+body.lv:not(.genz) #nm>#n5{display:block!important}
+body.lv #n5.fm .n-sec-h{text-align:center;max-width:none}
+body.lv #n5 .fm-g{display:grid;grid-template-columns:1fr 1fr;max-width:960px;margin:64px auto 0}
+body.lv #n5 .fm-c{padding:8px 56px;text-align:left}
+body.lv #n5 .fm-c+.fm-c{border-left:1px solid color-mix(in srgb,var(--lv-ink) 14%,transparent)}
+body.lv #n5 .fm-k{font:600 15px/1 var(--lv-f);color:var(--lv-vio)}
+body.lv.lvd #n5 .fm-k{color:#A99FFF}
+body.lv #n5 .fm-c h3{font:700 clamp(28px,2.6vw,38px)/1.05 var(--lv-f);font-stretch:110%;letter-spacing:-.03em;margin:14px 0 14px;color:var(--lv-ink)}
+body.lv #n5 .fm-c p{font:400 17px/1.6 var(--lv-f);color:var(--lv-soft);margin:0;max-width:40ch}
+body.lv #n5 .fm-note{text-align:center;font:600 18px/1.4 var(--lv-f);color:var(--lv-ink);margin:56px auto 0}
+body.lv #n5 .n-ctr{margin-top:28px}
+@media (max-width:760px){
+ body.lv:not(.genz) #nm>#n5{padding:72px 20px 56px}
+ body.lv #n5 .fm-g{grid-template-columns:1fr;margin-top:40px}
+ body.lv #n5 .fm-c{padding:0}
+ body.lv #n5 .fm-c+.fm-c{border-left:0;border-top:1px solid color-mix(in srgb,var(--lv-ink) 14%,transparent);margin-top:28px;padding-top:28px}
+ body.lv #n5 .fm-note{margin-top:40px;font-size:17px}
+}
+
+/* V137 (round 9) · the "Your choice / Their blessing" marquee: plain words, no outlines. The second words are in a soft
+   italic serif in logo blue; the hearts are black (Light) / warm white (Dark) */
+body.lv .lv-mq.mq-s .tr span{-webkit-text-stroke:0!important;color:var(--lv-ink)}
+body.lv .lv-mq.mq-b .tr span.x{font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-weight:400;font-stretch:100%;letter-spacing:-.02em;font-size:clamp(76px,12vw,200px);color:#5B4BFF}
+body.lv.lvd .lv-mq.mq-b .tr span.x{color:#8A7DFF}
+body.lv .lv-mq.mq-b i{background:var(--lv-ink)}
+body.lv.lvd .lv-mq.mq-b i{background:#F7F1F3}
+
+body.lv #n5 .fm-note{text-wrap:balance}
+
+/* V137 (round 10) · Light: FAQ question boxes are soft lavender with a thin lavender line (they were white on white).
+   (Round 16: the box that held the two "For families" columns was removed.) */
+body.lv:not(.lvd) #faq2 .q{background:#EEEDFF;box-shadow:0 0 0 1px #D2CEFF inset}
+body.lv:not(.lvd) #faq2 .q:hover{box-shadow:0 0 0 1px #C4BEFF inset,0 24px 40px -32px rgba(28,23,96,.6)}
+/* V137 (round 16): the box around the two "For families" columns is gone again (the columns and their thin divider stay) */
+
+/* V137 (round 14) · Normal mode: the pop-ups take the colour of their button: stars = the star button's gold, hearts = red */
+.n-hb-s svg path{fill:#E2A33A;stroke:#E2A33A}
+.n-hb-s svg{filter:drop-shadow(0 6px 10px rgba(226,163,58,.4))}
+.n-hb-h svg path{fill:#E5383B}
+.n-hb-h svg{filter:drop-shadow(0 6px 10px rgba(229,56,59,.38))}

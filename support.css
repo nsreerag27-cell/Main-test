@@ -106,39 +106,8 @@ html.dark .sp-row:hover{box-shadow:inset 0 0 0 1px rgba(247,241,243,.24)}
 .sp-steps b{font:700 19px/1.3 var(--h)}
 .sp-steps span{color:var(--mu);font-size:16px;line-height:1.5;max-width:22em}
 
-/* footer: exactly the home page's Normal-mode footer (lv.css + lvd.css) */
-body.sp .ft{position:relative;z-index:1;margin-top:0;padding:84px 6vw 0;border-radius:40px 40px 0 0;border-top:0;color:#fff;overflow:hidden;
- background:radial-gradient(ellipse 85% 120% at 50% 92%,#1B1F8E 0%,#1D2394 10%,#222A9F 22%,#2B38B2 34%,#3342C0 48%,#3A4CCB 62%,#3F52D4 78%,#4256DA 100%)!important}
-body.sp .ft::before,body.sp .ft::after{display:none!important}
-body.sp .ft-top{grid-template-columns:1.3fr 1fr;gap:48px}
-body.sp .ft-v{margin:0 0 22px;filter:drop-shadow(0 0 10px rgba(255,255,255,.35)) drop-shadow(0 8px 18px rgba(8,12,70,.35))}
-body.sp .ft-v .v1{fill:#E4E1FF;opacity:1}
-body.sp .ft-v .v2{fill:#fff;opacity:1}
-body.sp .ft h2{font-family:var(--h)!important;font-weight:700!important;font-stretch:112%;letter-spacing:-.035em!important;font-size:clamp(40px,5.2vw,80px)!important;line-height:.98!important;color:#fff;margin:0 0 26px}
-body.sp .ft .ft-lead{margin:-4px 0 22px;color:rgba(255,255,255,.84);font-size:17px;line-height:1.5}
-body.sp .ft .ft-btn{display:inline-block;background:#fff!important;color:#120F2B!important;font:600 16px var(--b);padding:14px 26px;border-radius:999px;box-shadow:none;text-decoration:none}
-body.sp .ft .ft-btn:hover{background:#D6D0FF!important;color:#120F2B!important}
-body.sp .ft-cols{gap:24px}
-body.sp .ft-cols h3{font:500 13px var(--b)!important;letter-spacing:0;text-transform:none;color:rgba(255,255,255,.7)!important;margin:0 0 14px}
-body.sp .ft-cols a{display:flex;align-items:center;min-height:48px;font:500 16px/1.4 var(--b);color:#fff;opacity:.92}
-body.sp .ft-cols a:hover{color:#D6D0FF}
-body.sp .ft-bot{position:relative;z-index:1;margin-top:56px;padding-top:18px;border-top:1px solid rgba(255,255,255,.2);color:rgba(255,255,255,.76);font:400 14px var(--b)}
-body.sp .ft-up{color:#fff;font-weight:600}
-body.sp .lv-word{display:block;text-align:center;font:700 clamp(90px,21vw,360px)/.8 var(--h);font-stretch:120%;letter-spacing:-.06em;
- background:linear-gradient(180deg,rgba(255,255,255,.42),rgba(214,208,255,.12) 70%,rgba(255,255,255,0) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
- margin:40px -6vw 0;padding-bottom:.04em;translate:0 calc((1 - var(--fp,1)) * 140px);user-select:none;pointer-events:none;white-space:nowrap}
-/* Dark mode footer (lvd.css) */
-html.dark body.sp .ft{color:#F2F3FA;background:linear-gradient(180deg,#1C2C85 0%,#18267A 25%,#121B55 55%,#0D1238 80%,#09070C 100%)!important}
-html.dark body.sp .ft-v{filter:drop-shadow(0 8px 18px rgba(0,0,0,.45))}
-html.dark body.sp .ft-v .v1{fill:#8E9BFF}
-html.dark body.sp .ft-v .v2{fill:#F7F1F3}
-html.dark body.sp .ft h2{color:#F2F3FA}
-html.dark body.sp .ft .ft-btn{background:#F2F3FA!important;color:#09070C!important}
-html.dark body.sp .ft .ft-btn:hover{background:#D9D4FF!important;color:#09070C!important}
-html.dark body.sp .ft-cols a:hover{color:#D9D4FF}
-html.dark body.sp .lv-word{background:linear-gradient(180deg,rgba(242,243,250,.38),rgba(142,155,255,.08) 70%,rgba(242,243,250,0) 100%);-webkit-background-clip:text;background-clip:text}
-@media (max-width:640px){body.sp .ft{border-radius:28px 28px 0 0}}
-@media (prefers-reduced-motion:reduce){body.sp .lv-word{translate:none}}
+/* footer: now shared by all pages, in seo.css (V134) */
+
 
 /* tablet and phone: the same grid, fewer columns used */
 @media (max-width:900px){

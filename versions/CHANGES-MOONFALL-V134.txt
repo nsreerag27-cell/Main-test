@@ -1,0 +1,42 @@
+MOONFALL V134 (prototype, 2 Dec 2026) — RELEASED to main on 2 Dec 2026, together with V136
+Built on: main V133 (released 2 Dec).
+
+WHAT CHANGED
+All SEO pages (How it works, FAQ, Safety & privacy, the blog list and the 3 blog posts) and the Support page now follow
+the colour theme and font of the Our Story page:
+- Light: pure white page, black text #0B0B0C, neutral grey #55525B for secondary text, neutral light grey for card
+  borders, dividers and soft panels (no more lavender tints).
+- Dark: near-black page #09070C, warm-white text #F7F1F3, grey #A69FA8, dark panels #18141C.
+- Accent: the logo blue #5B4BFF in both modes (numbers on the How it works cards, the FAQ "+", underline of the
+  current menu item, Support's tappable highlights). In Dark, small text links stay warm white with a blue underline
+  so they remain easy to read.
+- Buttons: black pill with white text in Light (as on Our Story), warm-white pill with dark text in Dark.
+- Small labels above headings ("HOW IT WORKS", "FAQ", "SOULVVED BLOG"): Our Story's label style — small grey
+  uppercase letters, no coloured pill.
+- Font: Mona Sans (the Normal-mode font) for headings and text everywhere; Poppins and DM Sans are no longer loaded
+  on these pages.
+- The gradient words stay exactly as they were (e.g. "One shared shortlist.", "families ask", "early member").
+- Support page: same colours and font; its heading now has the same gradient effect: "We're here / to help." (the
+  "to help." line). Its urgent night-blue card keeps its meaning and colours.
+- The footer, the menu and the Dark Mode switch are unchanged (they already match Our Story).
+
+Round 2 (user):
+- Footer: every SEO page (and Our Story, which shares the same page shell) now has exactly the home page's Normal-mode
+  footer, the one Support already had: the blue footer (Light) / midnight blue fading to black (Dark), the big white
+  "Find a match, together with family." heading, the white "Be an early member" button, and the giant faded
+  "Soulvved" word at the bottom that rises as the footer comes into view. Its styles moved from support.css into
+  seo.css so all these pages share them.
+- Menu: "Home" (first) and "Support" (last) added to the menu of every SEO page, Our Story, Support and the 404 page.
+  Home goes to the same place as the logo; Support is underlined as the current page on the Support page.
+  On phones the menu row scrolls sideways, as before.
+
+FILES
+seo.css (one new block at the end; it loads last on all these pages and on Support; plus the shared footer block),
+support.css (footer styles moved to seo.css), support.html (gradient on the heading, menu), faq.html, how-it-works.html,
+safety-privacy.html, our-story.html, 404.html, blog/*.html (font link: Mona Sans instead of Poppins + DM Sans; menu;
+the giant "Soulvved" word in the footer).
+
+TESTED (Playwright)
+How it works Light + Dark, Support Light + Dark, a blog post Light, FAQ Dark at phone width (390 px): Mona Sans is used,
+no sideways scroll, no console errors. Previews in the main folder: docs/previews/v134-seo-pages/.
+NOT DONE: version numbers (?v=134) are bumped at release; nothing in main yet.

@@ -1,206 +1,26 @@
 /* V114 · feature flags. invite: the "Invite & earn" section (₹250 for both families). Keep false until launch; add ?invite=1 to the address to preview it. */
-const FLAGS={invite:false};
+/* geo: the GenZ regional flavour asks our own server which state the visitor is in (GET https://api.soulvved.com/geo).
+   Keep false until the AWS teammate has set that up (versions/CHANGES-MOONFALL-V135.txt, "FOR THE TEAMMATE"); until then everyone
+   sees the Hindi version. Preview any version with ?region=ml|ta|kn|te|hi. */
+const FLAGS={invite:false,geo:false,chat:false};   /* V137: chat=true once the teammate's POST /chat (AI Mom) is live */window.FLAGS=FLAGS;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const A=[["When do our families get involved?","Only when you both say yes to \"Proceed to parents\". Until then, it's just the two of you."],
-["Can I create a profile for my son or daughter?","Yes. Choose \"For my child\" when you sign up."],
-["How do you keep me safe?","First calls are planned together, you're warned before sharing contact details, links are checked, and you can report or block anyone."],
-["Why do you ask my intent?","So you meet people who want the same thing you do."],
-["Is it free?","Yes, the app is free to use."],
-["Can my parents read my chats?","No. Your chats are private. Parents have their own space to talk with the other family."]];
+const A=[["When do our families get involved?", "Only when you both say yes to \"Proceed to parents\". Until then, it's just the two of you."], ["How do you keep me safe?", "Everyone takes a selfie at set-up, checked against their photos. First calls are planned together and happen inside Soulvved, so numbers stay private. You're warned before sharing contact details, links are checked, and every report is reviewed within 24 hours."], ["Why do you ask my intent?", "So you meet people who want the same thing you do."], ["What do parents see?", "Profiles, the suggestions they've made, and a simple sign of how each match is going, worked out from when messages are sent, never from what they say."], ["Can my parents read my chats?", "No. Your chats are private. Parents have their own space to talk with the other family."], ["Can one parent look after more than one child?", "Yes. A parent can find matches for more than one son or daughter from one login."]];
 const FH=A.map((a,i)=>`<div class="q${i?'':' open'}"><button aria-expanded="${!i}">${a[0]}</button><div><p>${a[1]}</p></div></div>`).join('');$('#faq2').innerHTML=FH;
 /* V116 · GenZ FAQ: GenZ questions, the same answers */
-{const GQ=["When does the fam enter the chat?","Can my parents make my profile?","Is it actually safe?","Why the \"how serious\" question?","Is it free tho?","Can my parents read my DMs?"],gf=$('#gfaq');if(gf){gf.innerHTML=A.map((a,i)=>`<div class="q${i?'':' open'}"><button aria-expanded="${!i}">${GQ[i]||a[0]}</button><div><p>${a[1]}</p></div></div>`).join('');$$('#gfaq .q button').forEach(b=>b.onclick=()=>{const q=b.parentNode,o=q.classList.contains('open');$$('#gfaq .q').forEach(x=>{x.classList.remove('open');x.firstChild.setAttribute('aria-expanded',false)});if(!o){q.classList.add('open');b.setAttribute('aria-expanded',true)}})}}
+{const GQ=["When does the fam enter the chat?", "Is it actually safe?", "Why the \"how serious\" question?", "What does the fam actually see?", "Can my parents read my DMs?", "Can Mom find matches for my sibling too?"],gf=$('#gfaq');if(gf){gf.innerHTML=A.map((a,i)=>`<div class="q${i?'':' open'}"><button aria-expanded="${!i}">${GQ[i]||a[0]}</button><div><p>${a[1]}</p></div></div>`).join('');$$('#gfaq .q button').forEach(b=>b.onclick=()=>{const q=b.parentNode,o=q.classList.contains('open');$$('#gfaq .q').forEach(x=>{x.classList.remove('open');x.firstChild.setAttribute('aria-expanded',false)});if(!o){q.classList.add('open');b.setAttribute('aria-expanded',true)}})}}
 $$('#faq2 .q button').forEach(b=>b.onclick=()=>{const q=b.parentNode,o=q.classList.contains('open');$$('#faq2 .q').forEach(x=>{x.classList.remove('open');x.firstChild.setAttribute('aria-expanded',false)});if(!o){q.classList.add('open');b.setAttribute('aria-expanded',true)}});
-const d=$('#dlg');$$('[data-join]').forEach(b=>b.onclick=()=>{$('#fm').hidden=false;$('#ok').hidden=true;$('#fs').hidden=true;d.showModal()});
-$('#cl').onclick=()=>d.close();d.onclick=e=>{if(e.target==d)d.close()};
+const d=$('#dlg');   /* V137: the waitlist form code moved to wl.js; this keeps the GenZ card colour below */
 /* V129: in GenZ the sign-up card is a GenZ pastel that differs from the hero card behind it, so it stands out:
    mint over a lilac hero, lilac over a pink hero, pink over a mint hero */
 $$('[data-join]').forEach(b=>b.addEventListener('click',()=>{const c=document.querySelector('#g1 .y-hero-card');if(!c||!document.body.classList.contains('genz'))return;
  d.style.setProperty('--gzc',{pink:'#C9C6FA',mint:'#F6B0E7'}[c.dataset.bg]||'#C6EEDC')}));
-/* V129: both questions start empty (a visitor has to pick each one). The gender list follows "Who's it for?":
-   "I'm a woman / I'm a man" for yourself, "My daughter / My son" for a parent */
-const wlG=()=>{const f=$('#f');if(!f||!f.g)return;const k=f.r.value==='child'?'c':f.r.value==='myself'?'s':'n';[...f.g.options].forEach(o=>{o.textContent=o.value?o.dataset[k]:f.g.dataset[k]});f.g.setAttribute('aria-label',f.g.dataset[k])};
-$('#f').addEventListener('change',e=>{if(e.target.name==='r'){e.target.form.g.value='';wlG()}});wlG();   /* a new answer clears the gender: it is picked again for the right person */
-/* V129: our own open list for the form's dropdowns (country code, "Who's it for?", gender), drawn in the field's own
-   design (it copies the field's colours, border, corners and font, so it matches Light, Dark and GenZ). The real
-   <select> stays in place for the value, the checks and screen readers; only the browser's grey list is replaced.
-   Country codes show flag + country + code in the list, and flag + code in the field. */
-(()=>{const dlg=$('#dlg'),f=$('#f');if(!dlg||!f)return;
- const FL=iso=>'https://cdn.jsdelivr.net/npm/flag-icons@7.2.3/flags/4x3/'+iso+'.svg';
- const flag=()=>{const o=f.cc.selectedOptions[0];if(o&&o.dataset.iso)f.cc.style.setProperty('--flag','url("'+FL(o.dataset.iso)+'")')};
- f.cc.addEventListener('change',flag);flag();
- let pan=null,cur=null,act=-1,rows=[],typed='',typT=0;
- const opts=s=>[...s.options];
- function mark(i){rows.forEach((r,j)=>r&&r.classList.toggle('on',j===i));act=i;const r=rows[i];if(r){const t=r.offsetTop,b=t+r.offsetHeight;if(t<pan.scrollTop+6)pan.scrollTop=t-6;else if(b>pan.scrollTop+pan.clientHeight-6)pan.scrollTop=b-pan.clientHeight+6;cur.setAttribute('aria-activedescendant',r.id)}}
- function step(d){const L=rows.length;let i=act;for(let k=0;k<L;k++){i=(i+d+L)%L;if(rows[i])return mark(i)}}
- function close(back){if(!pan)return;try{pan.hidePopover&&pan.hidePopover()}catch(e){}pan.remove();pan=null;const s=cur;cur=null;s.setAttribute('aria-expanded','false');s.removeAttribute('aria-activedescendant');if(back)s.focus()}
- function pick(i){const s=cur;s.selectedIndex=i;close(true);s.dispatchEvent(new Event('change',{bubbles:true}))}
- function open(s){close();cur=s;const cs=getComputedStyle(s),tx=getComputedStyle(f.n).color,r=s.getBoundingClientRect(),cc=s===f.cc;
-  pan=document.createElement('div');pan.className='csel';pan.id='csel';pan.setAttribute('role','listbox');pan.setAttribute('aria-label',s.getAttribute('aria-label')||'');
-  pan.style.cssText='--cb:'+cs.backgroundColor+';--ct:'+tx+';--cbd:'+cs.borderTopWidth+' solid '+cs.borderTopColor+';--cr:'+cs.borderTopLeftRadius+';font-family:'+cs.fontFamily+';font-size:'+cs.fontSize;
-  rows=opts(s).map((o,i)=>{const d=document.createElement('div');d.id='csel-'+i;
-   if(!o.value){d.className='ph';d.textContent=o.textContent;pan.appendChild(d);return null}
-   d.setAttribute('role','option');d.setAttribute('aria-selected',String(i===s.selectedIndex&&!!s.value));
-   if(cc){d.innerHTML='<img alt="" width="20" height="15" src="'+FL(o.dataset.iso)+'"><span></span><b class="cd"></b>';d.children[1].textContent=o.dataset.name;d.children[2].textContent=o.value;d.dataset.k=o.dataset.name.toLowerCase()}
-   else{d.textContent=o.textContent;d.dataset.k=o.textContent.toLowerCase()}
-   d.addEventListener('pointerdown',e=>e.preventDefault());d.addEventListener('click',()=>pick(i));d.addEventListener('pointermove',()=>{if(act!==i)mark(i)});
-   pan.appendChild(d);return d});
-  dlg.appendChild(pan);if(pan.showPopover){pan.popover='manual';pan.showPopover()}   /* inside the form (the page outside an open form can't be clicked), on its own top layer */
-  /* place it under the field (or above it when there is more room there), never past the screen edge */
-  const w=Math.min(innerWidth-16,Math.max(r.width,cc?320:0)),below=innerHeight-r.bottom-12,above=r.top-12,up=below<220&&above>below;
-  pan.style.width=w+'px';pan.style.left=Math.max(8,Math.min(r.left,innerWidth-w-8))+'px';pan.style.maxHeight=Math.min(300,up?above:below)+'px';
-  if(up){pan.style.bottom=(innerHeight-r.top+6)+'px';pan.classList.add('up')}else pan.style.top=(r.bottom+6)+'px';
-  s.setAttribute('aria-expanded','true');s.setAttribute('aria-controls','csel');
-  const si=s.value?s.selectedIndex:-1;if(si>=0&&rows[si])mark(si);else{act=-1;step(1)}}
- [f.cc,f.r,f.g].forEach(s=>{if(!s)return;s.setAttribute('aria-haspopup','listbox');s.setAttribute('aria-expanded','false');
-  const tog=e=>{e.preventDefault();if(cur===s){close(true);return}s.focus();open(s)};
-  s.addEventListener('mousedown',tog);s.addEventListener('touchstart',tog,{passive:false});
-  s.addEventListener('keydown',e=>{const k=e.key;
-   if(cur!==s){if(k===' '||k==='Enter'||k==='ArrowDown'||k==='ArrowUp'||(e.altKey&&k==='ArrowDown')){e.preventDefault();open(s)}return}
-   if(k==='ArrowDown'||k==='ArrowUp'){e.preventDefault();step(k==='ArrowDown'?1:-1)}
-   else if(k==='Home'||k==='End'){e.preventDefault();act=k==='Home'?-1:rows.length;step(k==='Home'?1:-1)}
-   else if(k==='Enter'||k===' '){e.preventDefault();if(rows[act])pick(act)}
-   else if(k==='Escape'){e.preventDefault();e.stopPropagation();close(true)}
-   else if(k==='Tab'){close(false)}
-   else if(k.length===1&&/\S/.test(k)){e.preventDefault();clearTimeout(typT);typed+=k.toLowerCase();typT=setTimeout(()=>typed='',700);
-    const i=rows.findIndex(r=>r&&r.dataset.k.startsWith(typed));if(i>=0)mark(i)}});
-  s.addEventListener('blur',()=>{setTimeout(()=>{if(cur===s&&document.activeElement!==s)close(false)},0)})});
- dlg.addEventListener('cancel',e=>{if(pan){e.preventDefault();close(true)}});
- document.addEventListener('pointerdown',e=>{if(pan&&!pan.contains(e.target)&&e.target!==cur)close(false)},true);
- dlg.addEventListener('scroll',e=>{if(pan&&!pan.contains(e.target))close(false)},true);addEventListener('resize',()=>close(false));dlg.addEventListener('close',()=>close(false));
-})();
-$('#f').onsubmit = async e => {
-  e.preventDefault();
-  const f = e.target;
-  const nm = f.n.value.trim().replace(/\s+/g, ' ');
-  const em = f.e.value.trim();
-  const fs = $('#fs');
-
-  const cc = f.cc.value;
-  const co = f.cc.selectedOptions[0] || {};
-  const iso = co.dataset ? co.dataset.iso : '';
-  /* V129: each country's real mobile numbers (length and first digits, from the national numbering plans),
-     written without the country code and without a leading 0. All stay within the 15-digit world limit. */
-  const MOB = {
-    in: [/^[6-9]\d{9}$/, '10'], ae: [/^5\d{8}$/, '9'], us: [/^[2-9]\d{2}[2-9]\d{6}$/, '10'], ca: [/^[2-9]\d{2}[2-9]\d{6}$/, '10'],
-    gb: [/^7\d{9}$/, '10'], au: [/^4\d{8}$/, '9'], nz: [/^2\d{7,9}$/, '8 to 10'], sg: [/^[89]\d{7}$/, '8'],
-    my: [/^1\d{8,9}$/, '9 or 10'], sa: [/^5\d{8}$/, '9'], qa: [/^[3567]\d{7}$/, '8'], kw: [/^[4569]\d{7}$/, '8'],
-    om: [/^[79]\d{7}$/, '8'], bh: [/^[36]\d{7}$/, '8'], de: [/^1[5-7]\d{8,9}$/, '10 or 11'], ie: [/^8\d{8}$/, '9'],
-    nl: [/^6\d{8}$/, '9'], fr: [/^[67]\d{8}$/, '9'], ch: [/^7\d{8}$/, '9'], se: [/^7\d{8}$/, '9'],
-    lk: [/^7\d{8}$/, '9'], np: [/^9[678]\d{8}$/, '10'], bd: [/^1[3-9]\d{8}$/, '10'], za: [/^[678]\d{8}$/, '9'],
-    ke: [/^[17]\d{8}$/, '9'], jp: [/^[789]0\d{8}$/, '10']
-  };
-  /* spaces, dashes, brackets and dots are ignored, as on the server; a typed country code or leading 0 is
-     dropped when what is left is a valid mobile number for the chosen country */
-  const raw = f.p.value.replace(/[\s\-().]/g, '');
-  const rule = MOB[iso];
-  const code = cc.slice(1);
-  const tries = [raw, raw.replace(/^0+/, ''), raw.replace(new RegExp('^(\\+|00)?' + code), '').replace(/^0+/, '')];
-  const ph = rule
-    ? (tries.find(x => rule[0].test(x)) || '')
-    : (/^\d{6,}$/.test(tries[1]) && code.length + tries[1].length <= 15 ? tries[1] : '');
-  const okp = !!ph;
-
-  /* V129: the same email rules the server uses (no leading, trailing or double dots, no commas or spaces,
-     a real-looking domain ending in letters), so no address is turned away later with a vague error */
-  const okEmail = (() => {
-    const m = em.match(/^([^@\s]+)@([^@\s]+)$/);
-    if (!m || m[1].length > 64 || m[2].length > 253) return false;
-    return /^[A-Za-z0-9!#$%&'*+\/=?^_`{|}~-]+(\.[A-Za-z0-9!#$%&'*+\/=?^_`{|}~-]+)*$/.test(m[1])
-      && /^(?:[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?\.)+[A-Za-z]{2,}$/.test(m[2]);
-  })();
-
-  const gd = f.g.value;   /* 'female' or 'male' (V129: the backend now requires it) */
-  const bad = !nm
-    ? 'Please enter your name.'
-    : !okEmail
-      ? 'Please enter a valid email address.'
-      : !okp
-        ? (rule
-            ? 'Please enter a valid mobile number for ' + (/^(us|gb|ae|nl)$/.test(iso) ? 'the ' : '') + co.dataset.name + ' (' + rule[1] + ' digits).'
-            : 'Please enter a valid mobile number.')
-        : !f.r.value
-          ? "Please choose who it's for."
-          : !gd
-            ? (f.r.value === 'child' ? 'Please choose daughter or son.' : 'Please choose woman or man.')
-            : '';
-
-  if (bad) {
-    fs.textContent = bad;
-    fs.hidden = false;
-    (!nm ? f.n : bad.includes('email') ? f.e : !okp ? f.p : !f.r.value ? f.r : f.g).focus();
-    return;
-  }
-
-  const btn = f.querySelector('button');
-  btn.disabled = true;
-  btn.textContent = 'Joining…';
-  fs.hidden = true;
-
-  try {
-    const response = await fetch('https://api.soulvved.com/waitlist', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json'
-      },
-      body: JSON.stringify({
-        name: nm,
-        email: em,
-        phone: cc + ph,
-        profile_for: f.r.value === 'child' ? 'CHILD' : 'SELF',
-        gender: gd
-      })
-    });
-
-    /* V129: a number that is already signed up comes back as "You are already on the waitlist" (or 409 when two
-       sign-ups race); show "You're already on the list" instead of "Welcome" */
-    const data = await response.json().catch(() => ({}));
-    const dup = response.status === 409 || /already/i.test((data && (data.message || data.detail)) || '');
-    if (!response.ok && !dup) {
-      /* V129: when the server rejects a detail (422), say which one and go to it */
-      if (response.status === 422 && Array.isArray(data && data.detail) && data.detail.length) {
-        const fld = String(((data.detail[0] || {}).loc || []).slice(-1)[0] || '');
-        const MSG = {
-          name: 'Please check your name (up to 80 characters).',
-          email: 'Please check your email address.',
-          phone: 'Please check your mobile number and country code.',
-          profile_for: "Please choose who it's for.",
-          gender: 'Please choose the gender.'
-        };
-        const er = new Error(MSG[fld] || 'Please check your details and try again.');
-        er.field = { name: 'n', email: 'e', phone: 'p', profile_for: 'r', gender: 'g' }[fld];
-        throw er;
-      }
-      throw new Error('We could not join the waitlist right now. Please try again.');
-    }
-
-    window.svEvent && svEvent('generate_lead', {
-      method: 'early_member'
-    });
-
-    $('#okt').textContent = dup ? "You're already on the list" : 'Welcome, ' + nm.split(' ')[0] + '!';
-    $('#okp').hidden = dup;
-    $('#okd').hidden = !dup;
-    $('#fm').hidden = true;
-    $('#ok').hidden = false;
-  } catch (err) {
-    fs.textContent = err instanceof TypeError
-      ? 'Could not connect to the server. Please try again in a moment.'
-      : err.message;
-    fs.hidden = false;
-    if (err.field && f[err.field]) f[err.field].focus();
-  } finally {
-    btn.disabled = false;
-    btn.textContent = 'Join the waitlist';
-  }
-};
 
 /* ---- Loading screen (Moonfall V6) ----
    The words, coin and wipe are a pure CSS timeline that starts at first paint (see the markup right after #gload),
    so it ALWAYS runs its full ~5 s, even if the page is ready sooner. JS only cleans up afterwards and re-starts it when GenZ is toggled on. */
 const gLoad=$('#gload'),hEl=document.documentElement;
 let gRun=hEl.classList.contains('gzl');                              // true when the page was opened with the loader already running
-let p3=0;function loadP3(){if(p3)return;p3=1;const x=document.createElement('script');x.src='assets/phone3d.js?v=127';x.onload=()=>{if(window.P3D)P3D.onTap=()=>nextStep()};document.body.appendChild(x)}
+let p3=0;function loadP3(){if(p3)return;p3=1;const x=document.createElement('script');x.src=(document.querySelector('link[rel=preload][href*="phone3d.js"]')||{}).href||'assets/phone3d.js?v=137';x.onload=()=>{if(window.P3D)P3D.onTap=()=>nextStep()};document.body.appendChild(x)}
 function gEnd(){document.documentElement.classList.add('lo');if(!B.classList.contains('genz'))loadP3();if(!gRun)return;gRun=false;hEl.classList.remove('gzl');B.classList.remove('gzl-on');if(gLoad)gLoad.classList.remove('run')}   // unlock scrolling, hide the loader
 /* The loader is a CSS timeline (words speed up, then slow down, then the logo holds). The heavy work (3D chai, notes, phone 3D) starts while the words slow down; the wipe only starts once the logo has been shown for 1 s AND that work is done (hard cap 10 s). */
 window.__warm=window.__warm||[];
@@ -312,7 +132,7 @@ const IC={spark:'<path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2
 const ico=n=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[n]}</svg>`;
 $$('[data-ic]').forEach(e=>e.innerHTML=ico(e.dataset.ic));
 const touch=matchMedia('(hover:none)').matches;
-if(touch)$('.n-copy+.n-scene .n-hint').textContent='Swipe the card, or tap pass, shortlist or like.';
+{const nh=$('.n-copy+.n-scene .n-hint');if(touch&&nh)nh.textContent='Swipe the card, or tap ✕ ★ ♥';}
 /* 3D tilt + glare on hover */
 $$('[data-tilt]').forEach(el=>{el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;el.style.setProperty('--rx',((.5-y)*12).toFixed(2)+'deg');el.style.setProperty('--ry',((x-.5)*14).toFixed(2)+'deg');el.style.setProperty('--mx',(x*100).toFixed(1)+'%');el.style.setProperty('--my',(y*100).toFixed(1)+'%')});el.addEventListener('pointerleave',()=>{el.style.setProperty('--rx','0deg');el.style.setProperty('--ry','0deg')})});
 $$('.n-role').forEach(r=>{const set=v=>$('#roles').dataset.hover=v;r.addEventListener('pointerenter',()=>set(r.dataset.who));r.addEventListener('pointerleave',()=>set(''))});
@@ -321,7 +141,7 @@ const scene=$('#scene'),world=$('#world'),cards=$$('#deck .n-pc');let order=[...
 const place=()=>order.forEach((c,i)=>c.dataset.pos=i);
 const HEART_SVG='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-9.6-10.1C1.4 7.6 3.5 4.5 6.7 4.5c2 0 3.5 1 5.3 3.2 1.8-2.2 3.3-3.2 5.3-3.2 3.2 0 5.3 3.1 4.3 6.4C20 15.8 12 21 12 21z" fill="url(#svg-g)"/></svg>',
  STAR_SVG='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 6 6.5.8-4.8 4.5 1.2 6.5L12 17.3 6.3 20.6l1.2-6.5L2.7 9.6l6.5-.8z" fill="url(#svg-g)" stroke="url(#svg-g)" stroke-width="1.6" stroke-linejoin="round"/></svg>';
-function burst(sym){for(let i=0;i<7;i++){const h=document.createElement('span');h.className='n-hb';h.innerHTML=sym==='star'?STAR_SVG:HEART_SVG;h.style.cssText=`--x:${((Math.random()-.5)*170).toFixed(0)}px;--d:${(Math.random()*.25).toFixed(2)}s;--s:${(.8+Math.random()).toFixed(2)}`;world.appendChild(h);setTimeout(()=>h.remove(),1400)}}
+function burst(sym){for(let i=0;i<7;i++){const h=document.createElement('span');h.className='n-hb '+(sym==='star'?'n-hb-s':'n-hb-h');h.innerHTML=sym==='star'?STAR_SVG:HEART_SVG;h.style.cssText=`--x:${((Math.random()-.5)*170).toFixed(0)}px;--d:${(Math.random()*.25).toFixed(2)}s;--s:${(.8+Math.random()).toFixed(2)}`;world.appendChild(h);setTimeout(()=>h.remove(),1400)}}
 function swipe(dir){if(busy)return;busy=true;const top=order[0];top.classList.add('fly-'+dir);if(dir!='l')burst(dir=='u'?'star':'heart');setTimeout(()=>{order.push(order.shift());top.classList.add('nt');top.classList.remove('fly-'+dir);top.style.transform='';place();void top.offsetWidth;top.classList.remove('nt');busy=false},480)}
 $$('.n-acts button').forEach(b=>b.onclick=()=>swipe(b.dataset.a));
 scene.addEventListener('pointerenter',()=>hov=true);
@@ -331,8 +151,8 @@ setInterval(()=>{if(hov||document.hidden||B.classList.contains('genz')||!$('#n1'
 /* phone story: 360° turn + new screen at every scroll step */
 const phone=$('#phone'),spin=$('#pspin'),ptilt=$('#ptilt'),pst=$('#pstage'),SC=$$('#phone .n-scr'),stp=$$('#steps i'),chs=$('#chips');
 for(let z=-8;z<=8;z+=1.6){const e=document.createElement('i');e.className='n-edge';e.style.transform=`translateZ(${z.toFixed(1)}px)`;phone.appendChild(e)}
-const V13I={check:'<path d="m5 12.5 4.5 4.5L19 7.5"/>',heart:'<path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.6 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/>',x:'<path d="M6 6l12 12M18 6 6 18"/>',phone:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z"/>',spark:'<path d="M12 3c.6 4.6 2.4 6.4 7 7-4.6.6-6.4 2.4-7 7-.6-4.6-2.4-6.4-7-7 4.6-.6 6.4-2.4 7-7z"/>',clock:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>'};const CH=[[['check','Same intent'],['heart','Send an interest'],['x','Or pass']],[['heart','Interest accepted'],['phone','First call planned'],['spark','This or That']],[['check','Both said yes'],['heart','Families connect'],['clock','More time is OK']],[['spark','Parents talk'],['heart','Their own space'],['check','Their own pace']]];
-const paint=i=>chs.innerHTML=CH[i].map((c,k)=>`<div class="n-chip pc${k+1}" style="--k:${k}"><i><svg class="v13-ic" viewBox="0 0 24 24" aria-hidden="true">${V13I[c[0]]}</svg></i>${c[1]}</div>`).join('');
+const CH=[[['✓','Same intent'],['♥','Send an interest'],['✕','Or pass']],[['♥','Interest accepted'],['☎','First call planned'],['✦','This or That']],[['✓','Both said yes'],['♥','Families connect'],['⏳','More time is OK']],[['✦','Parents talk'],['♥','Their own space'],['✓','Their own pace']]];
+const paint=i=>chs.innerHTML=CH[i].map((c,k)=>`<div class="n-chip pc${k+1}" style="--k:${k}"><i>${c[0]}</i>${c[1]}</div>`).join('');
 let cur=-1,want=0,tmr;paint(0);
 function show(i){SC.forEach((s,k)=>s.classList.toggle('on',k==i));stp.forEach((s,k)=>s.classList.toggle('on',k==i));paint(i);chs.classList.remove('hide')}
 function goStep(i){want=i;if(window.P3D)P3D.pending=i;if(i===cur)return;const first=cur<0;cur=i;chs.classList.add('hide');
@@ -511,7 +331,7 @@ if(location.hash==='#join')setTimeout(()=>{const j=$('[data-join]');if(j)j.click
 (function(){const el=$('#nts');if(!el)return;let busy=0;
  function go(){if(!document.body.classList.contains('genz')||(window.NOTES&&NOTES.mounted))return;
   if(window.NOTES){NOTES.mount(el);return}
-  if(busy)return;busy=1;const s=document.createElement('script');s.src='assets/notes.js?v=127';s.onload=()=>{busy=0;if(document.body.classList.contains('genz'))NOTES.mount(el)};s.onerror=()=>{busy=0};document.head.appendChild(s)}
+  if(busy)return;busy=1;const s=document.createElement('script');s.src='assets/notes.js?v=137';s.onload=()=>{busy=0;if(document.body.classList.contains('genz'))NOTES.mount(el)};s.onerror=()=>{busy=0};document.head.appendChild(s)}
  new IntersectionObserver(es=>{if(es[es.length-1].isIntersecting)go()},{rootMargin:'900px 0px'}).observe($('#g5')||el);
  (window.__warm=window.__warm||[]).push(go);
 })();
@@ -531,7 +351,7 @@ if(location.hash==='#join')setTimeout(()=>{const j=$('[data-join]');if(j)j.click
  addEventListener('pagehide',()=>{if(tm)save()});document.addEventListener('visibilitychange',()=>{if(document.hidden&&tm)save()});
 })();
 /* GenZ section 5 · spill the tea: the 3D chai glass (assets/chai.js) loads only when this section is near the viewport; without WebGL the 2D version (assets/chai2d.js) takes over */
-(function(){const sec=$('#g5');if(!sec)return;let busy=0,src='assets/chai.js?v=127';
+(function(){const sec=$('#g5');if(!sec)return;let busy=0,src='assets/chai.js?v=137';
  function mount(){if(CHAI.mount(sec)===false&&CHAI.failed&&src!=='assets/chai2d.js'){src='assets/chai2d.js';window.CHAI=null;go()}}
  function go(){if(!document.body.classList.contains('genz')||(window.CHAI&&CHAI.mounted))return;
   if(window.CHAI&&CHAI.mount){mount();return}
@@ -739,8 +559,8 @@ $$('#n5 .n-role').forEach(r=>r.addEventListener('pointermove',e=>{const b=r.getB
 (()=>{const v=document.querySelector('.ft-v');if(!v||matchMedia('(prefers-reduced-motion:reduce)').matches)return;let t=0;
  const ft=document.getElementById('ft');
  ft.addEventListener('pointermove',e=>{const r=v.getBoundingClientRect(),x=(e.clientX-(r.left+r.width/2))/Math.max(160,innerWidth*.25),y=(e.clientY-(r.top+r.height/2))/Math.max(160,innerWidth*.25),
-  cx=Math.max(-1,Math.min(1,x)),cy=Math.max(-1,Math.min(1,y));v.style.setProperty('--vx',cx.toFixed(2));v.style.setProperty('--vy',cy.toFixed(2));v.classList.toggle('near',Math.hypot(x,y)<.6)},{passive:true});
- ft.addEventListener('pointerleave',()=>{v.style.setProperty('--vx',0);v.style.setProperty('--vy',0);v.classList.remove('near')});
+  cy=Math.max(-1,Math.min(1,y));v.style.setProperty('--vc',(.5+.5*(1-Math.min(1,Math.hypot(x,y)))).toFixed(2));v.style.setProperty('--vy',cy.toFixed(2))},{passive:true});   /* V137 r16: closer on any side */
+ ft.addEventListener('pointerleave',()=>{v.style.setProperty('--vc',0);v.style.setProperty('--vy',0)});
  v.addEventListener('click',()=>{v.classList.remove('pop');void v.getBoundingClientRect();v.classList.add('pop');clearTimeout(t);t=setTimeout(()=>v.classList.remove('pop'),950)})})();
 
 /* V106 · GenZ footer: the V halves slide together each time the footer scrolls into view */
@@ -801,12 +621,21 @@ $$('#n5 .n-role').forEach(r=>r.addEventListener('pointermove',e=>{const b=r.getB
 })();
 
 /* ===== V114 · new sections ===== */
-/* Why we built Soulvved: the envelope opens when it scrolls into view; click, Enter or Space replays it */
-(()=>{const env=$('#wyenv');if(!env)return;const box=$('#wy');
- const open=()=>{box.classList.remove('op');void box.offsetWidth;box.classList.add('op');env.setAttribute('aria-label','Replay the invitation')};
- env.onclick=open;
- if(matchMedia('(prefers-reduced-motion: reduce)').matches){box.classList.add('op','still');return}
- const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){open();io.disconnect()}},{threshold:.45});io.observe(env)})();
+/* Why we built Soulvved (V132): the looping type animation plays only while it is on screen (CSS runs it; .on just un-pauses),
+   the round button pauses/plays it, and with "reduce motion" it shows one still frame. The text beside it fades in once. */
+(()=>{const v=$('#wyv');if(!v)return;const box=$('#wy'),pp=$('#wyvb');let seen=false,user=false;
+ const set=()=>v.classList.toggle('on',seen&&!user&&!document.hidden);
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches){v.classList.add('still');box.classList.add('op');return}
+ new IntersectionObserver(es=>{seen=es[0].isIntersecting;if(seen)box.classList.add('op');set()},{threshold:.3}).observe(v);
+ document.addEventListener('visibilitychange',set);
+ pp.onclick=()=>{user=!user;pp.classList.toggle('pz',user);pp.setAttribute('aria-label',user?'Play the animation':'Pause the animation');set()};
+ /* the dots scene: on a computer the dots drift gently away from the mouse (eased, so it feels soft) */
+ const dz=v.querySelector('.wv-dots');if(!dz||!matchMedia('(hover:hover) and (pointer:fine)').matches)return;
+ let tx=0,ty=0,x=0,y=0,raf=0;
+ const step=()=>{x+=(tx-x)*.08;y+=(ty-y)*.08;dz.style.setProperty('--mx',x.toFixed(3));dz.style.setProperty('--my',y.toFixed(3));
+  raf=Math.abs(tx-x)+Math.abs(ty-y)>.002?requestAnimationFrame(step):0};
+ v.addEventListener('pointermove',e=>{const r=v.getBoundingClientRect();tx=-((e.clientX-r.left)/r.width-.5)*2;ty=-((e.clientY-r.top)/r.height-.5)*2;if(!raf)raf=requestAnimationFrame(step)});
+ v.addEventListener('pointerleave',()=>{tx=ty=0;if(!raf)raf=requestAnimationFrame(step)})})();
 /* Pick your intent: tap a card to choose it (arrow keys move between them) */
 (()=>{const bs=$$('#it .it-c');if(!bs.length)return;
  const pick=b=>{bs.forEach(x=>x.setAttribute('aria-checked',x===b));b.classList.remove('pk');void b.offsetWidth;b.classList.add('pk')};
@@ -819,3 +648,9 @@ $$('#n5 .n-role').forEach(r=>r.addEventListener('pointermove',e=>{const b=r.getB
   if(navigator.share)navigator.share({title:'Soulvved',text:tx}).catch(()=>{});else location.href='https://wa.me/?text='+encodeURIComponent(tx)}})();
 /* V114 · links like index.html#join (from Our Story and the other pages) open the waitlist once the loader is done */
 (()=>{if(location.hash!=='#join')return;const t=setInterval(()=>{if(!document.documentElement.classList.contains('lo'))return;clearInterval(t);const b=$('nav [data-join]')||$('[data-join]');b&&b.click()},200)})();
+
+/* V131: count unexpected script errors quietly in analytics (only for visitors who accepted analytics; max 5 per visit) */
+(function () { var n = 0; addEventListener('error', function (e) {
+  if (n++ >= 5 || !window.svEvent) return;
+  svEvent('js_error', { message: String(e.message || 'error').slice(0, 100), file: String(e.filename || '').split('/').pop().slice(0, 60) });
+}); })();

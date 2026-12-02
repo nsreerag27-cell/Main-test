@@ -41,6 +41,15 @@
     };
     var q = function () { if (!tk) tk = requestAnimationFrame(run); };
     addEventListener('scroll', q, { passive: true }); addEventListener('resize', q); run();
+    /* V137 (round 16): the two V's of the footer logo come closer wherever the pointer is on the footer */
+    var fv = f.querySelector('.ft-v');
+    if (fv && !matchMedia('(prefers-reduced-motion:reduce)').matches) {
+      f.addEventListener('pointermove', function (e) {
+        var r = fv.getBoundingClientRect(), s = Math.max(160, innerWidth * .25), x = (e.clientX - (r.left + r.width / 2)) / s, y = (e.clientY - (r.top + r.height / 2)) / s;
+        fv.style.setProperty('--vc', (.5 + .5 * (1 - Math.min(1, Math.hypot(x, y)))).toFixed(2)); fv.style.setProperty('--vy', Math.max(-1, Math.min(1, y)).toFixed(2));
+      }, { passive: true });
+      f.addEventListener('pointerleave', function () { fv.style.setProperty('--vc', 0); fv.style.setProperty('--vy', 0); });
+    }
     var up = document.getElementById('ftup');
     if (up) up.addEventListener('click', function (e) { e.preventDefault(); scrollTo({ top: 0, behavior: 'smooth' }); });
   }

@@ -1,0 +1,51 @@
+MOONFALL V131 · built on V129 (the main file, live) · 30 Nov 2026 · released to main as part of V133 (2 Dec 2026)
+(V130 is not used: the user dropped it. V131 is a fresh copy of the main file with one change.)
+
+WHAT CHANGED
+- Speed: the 3D phone's code (assets/phone3d.js, about 0.6 MB) was downloaded twice on every visit. The page
+  starts downloading it early with one address (?v=129 in V129), but the script that runs the phone asked for an
+  older address (?v=127), so the browser treated them as two files. script.js now reuses the page's own early
+  address, so the file downloads once, and the two can never drift apart at future version bumps.
+  Saves about 0.6 MB per visit (about 60 GB per 1 lakh visits).
+- Version tags: every page says "Moonfall V131"; every style and script link ends in ?v=131.
+
+
+- Friendly error handling (the user's request, 1 Dec 2026): calm, plain messages that say what happened and
+  what to do; the visitor's typed details are always kept; one clear next step; no technical codes.
+  Waitlist form (Normal and GenZ use the same form):
+  - Offline: "You seem to be offline. Your details are still here, so tap the button again once you're connected."
+  - Server does not answer: after 15 seconds (before: the button could spin for ever) "This is taking longer than
+    usual. Your details are still here, so please tap Try again." + a "contact support" link.
+  - Cannot reach the server: "We couldn't reach our server. Please check your connection and tap Try again."
+  - Too many tries (the planned spam limit, HTTP 429): "Too many tries. Please wait a minute and try again."
+  - Server busy or down (HTTP 5xx): "Our server is busy right now. Your details are still here, so please try
+    again in a minute." + "contact support".
+  - After any error the button reads "Try again". Already working before and kept: "already on the list",
+    which-field messages (422), and the general message.
+  - New page 404.html "We can't find that page." in the site's own design (menu, Dark mode, footer), with
+    "Go to the home page" and "Contact support". Not shown in Google (noindex). Works at any address (all its
+    links start from the site root).
+  - New page busy.html "We're a little busy." for when the server is down or overloaded. Fully self-contained (no
+    outside files, fonts or images), follows Light/Dark, "Try again now" button, retries by itself every 30 s.
+  - No JavaScript: a one-line note "Please turn on JavaScript to see Soulvved properly" (+ contact support) and the
+    loading screen is hidden, so the page is never stuck behind it.
+  - Error counting: waitlist errors ("waitlist_error" with the kind), unexpected script errors ("js_error", max 5 per
+    visit) and "page_not_found" are counted in Google Analytics, only for visitors who accepted analytics.
+
+FILES
+- script.js (3D phone loading; waitlist error messages, 15 s time limit; error counting), index.html (no-JavaScript
+  note), 404.html and busy.html (new), all pages (version tags), this note.
+
+FOR THE TEAMMATE (AWS / EC2) - so the two new pages are actually shown
+- nginx on EC2: add  error_page 404 /404.html;  in the site's server block (Vercel does this by itself).
+- CloudFront: Error pages -> custom error responses: 502, 503 and 504 -> /busy.html (response code 503, cache it
+  for about 10 seconds), and 404 -> /404.html (response code 404).
+- busy.html must still load when EC2 is down: put a copy in a small S3 bucket added as a second CloudFront origin
+  for the path /busy.html (or make sure CloudFront keeps it cached).
+- Analytics: the error events show up in Google Analytics under Events once the measurement ID is set.
+
+TESTED (prototype, port 8134)
+- Waitlist with a stand-in server (no real sign-ups sent): 429, 503, no connection, no answer for 15 s, offline:
+  each shows its message, the button reads "Try again", the typed name and number stay; a normal sign-up still
+  shows "Welcome". 404 page: Light and Dark at 1024, Dark at 390, links go to the root pages, no sideways scroll.
+  Busy page: Light and Dark, countdown and retry. Home page: loads as V131, no errors, 390 no sideways scroll.

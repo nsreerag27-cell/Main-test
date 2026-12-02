@@ -1,0 +1,69 @@
+MOONFALL V136 — RELEASED to the main folder on 2 Dec 2026 (the user's "Approved"). One release for three versions: V134 + V135 + V136.
+Built on: main V133. Every CSS/JS tag now carries ?v=136 and the version label says "Moonfall V136".
+Included: V134 (CHANGES-MOONFALL-V134.txt), V135 (CHANGES-MOONFALL-V135.txt: appwork + regional GenZ + Safety grids)
+and V136 (this file: the SEO-page redesign + 6 regional articles).
+FOR THE TEAMMATE: see "FOR THE TEAMMATE" in CHANGES-MOONFALL-V135.txt (the /geo answer + CloudFront headers; then FLAGS.geo = true in script.js)
+and in CHANGES-MOONFALL-V131.txt (the 404.html / busy.html setup).
+
+WHAT CHANGED: the SEO pages are redesigned (layout, structure and design), with the content approved on 2 Dec
+(docs/seo-pages/SEO-PAGES-CONTENT-v1.md in the main folder; match tags described generally; no ₹250; no horoscope
+or compatibility promises). Theme kept from V134: white page / near-black in Dark, black / warm-white words, the logo
+blue #5B4BFF, Mona Sans, the gradient headline line, the Normal-mode footer, Home + Support in the menu.
+Built mobile-first; checked at phone, tablet and desktop.
+
+- How it works: a switch "I'm looking for myself" / "I'm a parent" shows 6 or 5 steps. Each step: a big step number
+  (soft blue, turns full blue when you point at it), a heading, plain text and a small piece of the app
+  ("7 short steps", "Invite by SMS or WhatsApp", "Calls inside Soulvved"…). Then "Who sees what" (a table on wide
+  screens, stacked blocks on phones), "One subscription for the family", and the waitlist call to action.
+- FAQ: 21 questions in 5 topics (Getting started, Family & logins, Matching & meeting, Safety & privacy, Plans &
+  pricing). A search box filters as you type (with a "no match → Support page" message); topic links stay beside the
+  questions on wide screens and become a sideways row of chips on phones. Questions open and close (a quick +/× turn).
+  Google FAQ info for all 21.
+- Safety & privacy: six promises as clear rows (heading, text, "In the app: …"), "If something feels wrong" in 3
+  numbered steps, "What this website collects" (waitlist, thoughts/rants, visitor statistics, the GenZ look),
+  "Your choices" with a button to Support.
+- Blog: topic chips (All, For young people, For parents, For both, Families across India), a featured article, the
+  list, and a "Families across India" block with the six regional posts.
+- Article pages (all 9): topic, date and reading time; "In this article" (sticky beside the text on wide screens, a
+  folding box on phones, marks the section you're reading); comfortable reading width; "Read next"; waitlist.
+  The 3 existing articles keep their text. 6 NEW articles from the approved drafts
+  (docs/blog/REGIONAL-BLOG-DRAFTS-v1.md): Kerala, Tamil Nadu, Karnataka, Andhra Pradesh, Telangana, North India.
+  Each has Google article info; the sitemap lists all 6.
+- Motion only where the visitor acts (switching paths, opening a question, pressing a button): 200 ms, ease-out.
+  No scroll-in effects. Reduced motion respected.
+
+FILES
+seo2.css + seo2.js (new, loaded after seo.css / pages.js on these pages), how-it-works.html, faq.html,
+safety-privacy.html, blog/index.html, blog/*.html (3 rebuilt + 6 new), sitemap.xml.
+docs/tools/build_seo2.py rebuilds these pages from the approved content (reads the original 3 articles from V135).
+
+ROUND 2 (user feedback, 2 Dec)
+- No "Home / …" path on any redesigned page (How it works, FAQ, Safety & privacy, Blog, all 9 articles). The path data
+  for Google stays in the hidden page info only. Articles get a "Back to Blog" button at the top instead.
+- Safety & privacy, "Six promises": three fixed columns (heading | text | "In the app: …") so every row lines up
+  exactly (measured: all six rows start their columns at the same positions). Phones stack them as before.
+- How it works, "Who sees what": the table follows the switch. Looking for myself: You / Your family / Your matches /
+  Everyone else. Parent: Prospect / Parent / Their matches / Everyone else, with rows worded for the prospect
+  ("The prospect's chats", "The prospect's phone number"…) and "Yes, until they pause".
+- Curly quotes in the regional articles' section headings and "In this article" list.
+
+ROUND 3 (user feedback, 2 Dec)
+- How it works, "One subscription for the family": follows the switch. Myself: "You and your parents share one
+  subscription: your own logins, one plan." Parent: "You and your child share one subscription: you each get your own
+  login, on one plan." The boxed band (also "Your choices" on Safety) is now clearly visible in Light too (soft blue
+  tint + thin blue outline); Dark unchanged.
+- Our Story in Dark: the "Join the waitlist" text was invisible (light text on the light button) because the V134
+  Dark link-colour rule in seo.css also hit it. Fixed in seo.css (the rule now skips that button); also fixed in the
+  V134 and V135 prototypes, which have the same file. Main V133 is not affected (it does not have that rule).
+- Safety & privacy, "If something feels wrong": 1, 2, 3 start light and thin, and turn bold and blue when pointed at
+  (or focused). The numbers are easier to see in Dark. The three headings now start at the same height.
+
+SKILLS USED
+frontend-design (one bold element per page, no generic card kit, numbers only on real sequences),
+ui-ux-pro-max (tables become stacked blocks on phones; mobile-first), emil-design-eng (short purposeful motion,
+custom ease-out, press scale, no scroll reveals). The V134 colour/theme work they sit on followed the Our Story page.
+
+TESTED (Playwright)
+Desktop 1440 / 1280 in Light (all four pages + an article), Dark (blog with the India filter), phone 390 (How it works,
+the table as blocks): no sideways scroll, no console errors; the path switch, FAQ search and blog filter work.
+NOT DONE: Support page layout (only its colours/heading changed in V134).

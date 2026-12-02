@@ -51,14 +51,9 @@ body.lv.lvd:not(.genz) #n1 .n-hint{color:var(--d-mu)}
 /* ---------- 2 · why we built it ---------- */
 body.lv.lvd:not(.genz) #wy{--wbg:var(--d-bg);--wpap:var(--d-sf);--wink:var(--d-tx);--wsoft:var(--d-mu);--wv:var(--d-vio-l);--wind:var(--d-vio-c)}
 body.lv.lvd:not(.genz) #wy .wy-p{background:linear-gradient(180deg,var(--d-sf) 55%,var(--d-sf2));box-shadow:0 0 0 1px var(--d-ln) inset,0 50px 90px -60px rgba(0,0,0,.95)}
-body.lv.lvd:not(.genz) #wy .wy-back{fill:var(--d-sf2)}
-body.lv.lvd:not(.genz) #wy .wy-pocket{fill:var(--d-sf3)}
-body.lv.lvd:not(.genz) #wy .wy-flp{fill:#2A2370}
-body.lv.lvd:not(.genz) #wy .wy-seal{background:var(--d-vio)}
 body.lv.lvd:not(.genz) #wy .wy-chips li{background:var(--d-sf2);color:var(--d-tx)}
 body.lv.lvd:not(.genz) #wy .wy-btn{background:var(--d-tx);color:var(--d-bg)}
 body.lv.lvd:not(.genz) #wy .wy-btn:hover{background:var(--d-vio-c);color:var(--d-bg)}
-body.lv.lvd:not(.genz) #wy .wy-line{background:var(--d-vio-l)}
 
 /* ---------- 3 · two worlds ---------- */
 body.lv.lvd:not(.genz) #tw .tw-c{background:var(--d-sf);box-shadow:0 0 0 1px var(--d-ln) inset,0 40px 70px -55px rgba(0,0,0,.95)}
@@ -107,7 +102,7 @@ body.lv.lvd:not(.genz) #m5 .m-sw .mpill{background:var(--d-tx)}
 
 /* ---------- 7 · respect is built in ---------- */
 body.lv.lvd:not(.genz) #sf .sf-c{background:var(--d-sf);color:var(--d-tx);box-shadow:0 0 0 1px var(--d-ln) inset}
-body.lv.lvd:not(.genz) #sf .sf-c:nth-child(1){background:linear-gradient(180deg,var(--d-sf2) 30%,#2A2370 100%);color:var(--d-tx);box-shadow:0 0 0 1px var(--d-ln) inset}
+body.lv.lvd:not(.genz) #sf .sf-c:nth-child(1),body.lv.lvd:not(.genz) #sf .sf-c:nth-child(5){background:linear-gradient(180deg,var(--d-sf2) 30%,#2A2370 100%);color:var(--d-tx);box-shadow:0 0 0 1px var(--d-ln) inset}
 body.lv.lvd:not(.genz) #sf .sf-c:nth-child(4){background:linear-gradient(160deg,var(--d-vio) 0%,#2E2496 100%);box-shadow:none}
 body.lv.lvd:not(.genz) .lv-ui .pill{background:rgba(247,241,243,.08);border-color:var(--d-ln2)}
 body.lv.lvd:not(.genz) .lv-ui .pill.lt{background:var(--d-sf3);border-color:var(--d-ln2);color:var(--d-tx);box-shadow:0 20px 30px -24px rgba(0,0,0,.95)}
@@ -156,7 +151,8 @@ html:has(body.lv.lvd:not(.genz)){scrollbar-color:#3A3542 #09070C;scrollbar-width
 
 /* ---------- the moving background in Dark: bands of violet light (lv.js builds them in .lv-bg) ---------- */
 .lv-cur{display:none}
-body.lv.lvd:not(.genz) .lv-cur{display:block;position:absolute;inset:0;overflow:hidden;pointer-events:none;
+/* V137: retired, the thread lines (canvas) are the Dark background now */
+body.lv.lvd:not(.genz) .lv-cur{display:none;position:absolute;inset:0;overflow:hidden;pointer-events:none;
  -webkit-mask-image:linear-gradient(0deg,#000 0%,rgba(0,0,0,.55) 30%,transparent 72%);mask-image:linear-gradient(0deg,#000 0%,rgba(0,0,0,.55) 30%,transparent 72%)}
 .lv-cur b{position:absolute;top:0;height:100%;width:var(--w);left:var(--x);opacity:var(--o);
  background:linear-gradient(90deg,transparent,rgba(91,75,255,.55) 24%,rgba(139,127,255,.85) 45%,var(--hot,rgba(170,160,255,.9)) 50%,rgba(139,127,255,.85) 55%,rgba(91,75,255,.55) 76%,transparent);
@@ -164,10 +160,24 @@ body.lv.lvd:not(.genz) .lv-cur{display:block;position:absolute;inset:0;overflow:
  /* each band fades out toward its own top, so when it is shorter (scaleY < 1) there is no hard line across the page */
  -webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 45%);mask-image:linear-gradient(180deg,transparent 0%,#000 45%)}
 /* a soft dark veil keeps the middle of the screen (where the text is) calm */
-body.lv.lvd:not(.genz) .lv-bg canvas{display:none}
 
 /* text on the Midnight blue panels: a cool white that sits well on blue */
 body.lv.lvd:not(.genz) #hw,body.lv.lvd:not(.genz) #story,body.lv.lvd:not(.genz) #nhw,body.lv.lvd:not(.genz) #nm>#n7,body.lv.lvd:not(.genz) .ft{color:#F2F3FA}
 body.lv.lvd:not(.genz) #story .btn,body.lv.lvd:not(.genz) #nhw .btn,body.lv.lvd:not(.genz) .ft .ft-btn{background:#F2F3FA}
 body.lv.lvd:not(.genz) .ft-v .v1{fill:#8E9BFF}
 body.lv.lvd:not(.genz) .lv-word{background:linear-gradient(180deg,rgba(242,243,250,.38),rgba(142,155,255,.08) 70%,rgba(242,243,250,0) 100%);-webkit-background-clip:text;background-clip:text}
+
+/* V135 · Safety in Dark: the same six looks, in the Dark palette */
+body.lv.lvd:not(.genz) #sf .sf-c:nth-child(1){background:linear-gradient(180deg,var(--d-sf2) 35%,#2A2370 100%);color:var(--d-tx);box-shadow:0 0 0 1px var(--d-ln) inset}
+body.lv.lvd:not(.genz) #sf .sf-c:nth-child(2){background:var(--d-tx);color:#141117;box-shadow:none}
+body.lv.lvd:not(.genz) #sf .sf-c:nth-child(2) b{color:#09070C}
+body.lv.lvd:not(.genz) #sf .sf-c:nth-child(2) .lv-ui .pill{background:#141117;border-color:transparent;color:#F7F1F3}
+body.lv.lvd:not(.genz) #sf .sf-c:nth-child(3){background:transparent;color:var(--d-tx);box-shadow:0 0 0 1.5px var(--d-ln2) inset}
+body.lv.lvd:not(.genz) #sf .sf-c:nth-child(3) .lv-ui .pill{background:var(--d-sf2);border-color:var(--d-ln2);color:var(--d-tx)}
+body.lv.lvd:not(.genz) #sf .sf-c:nth-child(3) .lv-ui .ic{background:rgba(139,127,255,.16);color:var(--d-vio-l)}
+body.lv.lvd:not(.genz) #sf .sf-c:nth-child(3) .lv-ui .ok{color:#7CF0A9}
+body.lv.lvd:not(.genz) #sf .sf-c:nth-child(4){background:linear-gradient(160deg,var(--d-vio) 0%,#2E2496 100%);box-shadow:none}
+body.lv.lvd:not(.genz) #sf .sf-c:nth-child(5){background:linear-gradient(170deg,#2A2014 20%,#4A3517 100%);color:#FBEBD2;box-shadow:0 0 0 1px rgba(242,179,91,.18) inset}
+body.lv.lvd:not(.genz) #sf .sf-c:nth-child(5) .lv-ui .pill.lt{background:#33261A;border-color:rgba(242,179,91,.22);color:#FBEBD2}
+body.lv.lvd:not(.genz) #sf .sf-c:nth-child(5) .lv-ui .pill.lt .ic{background:rgba(242,179,91,.18);color:#F2B35B}
+body.lv.lvd:not(.genz) #sf .sf-c:nth-child(6){background:linear-gradient(170deg,#1C2C85 0%,#0D1238 100%);color:#F2F3FA;box-shadow:none}

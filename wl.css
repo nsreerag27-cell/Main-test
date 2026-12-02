@@ -1,0 +1,65 @@
+/* =====================================================================
+   V137 · the waitlist form on every page except the home page (How it works, FAQ, Safety & privacy, Blog,
+   Support, Our Story, 404). wl.js adds the form and this file styles it like the SEO pages: white card,
+   ink text, logo-blue accents; near-black card in Dark. (The home page styles its own copy.)
+   ===================================================================== */
+body.wl-ext .g-only{display:none!important}
+body.wl-ext dialog#dlg{border:0;border-radius:28px;padding:34px;max-width:420px;width:90%;max-height:90vh;overflow:auto;box-sizing:border-box;
+ background:#fff;color:#120F2B;font-family:inherit;box-shadow:0 40px 80px -24px rgba(18,15,43,.4)}
+body.wl-ext dialog#dlg::backdrop{background:rgba(18,15,43,.45);backdrop-filter:blur(4px)}
+body.wl-ext dialog#dlg[open]{animation:wlIn .3s cubic-bezier(.23,1,.32,1)}
+@keyframes wlIn{from{opacity:0;transform:translateY(10px) scale(.97)}}
+body.wl-ext #dlg h3{margin:0 0 8px;font-size:30px;font-weight:700;line-height:1.1;font-family:inherit;letter-spacing:-.03em;color:#120F2B}
+body.wl-ext #dlg p{margin:0 0 6px;font-size:16px;line-height:1.5;color:#4D4870!important}
+body.wl-ext #dlg .x{position:absolute;top:14px;right:14px;width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:50%;background:transparent;color:#4D4870;font-size:26px;line-height:1;cursor:pointer}
+body.wl-ext #dlg .x:hover{background:rgba(91,75,255,.1)}
+body.wl-ext #dlg input,body.wl-ext #dlg select{display:block;width:100%;box-sizing:border-box;font:inherit;font-size:16px;color:#120F2B;background-color:#fff;
+ padding:13px 16px;margin:8px 0;min-height:48px;border:2px solid #E3E0FF;border-radius:14px}
+body.wl-ext #dlg input::placeholder{color:#9893AE}
+body.wl-ext #dlg input:focus,body.wl-ext #dlg select:focus{border-color:#5B4BFF;outline:0}
+body.wl-ext #dlg .phr{display:flex;gap:8px}
+body.wl-ext #dlg .phr select{flex:0 0 118px;width:118px;padding-right:34px;padding-left:42px;text-overflow:ellipsis}
+body.wl-ext #dlg .phr input{flex:1;min-width:0}
+body.wl-ext #dlg select{-webkit-appearance:none;appearance:none;padding-right:42px;background-repeat:no-repeat;background-position:right 16px center;background-size:12px 8px;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%234D4870' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+body.wl-ext #dlg .phr select{background-repeat:no-repeat,no-repeat;background-position:left 14px center,right 12px center;background-size:20px 15px,12px 8px;
+ background-image:var(--flag,none),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%234D4870' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+body.wl-ext #dlg .wl-pk select:invalid{color:#9893AE}
+body.wl-ext #dlg .wl-pk option{color:#120F2B;background:#fff}
+body.wl-ext #dlg .wl-pk option[value=""]{color:#9893AE}
+body.wl-ext #dlg #fs{color:#C2255C!important;margin:8px 0 0;font-size:14px}
+body.wl-ext #dlg .btn{width:100%;margin-top:10px;font-size:16px;font-weight:600}
+@media(max-width:480px){body.wl-ext dialog#dlg{padding:28px 20px 22px}}
+
+/* the open list for the dropdowns (drawn by wl.js; it copies the field's colours) */
+.csel{position:fixed;z-index:30;box-sizing:border-box;inset:auto;margin:0;padding:6px;overflow:auto;overscroll-behavior:contain;
+ background:var(--cb,#fff);color:var(--ct,#120F2B);border:var(--cbd,2px solid #ddd);border-radius:var(--cr,14px);
+ box-shadow:0 24px 48px -22px rgba(18,15,43,.45);transform-origin:50% 0;animation:cselIn .14s cubic-bezier(.23,1,.32,1)}
+.csel.up{transform-origin:50% 100%}
+@keyframes cselIn{from{opacity:0;transform:scale(.97)}}
+.csel .ph{padding:8px 12px 6px;opacity:.5;font-size:.86em;cursor:default}
+.csel [role=option]{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:max(4px,calc(var(--cr,14px) - 6px));cursor:pointer;line-height:1.25}
+.csel [role=option].on{background:var(--ch)}
+.csel [aria-selected=true]{color:var(--ca);font-weight:600}
+.csel img{flex:none;width:20px;height:15px;border-radius:2px;object-fit:cover;box-shadow:0 0 0 1px rgba(0,0,0,.1)}
+.csel [role=option] span{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.csel .cd{margin-left:auto;padding-left:10px;font-weight:500;opacity:.6;font-variant-numeric:tabular-nums}
+body.wl-ext .csel{--ca:#5B4BFF;--ch:rgba(91,75,255,.09)}
+@media(prefers-reduced-motion:reduce){.csel,body.wl-ext dialog#dlg[open]{animation:none}}
+
+/* Dark */
+html.dark body.wl-ext dialog#dlg{background:#141117;color:#F7F1F3;box-shadow:0 40px 90px -30px #000}
+html.dark body.wl-ext #dlg h3{color:#F7F1F3}
+html.dark body.wl-ext #dlg p{color:#A69FA8!important}
+html.dark body.wl-ext #dlg .x{color:#A69FA8}
+html.dark body.wl-ext #dlg .x:hover{background:rgba(247,241,243,.09)}
+html.dark body.wl-ext #dlg input,html.dark body.wl-ext #dlg select{background-color:#09070C;color:#F7F1F3;border-color:rgba(247,241,243,.16)}
+html.dark body.wl-ext #dlg input::placeholder{color:#77707A}
+html.dark body.wl-ext #dlg input:focus,html.dark body.wl-ext #dlg select:focus{border-color:#8B7FFF}
+html.dark body.wl-ext #dlg select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23A69FA8' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+html.dark body.wl-ext #dlg .phr select{background-image:var(--flag,none),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23A69FA8' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+html.dark body.wl-ext #dlg .wl-pk select:invalid{color:#77707A}
+html.dark body.wl-ext #dlg .wl-pk option{color:#F7F1F3;background:#141117}
+html.dark body.wl-ext #dlg .wl-pk option[value=""]{color:#77707A}
+html.dark body.wl-ext #dlg #fs{color:#FF8FB1!important}
+html.dark body.wl-ext .csel{--ca:#D9D4FF;--ch:rgba(247,241,243,.09);box-shadow:0 24px 48px -18px rgba(0,0,0,.85)}

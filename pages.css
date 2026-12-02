@@ -146,14 +146,16 @@ html:not(.dark) body:not(.dark):not(.genz) .ft::before{background:radial-gradien
 .ft-v path{stroke:none!important;stroke-width:0!important;transition:transform .5s cubic-bezier(.3,1.5,.5,1)}
 .ft-v .v1,body.dark .ft-v .v1,body.genz .ft-v .v1,html.dark .ft-v .v1{fill:#2f1b8f;transform:translateX(calc((1 - var(--fp,1)) * -140px))}
 .ft-v .v2,body.dark .ft-v .v2,body.genz .ft-v .v2,html.dark .ft-v .v2{fill:#5a4bff;transform:translateX(calc(79px + (1 - var(--fp,1)) * 140px))}
-.ft:hover .ft-v .v1{transform:translateX(-10px)}
-.ft:hover .ft-v .v2{transform:translateX(89px)}
+/* V137 (round 16): the V's come closer wherever the pointer is on the footer (pages.js sets --vc and --vy); before, hovering pushed them apart */
+:is(.ft,.ft:hover) .ft-v path{transform-box:fill-box;transform-origin:center}
+:is(.ft,.ft:hover) .ft-v .v1{transform:translateX(calc((1 - var(--fp,1)) * -140px + var(--vc,0) * 12px)) translateY(calc(var(--vy,0) * 4px)) rotate(calc(var(--vc,0) * 2.5deg))}
+:is(.ft,.ft:hover) .ft-v .v2{transform:translateX(calc(79px + (1 - var(--fp,1)) * 140px - var(--vc,0) * 12px)) translateY(calc(var(--vy,0) * -4px)) rotate(calc(var(--vc,0) * -2.5deg))}
 @media(prefers-reduced-motion:reduce){.ft-v path{transition:none!important}.ft-v .v1{transform:none!important}.ft-v .v2{transform:translateX(79px)!important}}
 
 /* ===== Light-mode footer V colours (V91): tuned to the indigo footer ===== */
 html:not(.dark) body:not(.dark):not(.genz) .ft-v{filter:drop-shadow(0 6px 14px rgba(0,0,0,.25))}
-html:not(.dark) body:not(.dark):not(.genz) .ft-v .v1{fill:#8a7dff}
-html:not(.dark) body:not(.dark):not(.genz) .ft-v .v2{fill:#ffffff}
+html:not(.dark) body:not(.dark):not(.genz) .ft-v .v1{fill:#ffffff}   /* V137 r16: the two V colours swapped in Light */
+html:not(.dark) body:not(.dark):not(.genz) .ft-v .v2{fill:#8a7dff}
 
 /* V92 · same heading + label language on inner pages (Light/Dark) */
 .gt{font-style:normal;background:linear-gradient(90deg,#2e1a8c,#5b4bff,#8a7dff);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}

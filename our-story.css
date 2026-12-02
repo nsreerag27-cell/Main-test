@@ -1,0 +1,119 @@
+/* =====================================================================
+   OUR STORY · V133 scroll story (the long version of the home-page film)
+   White page, black words, one blue heart: the logo's blue #5B4BFF in both Light and Dark mode.
+   --hc is that blue (heart, dots, lines, underlines, outlines, sand); --bd is the colour of the last doors (the same blue).
+   Without JavaScript or with "reduce motion": the scenes simply stack as a page.
+   With JavaScript, html.osx is set and the scenes play inside one pinned stage (#osg).
+   Colours used only inside transitions: warm yellow, mint, ink, and the blues above.
+   ===================================================================== */
+.os3b{--bg:#fff;--ink:#0B0B0C;--mute:#55525B;--soft:#F2F1F4;--hc:#5B4BFF;--bd:#5B4BFF;--yl:#FFC83D;--mn:#A8EBD5;--pk:#0B0B0C;--line:rgba(11,11,12,.08);
+ background:var(--bg);color:var(--ink)}
+html.dark .os3b{--bg:#09070C;--ink:#F7F1F3;--mute:#A69FA8;--soft:#18141C;--pk:#F7F1F3;--hc:#5B4BFF;--bd:#5B4BFF;--line:rgba(247,241,243,.1)}
+main.os3{max-width:none;width:100%;margin:0;padding:0}
+.os3{font-family:'Mona Sans',system-ui,sans-serif;color:var(--ink)}
+.os3 ::selection{background:var(--hc);color:#fff}
+
+/* ---------- scenes (plain, stacked layout first) ---------- */
+.os3 .osc{position:relative;min-height:78vh;display:flex;align-items:center;padding:14vh 0}
+.os3 .osc:first-child{padding-top:22vh}
+.os3 .oc{position:relative;z-index:2;width:min(1100px,100% - 12vw);margin:0 auto}
+.os3 .oh{margin:0;font-family:inherit;font-weight:700;font-stretch:100%;font-size:clamp(38px,6.1vw,98px);line-height:1.03;letter-spacing:-.038em;color:var(--ink);text-wrap:balance;max-width:15em}
+.os3 h1.oh{font-size:clamp(44px,7.4vw,124px);max-width:11em}
+.os3 .hi{font:inherit;font-style:normal;color:inherit}
+.os3 .ob{margin:clamp(20px,2.4vw,34px) 0 0;max-width:34em;font-size:clamp(17px,1.32vw,21px);line-height:1.58;font-weight:400;color:var(--mute);text-wrap:pretty}
+.os3 .ol{margin:0 0 clamp(16px,2vw,26px);font-size:12.5px;font-weight:650;font-stretch:112%;letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
+/* scroll hint under the first heading */
+.os3 .osh{display:flex;align-items:center;gap:12px;margin:clamp(34px,5vh,60px) 0 0;font-size:13px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.os3 .osh i{position:relative;display:block;width:1.5px;height:38px;background:var(--line);overflow:hidden}
+.os3 .osh i::after{content:'';position:absolute;left:0;top:0;width:100%;height:40%;background:var(--ink);animation:osHint 1.9s cubic-bezier(.65,0,.35,1) infinite}
+@keyframes osHint{0%{transform:translateY(-100%)}100%{transform:translateY(260%)}}
+/* "One of us turned 28." */
+.os3 .o28{max-width:none;line-height:1}
+.os3 .o28 .sm{display:block;font-size:clamp(26px,3.3vw,52px);letter-spacing:-.03em;margin-bottom:.1em}
+.os3 .o28 .big{display:block;font-size:min(31vw,48vh);line-height:.86;letter-spacing:-.04em;font-weight:430}
+.os3 .eight{display:inline-block}
+/* the red line (scene 8) */
+.os3 .oln{display:block;width:min(100%,12em);height:clamp(4px,.42vw,7px);margin:clamp(18px,2vw,28px) 0 0;border-radius:9px;background:var(--hc);transform-origin:left;font-size:clamp(38px,6.1vw,98px)}
+.os3 .sq{display:inline-block;transform-origin:50% 100%}
+/* words that change (scene 5): a red strike through ours, a red underline under theirs */
+.os3 .qa,.os3 .qb{background:linear-gradient(var(--hc),var(--hc)) no-repeat;color:var(--ink)}
+.os3 .qa{background-position:0 58%;background-size:var(--s,100%) 2px}
+.os3 .qb{background-position:0 100%;background-size:var(--u,100%) 2px}
+/* family chat (scene 11) */
+.os3 .owa{position:absolute;right:max(6vw,calc(50% - 600px));top:50%;width:290px;transform:translateY(-44%);display:flex;flex-direction:column;gap:10px;z-index:1;pointer-events:none}
+.os3 .bb{margin:0;padding:10px 14px 11px;border-radius:18px 18px 18px 6px;background:var(--soft);font-size:15px;line-height:1.35;color:var(--ink);width:max-content;max-width:100%}
+.os3 .bb b{display:block;font-size:12px;font-weight:650;color:var(--mute);margin-bottom:2px}
+.os3 .bb .ph{display:block;width:180px;height:96px;border-radius:12px;margin:6px 0 7px;background:linear-gradient(135deg,var(--line),transparent),var(--line)}
+@media (max-width:1100px){.os3 .owa{display:none}}
+/* "typing…" (scene 12) */
+.os3 .oty{display:inline-flex;gap:7px;margin:clamp(20px,2.2vw,30px) 0 0;padding:14px 18px;border-radius:22px 22px 22px 6px;background:var(--soft)}
+.os3 .oty i{width:9px;height:9px;border-radius:50%;background:var(--mute);animation:osTy 1.3s ease-in-out infinite}
+.os3 .oty i:nth-child(2){animation-delay:.16s}.os3 .oty i:nth-child(3){animation-delay:.32s}
+@keyframes osTy{0%,60%,100%{transform:translateY(0);opacity:.35}30%{transform:translateY(-6px);opacity:1}}
+/* the end: the heart drops into the button */
+.os3 .oend{display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px;margin:clamp(28px,3.4vw,44px) 0 0}
+.os3 .ojoin{display:inline-flex;align-items:center;gap:12px;padding:16px 28px 16px 22px;border-radius:999px;background:var(--ink);color:var(--bg);font-size:17px;font-weight:650;text-decoration:none;transition:transform .2s cubic-bezier(.22,1,.36,1),box-shadow .3s}
+.os3 .ojoin:hover{transform:translateY(-2px)}
+.os3 .ojoin:active{transform:scale(.97)}
+.os3 .ojoin:focus-visible{outline:2px solid var(--hc);outline-offset:4px}
+.os3 .slot{display:block;width:20px;height:18px}
+.os3 .slot svg{display:block;width:100%;height:100%;fill:var(--hc)}
+.os3 .osig{font-size:15px;color:var(--mute)}
+.os3 .odf{display:none}
+
+/* =====================================================================
+   STAGE MODE (JavaScript on): one pinned screen, scrolling moves the story
+   ===================================================================== */
+html.osx .os3 .ost{position:relative}
+html.osx .os3 .osg{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--bg);contain:layout paint}
+/* touch: the story screen takes swipes itself (one swipe = one step), so the phone doesn't scroll the page underneath */
+html.osx .os3 .osg{touch-action:none;overscroll-behavior:contain}
+html.osx .os3 .osc{position:absolute;inset:0;min-height:0;padding:64px 0 0;visibility:hidden;background:transparent;transform-origin:50% 50%}
+html.osx .os3 .osc:first-child{padding-top:64px}
+html.osx .os3 .odf{display:block;position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+/* words rise out of a mask */
+html.osx .os3 .wm{display:inline-block;overflow:hidden;vertical-align:top;padding:.06em .05em .14em;margin:-.06em -.05em -.14em}
+html.osx .os3 .wi{display:inline-block}
+/* the dotless i's: their dot is the heart; once the heart moves on, a plain dot stays */
+html.osx .os3 .hi{display:inline-block;position:relative}
+html.osx .os3 .hi::after{content:'';position:absolute;left:calc(50% + var(--dx,0) * 1em);top:calc(var(--dy,.2) * 1em);width:calc(var(--dd,.16) * 1em);height:calc(var(--dd,.16) * 1em);margin:calc(var(--dd,.16) * -.5em) 0 0 calc(var(--dd,.16) * -.5em);border-radius:50%;background:currentColor;opacity:0;transform:scale(.4);transition:opacity .5s,transform .7s cubic-bezier(.34,1.56,.64,1)}
+html.osx .os3 .hi.on::after{opacity:1;transform:scale(1)}
+html.osx .os3 .slot svg{opacity:0;transform:scale(.3);transition:opacity .4s,transform .9s cubic-bezier(.34,1.56,.64,1)}
+html.osx .os3 .ojoin.got .slot svg{opacity:1;transform:scale(1)}
+html.osx .os3 .ojoin.hit{animation:osHit 1.6s cubic-bezier(.22,1,.36,1)}
+@keyframes osHit{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--hc) 55%,transparent)}100%{box-shadow:0 0 0 22px color-mix(in srgb,var(--hc) 0%,transparent)}}
+html.osx .os3 .sq.hit{animation:osSq 1.4s cubic-bezier(.22,1,.36,1)}
+@keyframes osSq{0%{transform:scale(1,1)}22%{transform:scale(1.22,.68)}55%{transform:scale(.94,1.08)}100%{transform:scale(1,1)}}
+/* "We fix things…": first drawn as outlines with little points (a design file), then filled */
+html.osx .os3 .o-out .wi{color:transparent;-webkit-text-stroke:1.2px var(--hc);background:linear-gradient(90deg,var(--ink) 50%,transparent 50%) no-repeat;background-size:200% 100%;background-position:calc(100% - var(--f,0) * 100%) 0;-webkit-background-clip:text;background-clip:text;position:relative}
+html.osx .os3 .o-out .wi.full{-webkit-text-stroke:0;color:var(--ink);background:none}
+html.osx .os3 .o-out .wi::before,html.osx .os3 .o-out .wi::after{content:'';position:absolute;width:7px;height:7px;border:1.4px solid var(--hc);background:var(--bg);opacity:calc(1 - var(--f,0));pointer-events:none}
+html.osx .os3 .o-out .wi::before{left:-3px;top:.12em}
+html.osx .os3 .o-out .wi::after{right:-3px;bottom:.08em}
+html.osx .os3 .o-out .hi::after{background:var(--ink)}
+
+/* the travelling heart, its landing ring, the second heart (scene 14) */
+.ohrt{position:absolute;left:0;top:0;z-index:40;pointer-events:none;width:24px;height:22px;margin:-11px 0 0 -12px;opacity:0;will-change:transform}
+.ohrt i{display:block;width:100%;height:100%;transform-origin:50% 80%}
+.ohrt svg{display:block;width:100%;height:100%;fill:var(--hc);overflow:visible}
+.ohrt i.land{animation:osLand 1s cubic-bezier(.22,1,.36,1)}
+@keyframes osLand{0%{transform:scale(1.25,.7)}45%{transform:scale(.9,1.12)}100%{transform:scale(1,1)}}
+.orng{position:absolute;left:0;top:0;z-index:39;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;border:1.5px solid var(--hc);pointer-events:none;opacity:0}
+.orng.go{animation:osRing 1.5s cubic-bezier(.22,1,.36,1)}
+@keyframes osRing{0%{opacity:.7;transform:translate(var(--x),var(--y)) scale(1)}100%{opacity:0;transform:translate(var(--x),var(--y)) scale(var(--r,9))}}
+/* hourglass + dive canvas, transition panels */
+.ohg{position:absolute;inset:0;width:100%;height:100%;z-index:15;pointer-events:none;display:none}
+.otx{position:absolute;inset:0;z-index:20;pointer-events:none;display:none}
+
+@media (max-width:640px){
+ .os3 .oc{width:calc(100% - 40px)}
+ .os3 .oh{font-size:clamp(34px,10.4vw,48px);letter-spacing:-.034em}
+ .os3 h1.oh{font-size:clamp(42px,13vw,60px)}
+ .os3 .o28 .big{font-size:min(52vw,40vh)}
+ .os3 .ob{font-size:16.5px;line-height:1.55}
+ html.osx .os3 .osc{padding-top:56px}
+}
+
+/* "Soulvved" on the last screen: the How it works gradient lettering (Light and Dark versions) */
+.os3 .gt{font-style:normal;background:linear-gradient(90deg,#2e1a8c,#5b4bff,#8a7dff);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;padding-right:.04em}
+html.dark .os3 .gt{background:linear-gradient(90deg,#D9D4FF,#8B7FFF);-webkit-background-clip:text;background-clip:text}

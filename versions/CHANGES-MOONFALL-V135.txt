@@ -1,0 +1,81 @@
+MOONFALL V135 (prototype, 2 Dec 2026) — RELEASED to main on 2 Dec 2026, together with V136
+Built on: V134 prototype (SEO pages in the Our Story colours, Normal-mode footer, Home + Support in the menu),
+which is built on main V133. Both V134 and V135 are unreleased.
+
+WHAT CHANGED ("appwork": page improvements found by studying the app, picked by the user on 2 Dec)
+1. No "free" anywhere (needs a team decision first):
+   - Google descriptions of the home page, the Google FAQ info, the home FAQ (Normal "Is it free?" and GenZ
+     "Is it free tho?"), the "The app is free to use." line under For parents (desktop + phone), the GenZ sticker
+     "Free to use. That's it.", the GenZ hero chat chip "Is it free?" (now "Can you read my chats?") and Mom's money
+     reply (now: "Ask the team. They're telling early members first.").
+   - Kept as the user asked: "Get first access and early-member pricing", and "Ready for Marriage" wording.
+2. App features added to the home page (Normal and GenZ), all confirmed by the team:
+   - Safety ("Respect is built in."): 4 cards → 6 (3 rows, same bento pattern; each with a small app piece):
+     First call (now: happens inside Soulvved, numbers stay private) · Contact details · Links ·
+     Report and block (now: every report reviewed within 24 hours, the reporter never named) ·
+     Real people (NEW: selfie at profile set-up, checked against their photos) ·
+     Block and pause (NEW: block phone numbers; pause your profile). GenZ safety list: the same 6, in GenZ words.
+   - How it works, step 02 "Talk" (the user's wording): "When an interest is accepted, you can chat. Games like This or
+     That break the ice. Your first call is planned together, with both your local times shown, and happens inside
+     Soulvved, so numbers stay private." GenZ step 02 says the same in GenZ words.
+   - For parents: the parent-login card keeps its original text (the user asked for it back, both modes); below the
+     cards: one parent login for more than one child, and a spouse or relative can join with their own login.
+     GenZ sticker: "One parent login. All the kids."
+   - Home FAQ "Questions families ask" (both modes) and the Google FAQ info: 6 short questions (the user wanted fewer;
+     the full answers live on the FAQ page): When do our families get involved? · How do you keep me safe? (answer
+     updated) · Why do you ask my intent? · What do parents see? (new) · Can my parents read my chats? ·
+     Can one parent look after more than one child? (new). Removed: "Is it free?", "Can I create a profile for my son
+     or daughter?" and "How do you know profiles are real?" (both stay on the FAQ page). Match tags are described generally, not named (the user's choice).
+   - ₹250 invite: unchanged — the "Invite & earn" section stays switched off (FLAGS.invite = false), as since V114.
+3. GenZ speaks a little like home (regional flavour of the hero family chat and a few stickers):
+   - Kerala, and visitors from outside India → Malayalam touches: "Kalyanam Committee"; Amma, Achan, Bindu Aunty;
+     "kutty"; "Kazhicho?"; Onam sadya and Vishu kaineettam.
+   - Tamil Nadu → "Kalyanam Kacheri"; Amma, Appa, Meenakshi Aunty; "kannu"; "Saapteeya?"; Pongal.
+   - Karnataka → "Maduve Meeting"; Amma, Appa, Shanthi Aunty; "kanda"; "Oota aytha?"; Ugadi holige.
+   - Andhra Pradesh and Telangana → "Pelli Choopulu HQ"; Amma, Nanna, Padma Aunty; "kanna"; "Tinnava?"; Sankranti.
+   - Anywhere else in India, or when the location is unknown → the Hindi version, exactly as before.
+   - What changes: chat name, members, avatars, the scene, Mom's replies, quick-reply chips, the reply box, and the
+     stickers/lines "No rishta ambush", "Mom's 40 profiles", "Shaadi?", the hero line and "Situationship or shaadi?".
+   - The state comes from OUR OWN server (no outside service). Until the teammate sets it up, FLAGS.geo = false and
+     everyone sees the Hindi version. Preview: add ?region=ml | ta | kn | te | hi to the address.
+   - Safety & privacy page: new line "The GenZ look" saying we check the state to pick the version and don't store it.
+
+5. Safety layout (Normal mode, the user: "cards too big, make all 6 fit, different style and colour for each"):
+   a compact grid, 3 × 2 on desktop, 2 × 3 on tablet, 1 column on phones; smaller cards (about 236 px tall), so all six
+   fit on one screen with the heading. Each card has its own look, from the page's own colours:
+   1 First call: white fading to lavender · 2 Contact details: night, gold warning (Dark: warm white, reversed) ·
+   3 Links: outlined glass · 4 Report and block: the logo violet · 5 Real people: warm gold ·
+   6 Block and pause: midnight blue (the footer's blue). Files: lv.css + lvd.css (one block each, at the end).
+6. GenZ Safety ("Built to filter out the ick."): the playful layout from before is kept — heading on the left, the six items
+   in an uneven, staggered column on the right — now with deliberately different pill sizes (big, small, medium) and slight
+   tilts, and tighter spacing so the whole board fits one desktop screen (775 px at 1440 × 900). Tablet: 2 staggered
+   columns (713 px). Phone: one column with a small stagger (736 px). File: genz.css (end).
+4. GenZ "Biodata" card: the "Gotra — Ask Dadi" row is removed (the user: no need to show gotra in GenZ mode).
+   One row, shared by every regional version, so it is gone from all of them (also removed in the V134 prototype).
+
+FOR THE TEAMMATE (needed before the regional GenZ goes live)
+1. FastAPI: add  GET /geo  that returns {"country": "<CloudFront-Viewer-Country>", "region": "<CloudFront-Viewer-Country-Region>"}
+   read from the request headers (values like "IN" and "KL"). No database, no logging of IPs. Allow CORS from the
+   site's domain(s), GET only.
+2. CloudFront (the distribution in front of api.soulvved.com): add an origin request policy that forwards the headers
+   CloudFront-Viewer-Country and CloudFront-Viewer-Country-Region to the origin. Don't cache /geo per visitor
+   (cache policy: no caching, or include those two headers in the cache key).
+3. Tell us when it answers; we then set FLAGS.geo = true in script.js (one word) and release.
+   Region codes used: KL Kerala, TN Tamil Nadu, KA Karnataka, AP Andhra Pradesh, TG or TS Telangana; any country other
+   than IN → the Kerala version. Note: mobile internet addresses sometimes show a nearby state; the page falls back to
+   the Hindi version whenever the answer is missing or slow (2.5 s).
+
+FILES
+index.html (texts, Safety cards, GenZ markers data-rg, FAQ info), script.js (FAQ lists A + GQ, FLAGS.geo),
+genz.js (regional packs + lookup; chat uses the pack), lv.js (app pieces for the 2 new Safety cards),
+lv.css + lvd.css (6-card Safety grid, Light and Dark), safety-privacy.html (the GenZ-look line).
+
+TESTED (Playwright)
+Normal Light and Dark at 1440 (6 Safety cards with their app pieces), tablet 820 (cards stack), phone 390 (GenZ safety
+list); GenZ hero with ?region=ml (Kerala chat played), te (Telugu texts), and no region (Hindi, unchanged); new FAQs in
+both modes; no sideways scroll; console: only the 4 old missing screens/screen-*.png and the old Three.js warning.
+Previews (main folder): docs/previews/v135-appwork/.
+
+NOT IN THIS VERSION
+The 6 regional blog posts (drafts for approval: docs/blog/REGIONAL-BLOG-DRAFTS-v1.md in the main folder) and the
+redesign of How it works / FAQ / Safety & privacy / Blog (content: docs/seo-pages/SEO-PAGES-CONTENT-v1.md).

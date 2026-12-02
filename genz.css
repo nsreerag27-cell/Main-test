@@ -92,7 +92,7 @@ body.gx .mp #pp{background:var(--y-lime);color:var(--y-ink)}
 #gm .y-stats b{font:900 20px/1 var(--y-df);font-stretch:110%}
 #gm .y-hero-r{position:relative;align-self:stretch;display:flex;align-items:center;justify-content:center;min-height:420px}
 #gm .y-arch{width:min(100%,430px);aspect-ratio:4/5;max-height:calc(100svh - var(--nh,72px) - 200px);border-radius:999px 999px 28px 28px;background:var(--y-pink) center/cover no-repeat;background-image:var(--ph,none);box-shadow:0 0 0 10px #fff}
-#gm .y-hero-r .y-st{position:absolute;left:var(--x);top:var(--y);rotate:var(--r);cursor:grab;touch-action:none;z-index:2;translate:var(--dx,0) var(--dy,0)}
+#gm .y-hero-r .y-st{position:absolute;left:var(--x);top:var(--y);rotate:calc(var(--r) + var(--sw,0deg));cursor:grab;touch-action:none;z-index:2;translate:var(--dx,0) var(--dy,0);transform:scale(var(--ls,1))}
 #gm .y-hero-r .y-st.y-drag{cursor:grabbing;z-index:5}
 /* the selection box (Vogue Archrival hero) */
 #gm .y-sel{position:absolute;left:0;top:0;width:0;height:0;border:1.5px solid var(--y-green);pointer-events:none;opacity:0;z-index:6;transition:transform .32s var(--y-e),width .32s var(--y-e),height .32s var(--y-e),opacity .2s}
@@ -138,7 +138,7 @@ body.y-anim #gm .y-hero-r .y-st,body.y-anim #gm .y-spark{transition:opacity .3s 
 #gm .y-merge{position:relative;margin-top:clamp(80px,12vh,140px);min-height:min(92svh,820px);display:grid;place-items:center;padding:110px var(--y-pad);background:var(--y-ink);overflow:hidden}
 #gm .y-merge-t{position:relative;z-index:2;margin:0;text-align:center;color:#fff;font:900 clamp(38px,6vw,104px)/.95 var(--y-df);font-stretch:112%;text-transform:uppercase;letter-spacing:-.02em;max-width:13ch;text-wrap:balance;pointer-events:none}
 #gm .y-burst{position:absolute;inset:0;z-index:1}
-#gm .y-burst .y-st{position:absolute;left:50%;top:50%;font-size:clamp(16px,1.7vw,26px);padding:.8em 1.2em;cursor:grab;touch-action:none;transform:translate(-50%,-50%) translate(var(--tx,0px),var(--ty,0px)) rotate(var(--r,0deg)) scale(var(--s,1));transition:transform 1s var(--y-sp) calc(var(--i,0)*45ms),opacity .3s calc(var(--i,0)*45ms)}
+#gm .y-burst .y-st{position:absolute;left:50%;top:50%;font-size:clamp(16px,1.7vw,26px);padding:.8em 1.2em;cursor:grab;touch-action:none;transform:translate(-50%,-50%) translate(var(--tx,0px),var(--ty,0px)) rotate(calc(var(--r,0deg) + var(--sw,0deg))) scale(calc(var(--s,1) * var(--ls,1)));transition:transform 1s var(--y-sp) calc(var(--i,0)*45ms),opacity .3s calc(var(--i,0)*45ms)}
 #gm .y-burst .y-st.y-drag{transition:none;cursor:grabbing;z-index:3}
 body.y-anim #gm .y-merge:not(.y-on) .y-burst .y-st{--tx:0px!important;--ty:0px!important;--s:.5;opacity:0}
 
@@ -694,7 +694,7 @@ body.genz.gx .sw:has(input:focus-visible){outline:2px solid #fff;outline-offset:
 #gm .y-hero-card::before{content:"";position:absolute;left:18px;right:18px;bottom:12px;height:0;border-top:2px dashed rgba(18,18,18,.22);pointer-events:none}
 /* V127.24: the sparkle sticker - flat like the other stickers, sitting on the corner of "blesses." */
 #gm .y-w-bl{position:relative}
-#gm .y-hero .y-st.y-st-spark{position:absolute;left:100%;top:-.16em;width:.56em;height:.56em;margin-left:.06em;padding:0;border-radius:0;background:none;font-size:inherit;cursor:grab;touch-action:none;z-index:2;rotate:12deg}
+#gm .y-hero .y-st.y-st-spark{position:absolute;left:100%;top:-.16em;width:.56em;height:.56em;margin-left:.06em;padding:0;border-radius:0;background:none;font-size:inherit;cursor:grab;touch-action:none;z-index:2;rotate:calc(12deg + var(--sw,0deg));translate:var(--dx,0px) var(--dy,0px);transform:scale(var(--ls,1))}
 #gm .y-st-spark svg{display:block;width:100%;height:100%;fill:var(--y-lime)}
 
 /* V127.25: soft sky blue for the third "what went wrong" card */
@@ -760,3 +760,107 @@ body.genz #dlg .x:focus-visible{outline:2px solid #121212;outline-offset:3px}
 /* the open lists of the form's dropdowns: white, rounded like the fields, soft shadow, lilac highlight */
 body.genz .csel{--ca:#121212;--ch:#EDEBFE;box-shadow:0 24px 48px -20px rgba(18,18,18,.5)}
 @media (max-width:420px){body.genz #dlg{padding:30px 20px 22px;border-radius:28px}body.genz #dlg h3{font-size:30px}}
+
+/* V135 · GenZ Safety ("Built to filter out the ick."), six items.
+   Desktop: the playful layout from before — heading on the left, the items in an uneven, staggered column on the right,
+   each pill a different size (big / small / medium) with a slight tilt — tightened so the whole board fits one screen.
+   Tablet: 2 columns, staggered. Phone: one tight column with a small stagger. */
+#gm .y-sf-board{padding:clamp(56px,8vh,90px) 0}
+#gm .y-sf-l{gap:clamp(12px,1.9vh,20px)}
+#gm .y-sf-l li{display:flex;flex-direction:column;align-items:flex-start}
+#gm .y-sf-l p{margin:8px 0 0 10px;font-size:clamp(15px,1.1vw,17px);line-height:1.4;max-width:46ch}
+/* sizes: big, small, medium, big, small, medium */
+#gm .y-sf-l li .y-sp{transform-origin:left center}
+#gm .y-sf-l li:nth-child(3n+1) .y-sp{font-size:clamp(19px,1.75vw,26px);padding:9px 26px 9px 9px}
+#gm .y-sf-l li:nth-child(3n+1) .y-sp i{width:46px;height:46px}
+#gm .y-sf-l li:nth-child(3n+2) .y-sp{font-size:clamp(14px,1.15vw,17px);padding:6px 18px 6px 6px;gap:10px}
+#gm .y-sf-l li:nth-child(3n+2) .y-sp i{width:32px;height:32px}
+#gm .y-sf-l li:nth-child(3n+2) .y-sp svg{width:16px;height:16px}
+#gm .y-sf-l li:nth-child(3n) .y-sp{font-size:clamp(16px,1.4vw,21px);padding:7px 22px 7px 7px;gap:12px}
+#gm .y-sf-l li:nth-child(3n) .y-sp i{width:38px;height:38px}
+/* tilts */
+#gm .y-sf-l li:nth-child(1) .y-sp{rotate:-2deg}#gm .y-sf-l li:nth-child(2) .y-sp{rotate:1.5deg}#gm .y-sf-l li:nth-child(3) .y-sp{rotate:-1deg}
+#gm .y-sf-l li:nth-child(4) .y-sp{rotate:2deg}#gm .y-sf-l li:nth-child(5) .y-sp{rotate:-1.5deg}#gm .y-sf-l li:nth-child(6) .y-sp{rotate:1deg}
+/* the stagger (desktop: as before, extended to six) */
+#gm .y-sf-l li:nth-child(2){margin-left:clamp(0px,4vw,56px)}#gm .y-sf-l li:nth-child(3){margin-left:clamp(0px,1.6vw,22px)}
+#gm .y-sf-l li:nth-child(4){margin-left:clamp(0px,6vw,84px)}#gm .y-sf-l li:nth-child(5){margin-left:clamp(0px,2.6vw,36px)}
+#gm .y-sf-l li:nth-child(6){margin-left:clamp(0px,5vw,70px)}
+@media (max-width:1023.98px){
+ #gm .y-sf-g{grid-template-columns:1fr;gap:32px}
+ #gm .y-sf-l{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 24px}
+ #gm .y-sf-l li:nth-child(n){margin-left:0!important}
+ #gm .y-sf-l li:nth-child(even){margin-top:18px}
+}
+@media (max-width:640px){
+ #gm .y-sf-board{padding:48px 0}
+ #gm .y-sf-g{gap:24px}
+ #gm .y-sf-l{grid-template-columns:1fr;gap:13px}
+ #gm .y-sf-l li:nth-child(even){margin-top:0}
+ #gm .y-sf-l li:nth-child(2),#gm .y-sf-l li:nth-child(5){margin-left:18px!important}
+ #gm .y-sf-l li:nth-child(4){margin-left:30px!important}
+ #gm .y-sf-l li:nth-child(n) .y-sp{padding:5px 14px 5px 5px;gap:9px}
+ #gm .y-sf-l li:nth-child(3n+1) .y-sp{font-size:15px}#gm .y-sf-l li:nth-child(3n+1) .y-sp i{width:32px;height:32px}
+ #gm .y-sf-l li:nth-child(3n+2) .y-sp{font-size:12.5px}#gm .y-sf-l li:nth-child(3n+2) .y-sp i{width:26px;height:26px}
+ #gm .y-sf-l li:nth-child(3n) .y-sp{font-size:13.5px}#gm .y-sf-l li:nth-child(3n) .y-sp i{width:28px;height:28px}
+ #gm .y-sf-l li .y-sp svg{width:15px!important;height:15px!important}
+ #gm .y-sf-l p{margin:6px 0 0 4px;font-size:14px}
+}
+
+
+/* =====================================================================
+   V137 · sticker peel (peel.js): replaces the camera-focus brackets and resize handles
+   ===================================================================== */
+#gm .gp{cursor:grab;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#gm .gp.y-drag{cursor:grabbing}
+#gm .y-hl[data-sel]{rotate:calc(-2deg + var(--sw,0deg));translate:var(--dx,0px) var(--dy,0px);scale:var(--ls,1)}
+#gm .y-w.gp{position:relative}
+#gm .y-burst .y-st.gp-act{transition:none}
+/* the fold: shadow (gp-o) > mirror (gp-w) > the back of the sticker (gp-f); gp-s darkens the front near the fold */
+#gm .gp-o{position:absolute;inset:0;display:none;pointer-events:none;z-index:3;border-radius:inherit;filter:drop-shadow(0 3px 4px rgba(18,18,18,.3))}
+#gm .gp-w,#gm .gp-f,#gm .gp-s{position:absolute;inset:0;border-radius:inherit;pointer-events:none}
+#gm .gp-s{display:none;z-index:2}
+#gm .gp-f svg{display:block;width:100%;height:100%}
+#gm .y-st-bub .gp-f::after{content:"";position:absolute;left:18px;bottom:-12px;width:22px;height:15px;background:#d4d4d8;clip-path:polygon(0 0,100% 0,12% 100%)}
+
+
+/* =====================================================================
+   V137 · Two worlds: "So we merged the group chats." as six word blocks with gravity (blocks.js).
+   The old floating stickers are gone. The sentence stays as text for screen readers.
+   Without JavaScript (or before the physics loads) the blocks show as a stacked column at the bottom.
+   ===================================================================== */
+#gm .y-merge{display:block;place-items:unset;padding:0;touch-action:pan-y}
+#gm .y-merge-t{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+#gm .y-blocks{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;font-size:clamp(34px,7vw,84px)}
+#gm .y-blk{display:block;flex:none;padding:.13em .4em .11em;border-radius:.2em;background:var(--c);color:var(--y-ink);font:900 1em/1.1 var(--y-df);font-stretch:112%;text-transform:uppercase;letter-spacing:-.02em;white-space:nowrap;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#gm .y-blocks.ph .y-blk{position:absolute;left:0;top:0;opacity:0;cursor:grab;touch-action:none;will-change:transform}
+#gm .y-blocks.ph .y-blk.on{opacity:1}
+#gm .y-blocks.ph .y-blk.held{cursor:grabbing;z-index:2}
+
+/* =====================================================================
+   V137 (round 13) · Safety: the yellow from the user's reference (#FFF700) + liquid ink on hover (ink.js)
+   ===================================================================== */
+#gm .y-sf-board{position:relative;isolation:isolate}   /* round 14: back to the earlier yellow (var(--y-butter)) */
+#gm .y-sf-board .y-ink{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+#gm .y-sf-board .y-ink-a{mix-blend-mode:difference}
+#gm .y-sf-board .y-ink-b{mix-blend-mode:saturation}
+
+/* =====================================================================
+   V137 (round 14) · the same grab hand (as on the sparkle sticker) on every sticker, pill and block
+   ===================================================================== */
+#gm .y-hero [data-sel],#gm .y-hero .y-edit,#gm .y-hero .gp,#gm .y-hero-r .y-st,#gm .y-blk,#gm .y-blocks.ph .y-blk{cursor:grab}
+#gm .y-hero [data-sel].y-drag,#gm .y-hero .gp.y-drag,#gm .y-blocks.ph .y-blk.held{cursor:grabbing}
+
+
+/* =====================================================================
+   V137 (round 15) · hero: the pointing hand only where something can be clicked (the card itself shows the normal
+   arrow; tapping its background still changes the colour). Stickers keep the grab hand.
+   ===================================================================== */
+#gm .y-hero-card{cursor:default}
+
+/* =====================================================================
+   V137 (round 15/16) · hero stickers keep their old colours (they follow the hero background) with a little shine
+   (a soft gloss across the top and a thin light edge, like a glossy vinyl sticker). The pills stay as they are.
+   ===================================================================== */
+#gm .y-hero-card .y-hero-r .y-st:is(.y-st-bub,.y-st-cloud,.y-st-pill,.y-st-round){
+ background-image:linear-gradient(165deg,rgba(255,255,255,.42) 0%,rgba(255,255,255,.12) 34%,rgba(255,255,255,0) 52%,rgba(0,0,0,0) 78%,rgba(0,0,0,.1) 100%);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 0 0 1px rgba(255,255,255,.18),inset 0 -2px 0 rgba(0,0,0,.12),0 6px 14px -8px rgba(18,18,18,.45)}

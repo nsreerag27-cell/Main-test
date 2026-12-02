@@ -611,8 +611,8 @@ body.genz input,body.genz select{font-size:16px}
    Plain solid background per theme (no grid, no spotlight). Pure-CSS timeline: 4.4 s of words + 0.55 s wipe = under 5 s. Never ends early.
    ===================================================================== */
 #gload{display:none;position:fixed;inset:0;z-index:2000;overflow:hidden;clip-path:inset(0 0 0 0);color:var(--lfg);background:var(--lbg);--lbg:#07040f;--lfg:#cccccc;--lac:#9c8cff;--lac2:#2f1b8f}
-html.ldt-light #gload{--lbg:#ffffff;--lfg:#2e1a8c;--lac:#5b4bff;--lac2:#8a7dff}
-html.ldt-dark #gload{--lbg:#0a0615;--lfg:#cccccc;--lac:#9c8cff;--lac2:#2f1b8f}
+html.ldt-light #gload{--lbg:#ffffff;--lfg:#000000;--lac:#5b4bff;--lac2:#8a7dff}
+html.ldt-dark #gload{--lbg:#000000;--lfg:#cccccc;--lac:#9c8cff;--lac2:#2f1b8f}
 html.gzl #gload{display:block}
 /* while the loader is up nothing underneath is painted (layout is kept, so measurements still work): the loader gets the whole frame budget */
 html.gzl:not(.lo) body>*:not(#gload):not(script):not(style){visibility:hidden}
@@ -1425,10 +1425,9 @@ html:not(.lo) .lnw b{animation-play-state:paused}
 /* ===== V105 · footer V: scales with the screen, follows the pointer, springs on tap ===== */
 .ft-v{width:clamp(84px,9vw,132px);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .ft-v .v1,.ft-v .v2{transition:transform .35s cubic-bezier(.3,1.5,.5,1)}
-:is(.ft,.ft:hover) .ft-v .v1{transform:translateX(calc((1 - var(--fp,1)) * -70px + var(--vx,0) * -16px)) translateY(calc(var(--vy,0) * 4px)) rotate(calc(var(--vx,0) * -4deg))}
-:is(.ft,.ft:hover) .ft-v .v2{transform:translateX(calc((1 - var(--fp,1)) * 70px + var(--vx,0) * 16px)) translateY(calc(var(--vy,0) * -4px)) rotate(calc(var(--vx,0) * 4deg))}
-:is(.ft,.ft:hover) .ft-v.near .v1{transform:translateX(calc((1 - var(--fp,1)) * -70px + var(--vx,0) * -16px - 4px)) translateY(calc(var(--vy,0) * 4px)) rotate(calc(var(--vx,0) * -4deg - 2deg))}
-:is(.ft,.ft:hover) .ft-v.near .v2{transform:translateX(calc((1 - var(--fp,1)) * 70px + var(--vx,0) * 16px + 4px)) translateY(calc(var(--vy,0) * -4px)) rotate(calc(var(--vx,0) * 4deg + 2deg))}
+/* V137 (round 16): the two V's come closer to each other wherever the pointer is on the footer (--vc, 0.5 to 1; more when it is close to the V). Before, they came closer only when the pointer was on the left and drifted apart on the right. */
+:is(.ft,.ft:hover) .ft-v .v1{transform:translateX(calc((1 - var(--fp,1)) * -70px + var(--vc,0) * 14px)) translateY(calc(var(--vy,0) * 4px)) rotate(calc(var(--vc,0) * 2.5deg))}
+:is(.ft,.ft:hover) .ft-v .v2{transform:translateX(calc((1 - var(--fp,1)) * 70px - var(--vc,0) * 14px)) translateY(calc(var(--vy,0) * -4px)) rotate(calc(var(--vc,0) * -2.5deg))}
 :is(.ft,.ft:hover) .ft-v.pop .v1{animation:ftv1 .9s cubic-bezier(.3,1.4,.5,1)}
 :is(.ft,.ft:hover) .ft-v.pop .v2{animation:ftv2 .9s cubic-bezier(.3,1.4,.5,1)}
 @keyframes ftv1{0%{transform:none}35%{transform:translateX(-46px) rotate(-12deg)}100%{transform:none}}

@@ -64,3 +64,18 @@ body.genz .gzi .m3{background:#fff}
 @media (prefers-reduced-motion:reduce){.gzi .spark,.gzi i{animation:none}.sw.pop .gzi *{animation:none!important}}
 /* the old toggle's knob (drawn by genz.css as a pseudo-element) must not show inside the round button */
 body:not(#_) .gzw .sw::before,body:not(#_) .gzw .sw::after{display:none!important;content:none!important}
+
+/* V137 (round 9) · Normal mode: the GenZ button glows once every 5 seconds to catch the eye.
+   A soft neon halo in the button's own GenZ lime breathes out from it (about 1.6 s), then it rests.
+   It starts a few seconds after the page opens, stops while the pointer is on the button, and is only a glow
+   (no movement), so it stays calm. */
+@keyframes gzglow{
+ 0%{box-shadow:0 0 0 0 rgba(215,255,60,0),0 0 0 0 rgba(215,255,60,0)}
+ 6%{background:#D7FF3C;border-color:#D7FF3C;color:#0D0B14}
+ 9%{box-shadow:0 0 0 3px rgba(215,255,60,.85),0 0 22px 6px rgba(215,255,60,.75);background:#D7FF3C;border-color:#D7FF3C;color:#0D0B14}
+ 24%{background:#D7FF3C;border-color:#D7FF3C;color:#0D0B14}
+ 32%{box-shadow:0 0 0 10px rgba(215,255,60,0),0 0 34px 12px rgba(215,255,60,0);background:var(--gzb);border-color:var(--gzl);color:var(--gzt)}
+ 100%{box-shadow:0 0 0 10px rgba(215,255,60,0),0 0 34px 12px rgba(215,255,60,0)}
+}
+body:not(.genz):not(#_) :is(nav,.mnav-tg) .gzw .sw{animation:gzglow 5s cubic-bezier(.23,1,.32,1) 3s infinite}
+@media (hover:hover){body:not(.genz):not(#_) :is(nav,.mnav-tg) .gzw:hover .sw{animation:none}}

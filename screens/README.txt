@@ -1,8 +1,8 @@
-Put your app screenshots in this folder to show them inside the phone.
-
-  screen-1.png  ->  Discover (swipe cards)
-  screen-2.png  ->  Shared shortlist
-  screen-3.png  ->  Match and chat
-
-Use the same name and PNG format. Best size: 1170 x 2532 px (iPhone portrait).
-The page picks them up automatically. Until a file exists, a placeholder screen is shown.
+The 3D phone in Normal mode shows these four pictures (1170 x 2532 px, JPEG quality 90). They have no notch:
+the 3D phone draws its own.
+Since V137 they are taken from the GenZ mode phone screens (section "How it works"), so both modes show the same app.
+  screen-1.jpg  ->  Profile card (Aarav sees Meera)
+  screen-2.jpg  ->  Interest accepted, first call, chat
+  screen-3.jpg  ->  Proceed to parents? (both say yes)
+  screen-4.jpg  ->  Parents' chat (Mehta + Nair)
+To change them: replace a file with the same name and size. If a file is missing, the 3D phone draws its own placeholder.

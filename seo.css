@@ -31,6 +31,15 @@ html.dark body:not(.sp) nav.pn::before{display:none!important}
 html.dark .pn .pl a{color:#A69FA8}
 html.dark .pn .pl a:hover,html.dark .pn .pl a[aria-current]{color:#F7F1F3}
 @media (max-width:640px){html.dark body:not(.sp) nav.pn{left:8px;right:8px;padding-left:16px;border-radius:24px}}
+/* V137 (round 17): Light mode gets the same floating glass pill menu as Dark on every SEO page and Our Story (Support already had it) */
+html:not(.dark) body:not(.sp) nav.pn{top:calc(env(safe-area-inset-top,0px) + 12px);left:12px;right:12px;border-radius:999px;padding:9px 10px 9px 22px;
+ background:rgba(255,255,255,.55)!important;-webkit-backdrop-filter:blur(18px) saturate(1.4)!important;backdrop-filter:blur(18px) saturate(1.4)!important;
+ border:1px solid rgba(255,255,255,.7)!important;box-shadow:0 14px 34px -22px rgba(20,14,60,.45)!important}
+html:not(.dark) body:not(.sp) nav.pn::before{display:none!important}
+html:not(.dark) body:not(.sp) .pn .pl a{color:#4D4870}
+html:not(.dark) body:not(.sp) .pn .pl a:hover,html:not(.dark) body:not(.sp) .pn .pl a[aria-current]{color:#120F2B;border-color:#5B4BFF}
+html:not(.dark) body:not(.sp) .tg,html:not(.dark) body:not(.sp) .tg>span:first-child{color:#4D4870}
+@media (max-width:640px){html:not(.dark) body:not(.sp) nav.pn{left:8px;right:8px;padding-left:16px;border-radius:24px}}
 /* buttons, highlighted words, small labels */
 html.dark .btn{background:#F7F1F3!important;color:#09070C!important;box-shadow:none}
 html.dark .btn:hover{background:#D9D4FF!important;color:#09070C!important}
@@ -49,3 +58,65 @@ html.dark body:not(.sp) .ft-cols a:hover{color:#D9D4FF}
 html.dark body:not(.sp) .ft-bot{border-top-color:rgba(242,243,250,.2)!important;color:rgba(242,243,250,.76)!important}
 html.dark body:not(.sp) .ft-v .v1{stroke:#8E9BFF;fill:#8E9BFF}
 html.dark body:not(.sp) .ft-v .v2{stroke:#F7F1F3;fill:#F7F1F3}
+
+/* =====================================================================
+   V134 · SEO pages + Support follow the Our Story page (the user's request, 2 Dec 2026)
+   Pure white page in Light / near-black #09070C in Dark, black #0B0B0C / warm-white #F7F1F3 words,
+   neutral greys (no lavender tints), the logo blue #5B4BFF as the one accent in both modes,
+   and Mona Sans (the Normal-mode font) for everything. The gradient words (.gt) keep their own colours.
+   In Dark, small text links stay warm white with a blue underline so they remain easy to read.
+   ===================================================================== */
+:root{--ink:#0B0B0C;--mute:#55525B;--w:#fff;--card:#fff;--ln:#E9E8EC;--v3:#E9E8EC;--v4:#F2F1F4;--ac:#5B4BFF;--v2:#5B4BFF;
+ --h:'Mona Sans',system-ui,sans-serif;--b:'Mona Sans',system-ui,sans-serif}
+html.dark{--ink:#F7F1F3;--mute:#A69FA8;--w:#09070C;--card:#18141C;--ln:rgba(247,241,243,.12);--v3:rgba(247,241,243,.12);--v4:#18141C;--ac:#5B4BFF;--v2:#5B4BFF}
+body{font:400 17px/1.65 var(--b)}
+h1,h2,h3{font-family:var(--h);font-weight:700;letter-spacing:-.035em}
+h1{font-weight:700;letter-spacing:-.04em;line-height:1.05}
+.eyebrow,html.dark .eyebrow{font:650 12.5px/1.4 var(--h);font-stretch:112%;letter-spacing:.18em;color:var(--mute);background:none;padding:0;border-radius:0}
+.card .n{font-family:var(--h);font-weight:700}
+.btn{background:var(--ink);color:var(--w);box-shadow:none}
+html.dark .btn:hover{background:#fff!important}
+html.dark ::selection{background:#5B4BFF;color:#fff}
+html.dark main a:not(.btn):not(.card):not(.ojoin){color:var(--ink);text-decoration-color:rgba(91,75,255,.8)}
+html.dark .tg{color:var(--mute)}
+html.dark .pn .pl a:hover,html.dark .pn .pl a[aria-current]{color:var(--ink);border-color:#5B4BFF}
+/* Support page: the same colours (its urgent night-blue card keeps its meaning) */
+body.sp{--tx:#0B0B0C;--mu:#55525B;--ln:rgba(11,11,12,.1);--ac:#5B4BFF;--btn:#0B0B0C;--h:'Mona Sans',system-ui,sans-serif;--b:var(--h)}
+html body.sp{--sf:#F2F1F4}
+html:not(.dark) body.sp .sp-copy:hover{background:#F2F1F4}
+html.dark body.sp{--sf:#18141C;--ac:#5B4BFF}
+
+/* V134 · footer on every SEO page, Our Story and Support: exactly the home page's Normal-mode footer (lv.css + lvd.css),
+   moved here from support.css so all these pages share it: blue footer, big white heading, giant faded "Soulvved" word. */
+body .ft{position:relative;z-index:1;margin-top:0;padding:84px 6vw 0;border-radius:40px 40px 0 0;border-top:0;color:#fff;overflow:hidden;
+ background:radial-gradient(ellipse 85% 120% at 50% 92%,#1B1F8E 0%,#1D2394 10%,#222A9F 22%,#2B38B2 34%,#3342C0 48%,#3A4CCB 62%,#3F52D4 78%,#4256DA 100%)!important}
+body .ft::before,body .ft::after{display:none!important}
+body .ft-top{grid-template-columns:1.3fr 1fr;gap:48px}
+body .ft-v{margin:0 0 22px;filter:drop-shadow(0 0 10px rgba(255,255,255,.35)) drop-shadow(0 8px 18px rgba(8,12,70,.35))}
+body .ft-v .v1{fill:#E4E1FF;opacity:1}
+body .ft-v .v2{fill:#fff;opacity:1}
+body .ft h2{font-family:var(--h)!important;font-weight:700!important;font-stretch:112%;letter-spacing:-.035em!important;font-size:clamp(40px,5.2vw,80px)!important;line-height:.98!important;color:#fff;margin:0 0 26px}
+body .ft .ft-lead{margin:-4px 0 22px;color:rgba(255,255,255,.84);font-size:17px;line-height:1.5}
+body .ft .ft-btn{display:inline-block;background:#fff!important;color:#120F2B!important;font:600 16px var(--b);padding:14px 26px;border-radius:999px;box-shadow:none;text-decoration:none}
+body .ft .ft-btn:hover{background:#D6D0FF!important;color:#120F2B!important}
+body .ft-cols{gap:24px}
+body .ft-cols h3{font:500 13px var(--b)!important;letter-spacing:0;text-transform:none;color:rgba(255,255,255,.7)!important;margin:0 0 14px}
+body .ft-cols a{display:flex;align-items:center;min-height:48px;font:500 16px/1.4 var(--b);color:#fff;opacity:.92}
+body .ft-cols a:hover{color:#D6D0FF}
+body .ft-bot{position:relative;z-index:1;margin-top:56px;padding-top:18px;border-top:1px solid rgba(255,255,255,.2);color:rgba(255,255,255,.76);font:400 14px var(--b)}
+body .ft-up{color:#fff;font-weight:600}
+body .lv-word{display:block;text-align:center;font:700 clamp(90px,21vw,360px)/.8 var(--h);font-stretch:120%;letter-spacing:-.06em;
+ background:linear-gradient(180deg,rgba(255,255,255,.42),rgba(214,208,255,.12) 70%,rgba(255,255,255,0) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+ margin:40px -6vw 0;padding-bottom:.04em;translate:0 calc((1 - var(--fp,1)) * 140px);user-select:none;pointer-events:none;white-space:nowrap}
+/* Dark mode footer (lvd.css) */
+html.dark body .ft{color:#F2F3FA;background:linear-gradient(180deg,#1C2C85 0%,#18267A 25%,#121B55 55%,#0D1238 80%,#09070C 100%)!important}
+html.dark body .ft-v{filter:drop-shadow(0 8px 18px rgba(0,0,0,.45))}
+html.dark body .ft-v .v1{fill:#8E9BFF}
+html.dark body .ft-v .v2{fill:#F7F1F3}
+html.dark body .ft h2{color:#F2F3FA}
+html.dark body .ft .ft-btn{background:#F2F3FA!important;color:#09070C!important}
+html.dark body .ft .ft-btn:hover{background:#D9D4FF!important;color:#09070C!important}
+html.dark body .ft-cols a:hover{color:#D9D4FF}
+html.dark body .lv-word{background:linear-gradient(180deg,rgba(242,243,250,.38),rgba(142,155,255,.08) 70%,rgba(242,243,250,0) 100%);-webkit-background-clip:text;background-clip:text}
+@media (max-width:640px){body .ft{border-radius:28px 28px 0 0}}
+@media (prefers-reduced-motion:reduce){body .lv-word{translate:none}}

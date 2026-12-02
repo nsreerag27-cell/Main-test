@@ -1,0 +1,83 @@
+MOONFALL V133 — RELEASED to the main folder on 2 Dec 2026 (the user's "yes": release all of V133)
+Built on: V132 prototype (= V131 + the "Why we built Soulvved" film on the home page), which was built on main V129.
+So this release brings three versions into main at once:
+  V131 — the 3D phone loading fix + the 404.html and busy.html error pages (see CHANGES-MOONFALL-V131.txt,
+         including "FOR THE TEAMMATE": the AWS setup for 404.html and busy.html)
+  V132 — the looping "Why we built Soulvved" film on the home page (see CHANGES-MOONFALL-V132.txt)
+  V133 — the new Our Story scroll story (below)
+Every CSS/JS tag now carries ?v=133 and the version meta says "Moonfall V133" (notes.js / chai.js keep ?v=127: unchanged).
+(The V133 folder already existed as an untouched copy of V132 when this work started; it was used as is.)
+
+WHAT CHANGED
+Our Story page, rebuilt as a scroll story: the long version of the home-page film.
+Script: docs/our-story/OUR-STORY-SCRIPT-v2.md in the main folder (15 scenes, approved 1 Dec with the new scene-14 wording).
+- White page, black words, one red heart (Dark mode: near-black page, warm-white words, same red heart).
+  Transitions may use warm yellow, mint, ink and the heart red; no violet, purple or blue.
+- Same menu, Dark Mode switch and footer as the other SEO pages (FAQ, How it works...).
+- One pinned screen; scrolling moves the story. Every scene = a big heading + 2–3 plain sentences.
+- Inspired by the user's 42 fps reference (the "28 years of design" reel):
+  * Scene 2 "One of us turned 28.": the 8 is an hourglass. It flips, the tiny red grains gather into a heart at the top
+    and trickle through the neck as little hearts.
+  * Into scene 3 the camera dives into the neck of the 8; the falling hearts grow big; one falls out and becomes our guide.
+  * The guide heart becomes the dot on the i's of each heading (the i's are drawn without dots until it visits).
+    When it hops on, a plain dot stays behind; each landing leaves a soft ring and a little squash.
+  * The words of the "We fix things for a living" scene first appear as red outlines with little square points
+    (like a design file), then fill in black.
+- Transitions between scenes: swipe up with a light motion blur, the hourglass dive, a yellow and a mint wave drop
+  (from the 32 fps reference), the heart growing to fill the screen and shrinking onto the next i, black shutters,
+  the red line growing into a red screen, a turning flip into "Now, the other side", closing/opening black bands,
+  and black + red doors that open onto the last scene.
+- Small touches: 1,000 dots with ten red hearts that get picked away; a red strike through "someone kind, funny..."
+  and a red underline under "good family, settled job"; phone numbers drifting behind; a family chat that buries
+  Mom's profile under good-morning messages (wide screens only); a "typing..." bubble; two hearts meeting on "Alongside";
+  at the end the heart drops into the "Join the waitlist" button.
+- Round 2 (user: "too fast, not responsive with normal scrolling"): the story now moves in steps. One normal scroll
+  gesture (a mouse-wheel notch, a trackpad flick, a swipe on a phone, an arrow key / Page Down / Space) plays exactly one
+  step at a fixed, readable speed (about 1.1–2.6 s; the dive is the longest), however hard you scroll. 16 steps in all;
+  the hourglass has two (it appears, then it flips and drains). The real scroll position follows along, so the scrollbar,
+  "Back to top" and the footer still work; after the last scene, scrolling continues to the footer as normal.
+  Dragging the scrollbar still moves the story directly, and letting go glides to the nearest step.
+- Round 3 (user): the drifting phone numbers behind "Our number went viral" are removed. Everything that moves with the
+  steps now runs at exactly half the speed: each step takes about 2.2–5.2 s (was 1.1–2.6 s), the heart's hops between
+  the i's, its landing squash and ring, the dots it leaves behind, the "no" squash, the button glow and the first-screen
+  intro all take twice as long. (The tiny hearts trickling through the hourglass keep their speed.)
+- Round 4 (user: "there's a delay after scrolling"): a step used to start very slowly (6% of the way after 0.8 s), which
+  felt like waiting. Now it starts moving on the very next frame (4% after 0.1 s, 34% after 0.8 s) and slows gently into
+  the stop; the total time is unchanged. A new scroll made while a step is playing is no longer ignored: it plays right
+  after (trackpad momentum from the same flick still counts as one).
+- Round 5 (user): the heart and everything that was red is now the site's blue for the mode: Light #5B4BFF,
+  Dark #8B7FFF (the heart, the dots it lands as, rings, the hourglass sand and falling hearts, the ten picked hearts,
+  the strike-through and underline, the red line and its screen, the heart wipe, the outline words, the button heart
+  and its glow). The doors before the last scene are two blues: Light deep #2E1A8C + #5B4BFF, Dark midnight #1C2C85 +
+  #8B7FFF. "Soulvved" in "That's why we built Soulvved." uses the How it works gradient lettering (pages.css .gt:
+  Light #2E1A8C > #5B4BFF > #8A7DFF; Dark #D9D4FF > #8B7FFF). The yellow and mint waves are unchanged.
+- Round 6 (user): Dark mode now uses the logo blue #5B4BFF too (heart and every former red detail), and the doors
+  before the last scene are #5B4BFF only (both halves, in both modes). The "Soulvved" gradient is unchanged.
+- Round 7 (user, on a phone: "there's a delay after scrolling"): swipes were scrolling the page natively, and the story
+  only glided to the next scene after the phone's scrolling had stopped. Now the story screen takes swipes itself
+  (touch-action: none): a swipe starts the next step as soon as the finger has moved a little (the step is moving within
+  0.15 s). After the last scene a swipe up scrolls on to the footer; swiping back from the footer returns to the story.
+- Round 8 (user: "scene 1 to 2 waits, then responds", phone and desktop): two causes, both fixed.
+  1) Dead scroll distance: the first screen had a long "resting" stretch, so the first ~1.2 s of a step changed nothing;
+     every scene also had a little. Now each scene is only as long as its own motion and each stop is the very end of a
+     scene, so the next scroll changes the screen at once. The hourglass stop sits just before the flip.
+  2) Slow-starting transitions: they eased in gently, so for the first moments almost nothing moved. Now every transition
+     (swipe, waves, heart wipe, shutters, red line, flip, bands, doors, hourglass flip and the dive) visibly moves from the
+     first frame. Measured: scene 1 is 6% out after 0.12 s and 17% after 0.25 s (it was 0% for over a second before).
+  Total pace is unchanged (the approved half speed).
+- Shared for the manager as a claude.ai page: https://claude.ai/artifact/2yvKvSJUPNHTJLFR1KkeMh (Our Story only;
+  menu links to other pages and "Join the waitlist" don't work there; analytics left out).
+- Reduce motion, or no JavaScript: the scenes simply stack as a normal page (a plain "28", plain i's).
+- About 19 screens of scrolling.
+
+FILES
+our-story.html (new markup; head/menu/footer taken from the FAQ page; meta version V133),
+our-story.css (new), our-story.js (new). The old V120 Our Story files are kept in docs/ of this prototype
+(our-story-v120-backup.html, our-story-v120.css, our-story-v120.js) — not deployed.
+Test hook: adding ?osdbg to the address lets a test jump to any moment (harmless for visitors).
+
+TESTED (Playwright, 1100 x 680, 390 x 780, 820 x 1000)
+Every scene at rest and mid-transition in Light, the hourglass and dive in Light and Dark, phone width (no sideways
+scroll), reduce motion (plain stacked page), no console errors.
+Smoothness can't be measured fairly in the test window — check on a real screen.
+NOT DONE: other pages and the home page are unchanged (only Our Story). No release, no zip, nothing in main.
